@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Radio Tulum</title>
+<meta name="description" content="Radio Tulum merchandise — organic cotton tote bags, t-shirts, prints and limited edition vinyl.">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    margin-top: 32px;
+  }
+  .product {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease;
+    position: relative;
+  }
+  .product:hover { transform: translateY(-3px); box-shadow: 0 30px 50px -30px rgba(28,26,23,.25); }
+  .product-image {
+    aspect-ratio: 1/1;
+    background: var(--sand-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .product-image img { width: 100%; height: 100%; object-fit: cover; }
+  .product-image .logo-watermark {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--sand-deep) 0%, var(--sand) 100%);
+  }
+  .product-image .logo-watermark img { width: 55%; height: auto; opacity: 0.85; object-fit: contain; }
+  .product-body { padding: 22px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+  .product-body h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .product-body .price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--terracotta);
+    margin-bottom: 10px;
+  }
+  .product-body p { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 18px; flex: 1; }
+  .product-cta {
+    align-self: flex-start;
+    background: var(--ink);
+    color: var(--sand);
+    border: 0;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .product-cta:hover { background: var(--terracotta); color: var(--sand); }
+  .product-cta:disabled, .product-cta.sold-out {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    cursor: not-allowed;
+  }
+  .badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(28,26,23,.85);
+    color: var(--sand);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .badge.terra { background: var(--terracotta); }
+  .store-note {
+    background: var(--sand-deep);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    border-left: 4px solid var(--terracotta);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="Radio Tulum"><span>Radio Tulum</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="navlinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="spaces.html">Hotel</a></li>
+            <li><a href="beach.html">Beach</a></li>
+            <li><a href="radio-shows.html">Radio Shows</a></li>
+            <li><a href="store.html" class="active">Shop</a></li>
+            <li><a href="production.html">Production</a></li>
+            <li><a href="sponsor.html">Sponsor</a></li>
+            <li><a href="engage.html">Engage</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="eyebrow">Wear the signal</span>
+  <h1>Shop</h1>
+  <p>Small batches. Built to last. Every order helps keep the broadcast independent and ad-free.</p>
+</section>
+
+<section class="section">
+  <div class="store-note">
+    <strong>Heads up:</strong> The Radio Tulum store is curated and produced in small editions. Some items appear only once a year. Sponsors get first access — <a href="sponsor.html" style="border-bottom:1px solid var(--terracotta); color: var(--terracotta);">become a sponsor</a> to skip the line.
+  </div>
+
+  <div class="store-grid">
+    <article class="product">
+      <span class="badge">Eco</span>
+      <div class="product-image">
+        <div class="logo-watermark"><img src="assets/logo.png" alt=""></div>
+      </div>
+      <div class="product-body">
+        <h3>Radio Tulum Eco Tote Bag</h3>
+        <div class="price">$22.00 USD</div>
+        <p>100% certified organic cotton. 16″ × 14½″ × 5″. Dual 1″ straps, 24.5″ length. 30 lb weight limit.</p>
+        <button class="product-cta sold-out" disabled>Currently sold out</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="badge terra">New</span>
+      <div class="product-image">
+        <div class="logo-watermark"><img src="assets/logo.png" alt=""></div>
+      </div>
+      <div class="product-body">
+        <h3>"Multiverse" Heavyweight Tee</h3>
+        <div class="price">$38.00 USD</div>
+        <p>Garment-dyed sand cotton, screen-printed in Mexico City. Boxy fit. Sizes S–XXL.</p>
+        <button class="product-cta" onclick="alert('Connect this Buy button to your store backend (Shopify / Stripe / Square).');">Add to cart</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-image">
+        <div class="logo-watermark"><img src="assets/logo.png" alt=""></div>
+      </div>
+      <div class="product-body">
+        <h3>RTLM Trucker Cap</h3>
+        <div class="price">$28.00 USD</div>
+        <p>Olive green crown, sand mesh, embroidered logo. One size, snapback adjustable.</p>
+        <button class="product-cta" onclick="alert('Connect this Buy button to your store backend.');">Add to cart</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="badge">Limited</span>
+      <div class="product-image">
+        <div class="logo-watermark"><img src="assets/logo.png" alt=""></div>
+      </div>
+      <div class="product-body">
+        <h3>Selva Selecta Vol. 1 — Vinyl</h3>
+        <div class="price">$32.00 USD</div>
+        <p>12″ compilation. Curated highlights from a year of Selva Selecta. Limited press of 300.</p>
+        <button class="product-cta" onclick="alert('Connect this Buy button to your store backend.');">Add to cart</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-image">
+        <div class="logo-watermark"><img src="assets/logo.png" alt=""></div>
+      </div>
+      <div class="product-body">
+        <h3>"Enter the Multiverse" Print</h3>
+        <div class="price">$45.00 USD</div>
+        <p>A2 risograph. Two-colour, sand and terracotta. Numbered edition of 100.</p>
+        <button class="product-cta" onclick="alert('Connect this Buy button to your store backend.');">Add to cart</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="badge terra">Bundle</span>
+      <div class="product-image">
+        <div class="logo-watermark"><img src="assets/logo.png" alt=""></div>
+      </div>
+      <div class="product-body">
+        <h3>Listener Bundle</h3>
+        <div class="price">$78.00 USD</div>
+        <p>Tote + tee + a year of digital extras for sponsors. Save $10 vs. buying separately.</p>
+        <button class="product-cta" onclick="alert('Connect this Buy button to your store backend.');">Add to cart</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="spacer"></div>
+  <p class="center" style="color: var(--ink-soft); font-size: 13px;">All proceeds support free, independent, ad-free community radio.</p>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div>
+      <div class="brand" style="color: var(--sand);"><img src="assets/logo.png" alt=""><span>Radio Tulum</span></div>
+      <p style="margin-top: 16px;">Independent community radio and production house. Tulum, Quintana Roo, Mexico.</p>
+    </div>
+    <div><h4>Listen</h4><ul><li><a href="index.html#listen">Live stream</a></li><li><a href="radio-shows.html">Radio Shows</a></li><li><a href="about.html">About</a></li></ul></div>
+    <div><h4>Visit</h4><ul><li><a href="spaces.html">Hotel</a></li><li><a href="beach.html">Beach</a></li><li><a href="store.html">Shop</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Get involved</h4><ul><li><a href="engage.html">Engage</a></li><li><a href="sponsor.html">Sponsor</a></li><li><a href="production.html">Production</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© Radio Tulum — All rights reserved</span><span>Tulum · Quintana Roo · México</span></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engage — Radio Tulum</title>
+<meta name="description" content="Bring a show, screening, residency or experiment to Radio Tulum. We host, curate and produce multidisciplinary projects.">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="Radio Tulum"><span>Radio Tulum</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="navlinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="spaces.html">Hotel</a></li>
+            <li><a href="beach.html">Beach</a></li>
+            <li><a href="radio-shows.html">Radio Shows</a></li>
+            <li><a href="store.html">Shop</a></li>
+            <li><a href="production.html">Production</a></li>
+            <li><a href="sponsor.html">Sponsor</a></li>
+            <li><a href="engage.html" class="active">Engage</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="eyebrow">Open call</span>
+  <h1>Engage</h1>
+  <p>Bring a show. Bring a screening. Bring a strange idea you have been carrying around.</p>
+</section>
+
+<section class="section section--narrow">
+  <span class="section-eyebrow">What we host</span>
+  <h2 class="section-title">A platform for artistic projects of all kinds.</h2>
+  <p class="section-lead">Radio Tulum welcomes proposals for residencies, performances, screenings, talks, listening sessions, exhibitions and experiments we have not seen before.</p>
+
+  <div class="services">
+    <div class="service"><h4>Residencies</h4><p>One to four weeks in Tulum with studio, broadcast and venue access.</p></div>
+    <div class="service"><h4>Live broadcasts</h4><p>Air a one-off show or a recurring series on the live stream.</p></div>
+    <div class="service"><h4>Screenings</h4><p>Films, video art and documentary works in our 500&nbsp;m² space.</p></div>
+    <div class="service"><h4>Workshops</h4><p>Sound, image, writing, ritual — half-day to multi-week formats.</p></div>
+    <div class="service"><h4>Exhibitions</h4><p>Indoor / outdoor / hybrid. Site-specific work especially welcome.</p></div>
+    <div class="service"><h4>Listening sessions</h4><p>Vinyl, tape, AV, ambient — curated for the room and the hour.</p></div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <h2 class="section-title">Send a proposal.</h2>
+  <p class="section-lead">A paragraph is plenty. A treatment is welcome. A demo is gold.</p>
+  <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks — your proposal has been queued. (Hook this form up to your inbox or backend.)');">
+    <div><label>Your name</label><input type="text" required></div>
+    <div><label>Email</label><input type="email" required></div>
+    <div class="full"><label>Project title</label><input type="text" required></div>
+    <div class="full"><label>Tell us about it</label><textarea required></textarea></div>
+    <div class="full"><label>Links (Vimeo, SoundCloud, IG…)</label><input type="text"></div>
+    <div class="full"><button type="submit">Send proposal</button></div>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div>
+      <div class="brand" style="color: var(--sand);"><img src="assets/logo.png" alt=""><span>Radio Tulum</span></div>
+      <p style="margin-top: 16px;">Independent community radio and production house. Tulum, Quintana Roo, Mexico.</p>
+    </div>
+    <div><h4>Listen</h4><ul><li><a href="index.html#listen">Live stream</a></li><li><a href="radio-shows.html">Radio Shows</a></li><li><a href="about.html">About</a></li></ul></div>
+    <div><h4>Visit</h4><ul><li><a href="spaces.html">Hotel</a></li><li><a href="beach.html">Beach</a></li><li><a href="store.html">Shop</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Get involved</h4><ul><li><a href="engage.html">Engage</a></li><li><a href="sponsor.html">Sponsor</a></li><li><a href="production.html">Production</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© Radio Tulum — All rights reserved</span><span>Tulum · Quintana Roo · México</span></div>
+</footer>
+
+</body>
+</html>
