@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { fullSchedule } from "../data/site";
+---
+
+<BaseLayout title="Radio Shows" description="The shows on Radio Tulum — resident hosts, visiting selectors, and recurring documentary series.">
+  <section class="page-hero">
+    <span class="eyebrow">On the air</span>
+    <h1>Radio Shows</h1>
+    <p>Resident hosts, visiting selectors, and recurring documentary series — a rotating roster of voices broadcasting live from Tulum, 24/7.</p>
+  </section>
+
+  <section class="section">
+    <span class="section-eyebrow">Weekly schedule</span>
+    <h2 class="section-title">This week on Radio Tulum.</h2>
+    <p class="section-lead">All times Tulum local (CST). The live stream runs continuously between scheduled shows with curated mixes and ambient interludes.</p>
+
+    <div class="schedule">
+      {
+        fullSchedule.map(([day, show, host, time]) => (
+          <div class="show-card">
+            <div class="day">{day}</div>
+            <h3>{show}</h3>
+            <div class="host">{host}</div>
+            <div class="time">{time}</div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="spacer"></div>
+    <div class="center">
+      <a href="/engage" class="hero-cta" style="background: var(--ink); color: var(--sand);">Pitch a show</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Contact" description="Get in touch with Radio Tulum — bookings, productions, partnerships and visits.">
+  <section class="page-hero">
+    <span class="eyebrow">Say hello</span>
+    <h1>Contact</h1>
+    <p>Bookings, productions, residencies, sponsorship — we read everything.</p>
+  </section>
+
+  <section class="section section--narrow">
+    <div class="split" style="grid-template-columns: 1fr 1fr;">
+      <div>
+        <span class="section-eyebrow">Studio</span>
+        <h2>Tulum Centre</h2>
+        <p>500&nbsp;m² open-air venue and boutique hotel.<br />Tulum, Quintana Roo, México.</p>
+        <div class="spacer" style="height: 24px;"></div>
+        <span class="section-eyebrow">Beach</span>
+        <h2>Boca Paila Km 8</h2>
+        <p>Carretera Tulum – Boca Paila Km 8.<br />Beachfront broadcasts and events.</p>
+      </div>
+      <div>
+        <span class="section-eyebrow">Direct</span>
+        <h2>Get in touch</h2>
+        <p style="margin-bottom: 6px;">General &nbsp; <a href="mailto:hello@radiotulum.com" style="border-bottom:1px solid var(--ink);">hello@radiotulum.com</a></p>
+        <p style="margin-bottom: 6px;">Production &nbsp; <a href="mailto:production@radiotulum.com" style="border-bottom:1px solid var(--ink);">production@radiotulum.com</a></p>
+        <p style="margin-bottom: 6px;">Bookings &nbsp; <a href="mailto:bookings@radiotulum.com" style="border-bottom:1px solid var(--ink);">bookings@radiotulum.com</a></p>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <h2 class="section-title">Or write here.</h2>
+    <form class="contact-form">
+      <div><label>Your name</label><input type="text" /></div>
+      <div><label>Email</label><input type="email" /></div>
+      <div class="full"><label>Subject</label><input type="text" /></div>
+      <div class="full"><label>Message</label><textarea></textarea></div>
+      <div class="full"><button type="button" onclick="window.location.href='mailto:hello@radiotulum.com';">Send</button></div>
+    </form>
+  </section>
+</BaseLayout>

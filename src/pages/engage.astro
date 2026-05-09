@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { engageFormats } from "../data/site";
+---
+
+<BaseLayout title="Engage" description="Bring a show, screening, residency or experiment to Radio Tulum. We host, curate and produce multidisciplinary projects.">
+  <section class="page-hero">
+    <span class="eyebrow">Open call</span>
+    <h1>Engage</h1>
+    <p>Bring a show. Bring a screening. Bring a strange idea you have been carrying around.</p>
+  </section>
+
+  <section class="section section--narrow">
+    <span class="section-eyebrow">What we host</span>
+    <h2 class="section-title">A platform for artistic projects of all kinds.</h2>
+    <p class="section-lead">Radio Tulum welcomes proposals for residencies, performances, screenings, talks, listening sessions, exhibitions and experiments we have not seen before.</p>
+
+    <div class="services">
+      {
+        engageFormats.map(([title, body]) => (
+          <div class="service">
+            <h4>{title}</h4>
+            <p>{body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="spacer"></div>
+
+    <h2 class="section-title">Send a proposal.</h2>
+    <p class="section-lead">A paragraph is plenty. A treatment is welcome. A demo is gold.</p>
+    <form class="contact-form">
+      <div><label>Your name</label><input type="text" /></div>
+      <div><label>Email</label><input type="email" /></div>
+      <div class="full"><label>Project title</label><input type="text" /></div>
+      <div class="full"><label>Tell us about it</label><textarea></textarea></div>
+      <div class="full"><label>Links (Vimeo, SoundCloud, IG…)</label><input type="text" /></div>
+      <div class="full"><button type="button" onclick="window.location.href='mailto:hello@radiotulum.com?subject=Radio%20Tulum%20Proposal';">Send proposal</button></div>
+    </form>
+  </section>
+</BaseLayout>
