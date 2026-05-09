@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { sponsorTiers } from "../data/site";
+---
+
+<BaseLayout title="Sponsor" description="Radio Tulum has been free and ad-free for over four years. Help us keep the signal independent.">
+  <section class="page-hero">
+    <span class="eyebrow">Free · Ad-free · Independent</span>
+    <h1>Sponsor</h1>
+    <p>Hundreds of hours of original community radio every month. Built by a small team. Kept free and ad-free for over four years.</p>
+  </section>
+
+  <section class="section section--narrow">
+    <span class="section-eyebrow">Why support</span>
+    <h2 class="section-title">Independence costs something.</h2>
+    <p class="section-lead">Bandwidth, equipment, a roof, the people who tend it. We do this for the love of it — your sponsorship lets us keep doing it without selling the airtime.</p>
+
+    <div class="tiers">
+      {
+        sponsorTiers.map((tier) => (
+          <div class="tier" style={tier.featured ? "border-color: var(--terracotta); transform: scale(1.03);" : undefined}>
+            <h3>{tier.title}</h3>
+            <div class="amount">{tier.amount}<small>{tier.period}</small></div>
+            <p>{tier.body}</p>
+            <ul>
+              {tier.perks.map((perk) => <li>{perk}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="spacer"></div>
+    <div class="center">
+      <a href="/contact" class="hero-cta" style="background: var(--ink); color: var(--sand);">Become a sponsor</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { reviews } from "../data/site";
+---
+
+<BaseLayout title="Reviews" description="Reviews of cultural events, shows and performances curated by Radio Tulum.">
+  <section class="page-hero">
+    <span class="eyebrow">Words on culture</span>
+    <h1>Reviews</h1>
+    <p>Notes on the shows, gatherings and performances passing through Tulum and beyond.</p>
+  </section>
+
+  <section class="section section--narrow">
+    {
+      reviews.map(([date, meta, title, body]) => (
+        <article class="review">
+          <div class="meta">
+            <div>{date.toUpperCase()}</div>
+            <div style="margin-top:6px; color: var(--ink-soft);">{meta}</div>
+          </div>
+          <div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>

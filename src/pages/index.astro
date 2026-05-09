@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { homeSchedule } from "../data/site";
+---
+
+<BaseLayout footerVariant="home">
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Live from Tulum, Mexico</span>
+      <h1>Enter the <strong>Multiverse</strong></h1>
+      <p>An independent voice broadcasting the song of humanity — curated radio, original production, and an open house for artists, scientists, philosophers, misfits and thinkers.</p>
+      <a href="#listen" class="hero-cta"><span class="dot"></span> Tune in now</a>
+    </div>
+  </section>
+
+  <section class="listen" id="listen">
+    <div class="listen-wrap">
+      <div>
+        <span class="section-eyebrow">On Air</span>
+        <h2>The sound of an independent town.</h2>
+        <p>Stream the live broadcast 24/7. Original shows, deep selections, field recordings from the Yucatán, and conversations with the global artistic community.</p>
+        <p>Built free and ad-free for more than four years — every play supports an independent voice.</p>
+      </div>
+      <div class="player-box">
+        <iframe class="player-frame" src="https://embed.radio.co/player/0db17f8.html" title="Radio Tulum live player" allow="autoplay" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission">
+    <blockquote>
+      "To orchestrate the song of humanity and discover the melodies which connect us all."
+      <cite>— Radio Tulum</cite>
+    </blockquote>
+  </section>
+
+  <section class="section">
+    <span class="section-eyebrow">Programming</span>
+    <h2 class="section-title">This week on the air</h2>
+    <p class="section-lead">A rotating roster of resident hosts and visiting voices. All times Tulum local (CST).</p>
+
+    <div class="schedule">
+      {
+        homeSchedule.map(([day, show, host, time]) => (
+          <div class="show-card">
+            <div class="day">{day}</div>
+            <h3>{show}</h3>
+            <div class="host">{host}</div>
+            <div class="time">{time}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="section-eyebrow">What we do</span>
+    <h2 class="section-title">A house for artists, by artists.</h2>
+    <p class="section-lead">Three doors into the same project — broadcast, production, and a place to gather.</p>
+
+    <div class="pillars">
+      <article class="pillar">
+        <img src="/assets/feature.jpg" alt="Production" />
+        <div class="pillar-body">
+          <h3>Production</h3>
+          <p>Twenty years of event curation, visual design, film, drone and VR — past clients include Art Basel, Google and Karl Lagerfeld.</p>
+          <a href="/production">Learn more</a>
+        </div>
+      </article>
+      <article class="pillar">
+        <img src="/assets/hero.jpg" alt="Spaces" />
+        <div class="pillar-body">
+          <h3>Spaces</h3>
+          <p>A boutique hotel and a 500&nbsp;m² open-air venue in the centre of Tulum, plus a beachfront location at Carretera Boca Paila Km 8.</p>
+          <a href="/spaces">See the spaces</a>
+        </div>
+      </article>
+      <article class="pillar">
+        <img src="/assets/feature-2.jpeg" alt="Engage" />
+        <div class="pillar-body">
+          <h3>Engage</h3>
+          <p>Bring a show, a screening, a residency, an experiment. We host, curate and produce multidisciplinary projects of every shape.</p>
+          <a href="/engage">Pitch us</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="section-eyebrow">Watch</span>
+    <h2 class="section-title">From the studio to the screen.</h2>
+    <p class="section-lead">A taste of recent productions from the Radio Tulum team.</p>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/Bo4Rjn7ymyE" title="Radio Tulum featured video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="mission">
+    <blockquote>
+      Free and ad-free for over four years. Hundreds of hours of original radio every month.
+      <cite><a href="/sponsor" style="color:var(--terracotta); text-decoration: none; border-bottom: 1px solid var(--terracotta);">Become a sponsor →</a></cite>
+    </blockquote>
+  </section>
+</BaseLayout>

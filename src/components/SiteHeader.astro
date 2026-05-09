@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+
+const { currentPath } = Astro.props as { currentPath: string };
+---
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="/" class="brand">
+      <img src="/assets/logo.png" alt="Radio Tulum" />
+      <span>{site.name}</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="navlinks">
+      {
+        site.nav.map((item) => (
+          <li><a href={item.href} class={currentPath === item.href ? "active" : undefined}>{item.label}</a></li>
+        ))
+      }
+    </ul>
+  </div>
+</header>

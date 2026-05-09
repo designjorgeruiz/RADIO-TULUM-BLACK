@@ -1,0 +1,31 @@
+---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import "../styles/global.css";
+import { site } from "../data/site";
+
+const { title, description, footerVariant = "default" } = Astro.props as {
+  title?: string;
+  description?: string;
+  footerVariant?: "default" | "home";
+};
+
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Independent Community Radio`;
+const pageDescription = description ?? site.description;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" href="/assets/logo.png" />
+  </head>
+  <body>
+    <SiteHeader currentPath={Astro.url.pathname} />
+    <slot />
+    <SiteFooter variant={footerVariant} />
+  </body>
+</html>
