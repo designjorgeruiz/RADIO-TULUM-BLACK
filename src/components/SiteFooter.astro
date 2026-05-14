@@ -7,14 +7,13 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
 <footer class="site-footer">
   <div class="footer-wrap">
     <div>
-      <div class="brand" style="color: var(--sand);"><img src="/assets/logo.png" alt="" /><span>{site.name}</span></div>
-      <p style="margin-top: 16px;">Independent community radio and production house. Tulum, Quintana Roo, Mexico.</p>
+      <div class="brand footer-brand"><img src="/assets/logo.png" alt="" /><span>{site.name}</span></div>
+      <p style="margin-top: 16px;">{site.tagline}. Broadcasting from Tulum and staying live through the current Radio.co stream.</p>
       {
         variant === "home" && (
           <div class="socials">
             <a href={site.socials.facebook} aria-label="Facebook" target="_blank" rel="noopener">f</a>
             <a href={site.socials.youtube} aria-label="YouTube" target="_blank" rel="noopener">▶</a>
-            <a href="#" aria-label="Instagram">◎</a>
           </div>
         )
       }
@@ -22,50 +21,33 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
     <div>
       <h4>Listen</h4>
       <ul>
-        <li><a href="/#listen">Live stream</a></li>
-        {
-          variant === "home" ? (
-            <>
-              <li><a href="/#listen">Schedule</a></li>
-              <li><a href="https://tunein.com/radio/Radio-Tulum-s273434/" target="_blank" rel="noopener">TuneIn</a></li>
-            </>
-          ) : (
-            <>
-              <li><a href="/radio-shows">Radio Shows</a></li>
-              <li><a href="/about">About</a></li>
-            </>
-          )
-        }
+        <li><a href="/#listen">Tune in live</a></li>
+        <li><a href="/radio-shows">Radio Shows</a></li>
+        <li><a href={site.apps.android} target="_blank" rel="noopener">Android app</a></li>
+        <li><a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a></li>
       </ul>
     </div>
     <div>
-      <h4>Visit</h4>
+      <h4>Explore</h4>
       <ul>
-        <li><a href="/spaces">Hotel</a></li>
-        <li><a href="/beach">Beach</a></li>
-        {
-          variant === "home" ? (
-            <li><a href="/contact">Contact</a></li>
-          ) : (
-            <>
-              <li><a href="/store">Shop</a></li>
-              <li><a href="/contact">Contact</a></li>
-            </>
-          )
-        }
-      </ul>
-    </div>
-    <div>
-      <h4>Get involved</h4>
-      <ul>
-        <li><a href="/engage">Engage</a></li>
-        <li><a href="/sponsor">Sponsor</a></li>
+        <li><a href="/about">About</a></li>
         <li><a href="/production">Production</a></li>
+        <li><a href="/spaces">Spaces</a></li>
+        <li><a href="/store">Store</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="/sponsor">Sponsor</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+        <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
       </ul>
     </div>
   </div>
   <div class="legal">
-    <span>© {new Date().getFullYear()} {site.name} — All rights reserved</span>
-    <span>Tulum · Quintana Roo · México</span>
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <span>{site.location}</span>
   </div>
 </footer>

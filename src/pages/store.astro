@@ -1,137 +1,37 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { products } from "../data/site";
+import { site, storeNotes } from "../data/site";
 ---
 
-<BaseLayout title="Shop" description="Radio Tulum merchandise — organic cotton tote bags, t-shirts, prints and limited edition vinyl.">
+<BaseLayout title="Store" description="Store and merch updates for Radio Tulum. This version does not offer live checkout.">
   <section class="page-hero">
-    <span class="eyebrow">Wear the signal</span>
-    <h1>Shop</h1>
-    <p>Small batches. Built to last. Every order helps keep the broadcast independent and ad-free.</p>
+    <span class="eyebrow">Store status</span>
+    <h1>Store</h1>
+    <p>
+      This page is live as an information hub only. There is currently no checkout flow or direct purchase functionality on the site.
+    </p>
   </section>
 
   <section class="section">
-    <div class="store-note">
-      <strong>Heads up:</strong> The Radio Tulum store is curated and produced in small editions. Some items appear only once a year. Sponsors get first access — <a href="/sponsor" style="border-bottom:1px solid var(--terracotta); color: var(--terracotta);">become a sponsor</a> to skip the line.
+    <div class="note-box">
+      <strong>Important:</strong> the store is not taking orders through this v1 site.
+      Use this page for future updates only.
     </div>
 
-    <div class="store-grid">
+    <div class="info-grid">
       {
-        products.map((product) => (
-          <article class="product">
-            {product.badge && <span class:list={["badge", product.accent && "terra"]}>{product.badge}</span>}
-            <div class="product-image">
-              <div class="logo-watermark"><img src="/assets/logo.png" alt="" /></div>
-            </div>
-            <div class="product-body">
-              <h3>{product.title}</h3>
-              <div class="price">{product.price}</div>
-              <p>{product.body}</p>
-              <button class:list={["product-cta", product.disabled && "sold-out"]} disabled={product.disabled}>{product.cta}</button>
-            </div>
+        storeNotes.map((item) => (
+          <article class="info-card">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
           </article>
         ))
       }
     </div>
 
-    <div class="spacer"></div>
-    <p class="center" style="color: var(--ink-soft); font-size: 13px;">All proceeds support free, independent, ad-free community radio.</p>
+    <div class="cta-row">
+      <a href={site.sponsorUrl} class="button-link" target="_blank" rel="noopener">Support instead</a>
+      <a href="/contact" class="button-link secondary">Contact Radio Tulum</a>
+    </div>
   </section>
-
-  <style>
-    .store-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 28px;
-      margin-top: 32px;
-    }
-    .product {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform .25s ease, box-shadow .25s ease;
-      position: relative;
-    }
-    .product:hover { transform: translateY(-3px); box-shadow: 0 30px 50px -30px rgba(28,26,23,.25); }
-    .product-image {
-      aspect-ratio: 1/1;
-      background: var(--sand-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-    .product-image img { width: 100%; height: 100%; object-fit: cover; }
-    .product-image .logo-watermark {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--sand-deep) 0%, var(--sand) 100%);
-    }
-    .product-image .logo-watermark img { width: 55%; height: auto; opacity: 0.85; object-fit: contain; }
-    .product-body { padding: 22px 22px 24px; flex: 1; display: flex; flex-direction: column; }
-    .product-body h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 600;
-      font-size: 22px;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-    .product-body .price {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--terracotta);
-      margin-bottom: 10px;
-    }
-    .product-body p { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 18px; flex: 1; }
-    .product-cta {
-      align-self: flex-start;
-      background: var(--ink);
-      color: var(--sand);
-      border: 0;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-size: 11px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .2s ease;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .product-cta:hover { background: var(--terracotta); color: var(--sand); }
-    .product-cta:disabled, .product-cta.sold-out {
-      background: transparent;
-      color: var(--ink-soft);
-      border: 1px solid var(--line);
-      cursor: not-allowed;
-    }
-    .badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(28,26,23,.85);
-      color: var(--sand);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 10px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .badge.terra { background: var(--terracotta); }
-    .store-note {
-      background: var(--sand-deep);
-      border-radius: 14px;
-      padding: 24px 28px;
-      margin-bottom: 32px;
-      font-size: 14px;
-      color: var(--ink-soft);
-      border-left: 4px solid var(--terracotta);
-    }
-  </style>
 </BaseLayout>

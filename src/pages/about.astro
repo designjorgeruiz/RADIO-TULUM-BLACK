@@ -1,54 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
 ---
 
-<BaseLayout title="About" description="About Radio Tulum (RTLM) — a not-for-profit community radio and production house, founded by Mandeep Bhatia in Tulum, Mexico.">
+<BaseLayout title="About" description="About Radio Tulum — an independent voice rooted in Tulum.">
   <section class="page-hero">
-    <span class="eyebrow">Independent · Multidisciplinary · Tulum</span>
+    <span class="eyebrow">Independent · Tulum · Ongoing</span>
     <h1>About</h1>
-    <p>RTLM is a not-for-profit community radio and production house — a curated independent voice run by artists, scientists, philosophers, misfits and thinkers.</p>
+    <p>
+      Radio Tulum is an independent voice from Tulum — built around live radio, cultural exchange,
+      and creative collaboration.
+    </p>
   </section>
 
-  <section class="section section--narrow">
-    <span class="section-eyebrow">The project</span>
-    <h2 class="section-title">A progressive multidisciplinary platform.</h2>
-    <p class="section-lead">Radio Tulum (RTLM) collaborates, investigates, researches and co-creates through a gallery, event locations, a radio station, and original video and documentary content. The work moves across music, film, TV, art exhibitions, installations and radio programming — always built around meaningful, high-quality content that reflects on the contemporary human condition.</p>
-  </section>
-
-  <section class="section">
-    <div class="split">
-      <img src="/assets/feature.jpg" alt="Mandeep Bhatia, founder" />
-      <div>
-        <span class="section-eyebrow">Founder</span>
-        <h2>Mandeep Bhatia.</h2>
-        <p>The station was started seven years ago by Mandeep Bhatia, who wanted to create an independent voice in this magical town. Together with his partner — a working artist — they opened an underground place for artists, by artists.</p>
-        <p>What began as a single broadcast has since grown into a production house, a venue, a beach location, and a small community of regular collaborators.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="mission">
-    <blockquote>
-      "To unite every original artist with the global community — providing a better and easier way to evolve consciously into a fair artistic world."
-      <cite>— RTLM Manifesto</cite>
-    </blockquote>
-  </section>
-
-  <section class="section section--narrow">
-    <span class="section-eyebrow">What we believe</span>
-    <h2 class="section-title">The melodies that connect us all.</h2>
-    <p class="section-lead">We believe in the global connection between artists. We believe radio is still one of the freest forms we have. We believe a small place can carry a long signal. We believe the contemporary human condition is worth examining out loud, every day, in good company.</p>
-
-    <div class="services">
-      <div class="service"><h4>Independent</h4><p>Free and ad-free for over four years. No paid placements on the broadcast.</p></div>
-      <div class="service"><h4>Not-for-profit</h4><p>Sponsorships and bookings cover the work. Surplus goes back into programming.</p></div>
-      <div class="service"><h4>Multidisciplinary</h4><p>Audio, film, image, installation, performance, conversation. The medium follows the idea.</p></div>
-      <div class="service"><h4>Community-built</h4><p>Hosts, residents, collaborators and volunteers — most of them in the room.</p></div>
-    </div>
-
-    <div class="spacer"></div>
-    <div class="center">
-      <a href="/engage" class="hero-cta" style="background: var(--ink); color: var(--sand);">Get involved</a>
-    </div>
+  <section class="section section--narrow text-block">
+    <span class="section-eyebrow">Welcome to Radio Tulum</span>
+    <h2 class="section-title">A platform first, a fixed format second.</h2>
+    <p>
+      Radio Tulum connects broadcasting, creative production, and physical space. The project moves
+      through sound, gatherings, collaborations, and documentation without pretending to be more settled than it is.
+    </p>
+    <p>
+      This version of the site focuses on the public essentials: how to listen, how to reach the team,
+      how to support the station, and where production or space-related conversations can begin.
+    </p>
+    <p>
+      The core idea remains simple: <strong>{site.tagline}</strong>.
+    </p>
   </section>
 </BaseLayout>
