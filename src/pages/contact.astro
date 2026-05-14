@@ -1,43 +1,46 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const emailHref = `mailto:${site.contactEmail}?subject=Radio%20Tulum`;
 ---
 
-<BaseLayout title="Contact" description="Get in touch with Radio Tulum — bookings, productions, partnerships and visits.">
+<BaseLayout title="Contact" description="Contact Radio Tulum about listening, production, spaces, partnerships, or support.">
   <section class="page-hero">
-    <span class="eyebrow">Say hello</span>
+    <span class="eyebrow">Get in touch</span>
     <h1>Contact</h1>
-    <p>Bookings, productions, residencies, sponsorship — we read everything.</p>
+    <p>
+      For listening questions, productions, partnerships, spaces, or support, contact Radio Tulum directly.
+    </p>
   </section>
 
   <section class="section section--narrow">
-    <div class="split" style="grid-template-columns: 1fr 1fr;">
-      <div>
-        <span class="section-eyebrow">Studio</span>
-        <h2>Tulum Centre</h2>
-        <p>500&nbsp;m² open-air venue and boutique hotel.<br />Tulum, Quintana Roo, México.</p>
-        <div class="spacer" style="height: 24px;"></div>
-        <span class="section-eyebrow">Beach</span>
-        <h2>Boca Paila Km 8</h2>
-        <p>Carretera Tulum – Boca Paila Km 8.<br />Beachfront broadcasts and events.</p>
-      </div>
-      <div>
-        <span class="section-eyebrow">Direct</span>
-        <h2>Get in touch</h2>
-        <p style="margin-bottom: 6px;">General &nbsp; <a href="mailto:hello@radiotulum.com" style="border-bottom:1px solid var(--ink);">hello@radiotulum.com</a></p>
-        <p style="margin-bottom: 6px;">Production &nbsp; <a href="mailto:production@radiotulum.com" style="border-bottom:1px solid var(--ink);">production@radiotulum.com</a></p>
-        <p style="margin-bottom: 6px;">Bookings &nbsp; <a href="mailto:bookings@radiotulum.com" style="border-bottom:1px solid var(--ink);">bookings@radiotulum.com</a></p>
-      </div>
+    <div class="info-grid single-column">
+      <article class="info-card">
+        <h3>Email</h3>
+        <p><a href={emailHref}>{site.contactEmail}</a></p>
+      </article>
+      <article class="info-card">
+        <h3>Apps</h3>
+        <p>Listen through the public Android and iPhone apps while the current stream remains active.</p>
+        <div class="app-links compact">
+          <a href={site.apps.android} target="_blank" rel="noopener">Android app</a>
+          <a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a>
+        </div>
+      </article>
+      <article class="info-card">
+        <h3>Social</h3>
+        <p>
+          <a href={site.socials.facebook} target="_blank" rel="noopener">Facebook</a>
+          ·
+          <a href={site.socials.youtube} target="_blank" rel="noopener">YouTube</a>
+        </p>
+      </article>
     </div>
 
     <div class="spacer"></div>
-
-    <h2 class="section-title">Or write here.</h2>
-    <form class="contact-form">
-      <div><label>Your name</label><input type="text" /></div>
-      <div><label>Email</label><input type="email" /></div>
-      <div class="full"><label>Subject</label><input type="text" /></div>
-      <div class="full"><label>Message</label><textarea></textarea></div>
-      <div class="full"><button type="button" onclick="window.location.href='mailto:hello@radiotulum.com';">Send</button></div>
-    </form>
+    <div class="center">
+      <a href={emailHref} class="button-link">Email Radio Tulum</a>
+    </div>
   </section>
 </BaseLayout>

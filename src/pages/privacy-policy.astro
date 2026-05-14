@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Privacy Policy" description="Basic privacy information for the Radio Tulum website and linked apps.">
+  <section class="page-hero">
+    <span class="eyebrow">Privacy</span>
+    <h1>Privacy Policy</h1>
+    <p>
+      A simple overview of how this website may handle information and which third-party services are involved.
+    </p>
+  </section>
+
+  <section class="section section--narrow text-block">
+    <h2 class="section-title">What this site does</h2>
+    <p>
+      This website provides information about Radio Tulum, links to listen live, links to mobile apps,
+      and ways to contact or support the project.
+    </p>
+
+    <h2 class="section-title">Information you may share</h2>
+    <p>
+      If you email Radio Tulum directly, the team may receive your name, email address, and any other information you include in your message.
+    </p>
+
+    <h2 class="section-title">Third-party services</h2>
+    <p>
+      This site links to or embeds third-party services including the current Radio.co player, app stores, PayPal, and social platforms.
+      Those services may collect data according to their own privacy policies.
+    </p>
+
+    <h2 class="section-title">Technical data</h2>
+    <p>
+      Like most websites, hosting or embedded services may process basic technical information such as IP address,
+      browser type, device information, or standard request logs in order to deliver the site and media player.
+    </p>
+
+    <h2 class="section-title">Cookies and similar technologies</h2>
+    <p>
+      Radio Tulum may rely on cookies or similar technologies used by the site host or embedded third-party services.
+      This policy does not claim to list every third-party cookie individually.
+    </p>
+
+    <h2 class="section-title">Contact</h2>
+    <p>
+      For privacy-related questions about this website, contact
+      <a href={`mailto:${site.contactEmail}`}> {site.contactEmail}</a>.
+    </p>
+  </section>
+</BaseLayout>
