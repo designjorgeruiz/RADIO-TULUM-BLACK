@@ -1,29 +1,28 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { reviews } from "../data/site";
 ---
 
-<BaseLayout title="Reviews" description="Reviews of cultural events, shows and performances curated by Radio Tulum.">
+<BaseLayout title="Reviews" description="Editorial notes and reviews connected to Radio Tulum.">
   <section class="page-hero">
-    <span class="eyebrow">Words on culture</span>
+    <span class="eyebrow">Editorial</span>
     <h1>Reviews</h1>
-    <p>Notes on the shows, gatherings and performances passing through Tulum and beyond.</p>
+    <p>
+      Radio Tulum may publish editorial notes, reviews, or cultural observations here as new material is confirmed.
+    </p>
   </section>
 
-  <section class="section section--narrow">
-    {
-      reviews.map(([date, meta, title, body]) => (
-        <article class="review">
-          <div class="meta">
-            <div>{date.toUpperCase()}</div>
-            <div style="margin-top:6px; color: var(--ink-soft);">{meta}</div>
-          </div>
-          <div>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </div>
-        </article>
-      ))
-    }
+  <section class="section section--narrow text-block">
+    <span class="section-eyebrow">Current status</span>
+    <h2 class="section-title">Archive in progress.</h2>
+    <p>
+      This page stays online so existing links keep working, but it does not present dated coverage that has not been validated for this release.
+    </p>
+    <p>
+      Check back for future editorial updates or use the contact page if you need the team directly.
+    </p>
+    <div class="cta-row">
+      <a href="/contact" class="button-link">Contact Radio Tulum</a>
+      <a href="/" class="button-link secondary">Back home</a>
+    </div>
   </section>
 </BaseLayout>

@@ -2,6 +2,14 @@
 import { site } from "../data/site";
 
 const { currentPath } = Astro.props as { currentPath: string };
+
+const isActive = (href: string) => {
+  if (href === "/") {
+    return currentPath === "/";
+  }
+
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
 ---
 
 <header class="site-header">
@@ -10,11 +18,17 @@ const { currentPath } = Astro.props as { currentPath: string };
       <img src="/assets/logo.png" alt="Radio Tulum" />
       <span>{site.name}</span>
     </a>
-    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <button
+      class="nav-toggle"
+      aria-label="Toggle menu"
+      onclick="document.getElementById('navlinks')?.classList.toggle('open')"
+    >
+      ☰
+    </button>
     <ul class="nav-links" id="navlinks">
       {
         site.nav.map((item) => (
-          <li><a href={item.href} class={currentPath === item.href ? "active" : undefined}>{item.label}</a></li>
+          <li><a href={item.href} class={isActive(item.href) ? "active" : undefined}>{item.label}</a></li>
         ))
       }
     </ul>

@@ -1,46 +1,38 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, spaceHighlights } from "../data/site";
 ---
 
-<BaseLayout title="Hotel" description="A boutique hotel and 500m² open-air event location in the centre of Tulum, plus a beachfront site at Boca Paila Km 8.">
+<BaseLayout title="Spaces" description="Spaces connected to Radio Tulum in town and through beachside collaborations.">
   <section class="page-hero">
-    <span class="eyebrow">Tulum Centre · Boca Paila</span>
-    <h1>Hotel</h1>
-    <p>A boutique hotel, a 500&nbsp;m² open-air venue, and a beachfront location — built for gatherings of all shapes.</p>
+    <span class="eyebrow">Tulum-based spaces</span>
+    <h1>Spaces</h1>
+    <p>
+      Radio Tulum connects live broadcasting with physical spaces for meetings, collaborations, and cultural activity.
+    </p>
   </section>
 
   <section class="section">
-    <div class="split">
-      <div>
-        <span class="section-eyebrow">Tulum Centre</span>
-        <h2>An open-air venue at the heart of town.</h2>
-        <p>500 square metres of open-air space, programmed across the year with concerts, screenings, talks, classes, residencies and private events.</p>
-        <p>The boutique hotel above is small by design — a place for visiting artists, journalists and friends of the station to stay close to the work.</p>
-      </div>
-      <img src="/assets/hero.jpg" alt="Tulum Centre venue" />
+    <div class="info-grid">
+      {
+        spaceHighlights.map((item) => (
+          <article class="info-card">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
     </div>
-  </section>
 
-  <section class="section">
-    <div class="split">
-      <img src="/assets/feature.jpg" alt="Boca Paila beach location" />
-      <div>
-        <span class="section-eyebrow">Boca Paila Km 8</span>
-        <h2>The beachfront broadcast.</h2>
-        <p>Carretera Tulum – Boca Paila Km 8. A second site on the sand for sunset broadcasts, brand activations, photo shoots and intimate live sessions.</p>
-        <p>Available to host private events and partner productions year-round.</p>
-      </div>
+    <div class="note-box">
+      <strong>Hotel note:</strong> accommodation details may live on a separate property site.
+      For the latest hotel-specific information, check
+      <a href={site.hotelUrl} target="_blank" rel="noopener"> radiotulumhotel.com</a>.
     </div>
-  </section>
 
-  <section class="mission">
-    <blockquote>
-      "An underground place for artists, by artists."
-      <cite>— Mandeep Bhatia, founder</cite>
-    </blockquote>
-  </section>
-
-  <section class="section center">
-    <a href="/contact" class="hero-cta" style="background: var(--ink); color: var(--sand);">Enquire about a space</a>
+    <div class="cta-row">
+      <a href="/contact" class="button-link">Ask about spaces</a>
+      <a href={site.hotelUrl} class="button-link secondary" target="_blank" rel="noopener">Hotel site</a>
+    </div>
   </section>
 </BaseLayout>
