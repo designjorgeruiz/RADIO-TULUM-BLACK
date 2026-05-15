@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { productionServices } from "../data/site";
+import { productionClients, productionServices } from "../data/site";
 ---
 
 <BaseLayout title="Production" description="Production support from Radio Tulum across radio, events, and visual storytelling.">
@@ -8,16 +8,18 @@ import { productionServices } from "../data/site";
     <span class="eyebrow">Production support</span>
     <h1>Production</h1>
     <p>
-      Radio Tulum also operates as a creative production partner for projects that fit its independent and cultural direction.
+      Radio Tulum operates as an international production partner for events, broadcasts, installations,
+      visual content, and cultural experiences in Tulum or anywhere else the work makes sense.
     </p>
   </section>
 
   <section class="section section--narrow text-block">
     <span class="section-eyebrow">Capabilities</span>
-    <h2 class="section-title">Built for collaborations, not inflated promises.</h2>
+    <h2 class="section-title">More than twenty years of production experience, shaped for cultural work.</h2>
     <p>
-      If you are reaching out about a broadcast, event, visual production, or brand collaboration,
-      this is the place to start. The team can scope what makes sense from there.
+      The original Radio Tulum production page positioned the team as curators, visual architects,
+      filmmakers, coordinators, designers, artists, and thinkers. The practical offer is still the same:
+      bring the brief, the event, or the question, and scope the right production stack from there.
     </p>
   </section>
 
@@ -31,6 +33,10 @@ import { productionServices } from "../data/site";
           </div>
         ))
       }
+    </div>
+
+    <div class="note-box">
+      <strong>Selected clients:</strong> {productionClients.join(" · ")}.
     </div>
 
     <div class="spacer"></div>

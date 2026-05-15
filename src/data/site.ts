@@ -1,6 +1,7 @@
 export type NavItem = {
   href: string;
   label: string;
+  external?: boolean;
 };
 
 export type InfoCard = {
@@ -14,13 +15,15 @@ export const site = {
   name: "Radio Tulum",
   title: "An Independent Voice from Tulum.",
   description:
-    "Welcome to Radio Tulum — an independent voice broadcasting from Tulum with live radio, cultural programming, production support, and spaces for collaborations.",
+    "Radio Tulum is a not-for-profit community radio and production house broadcasting from Tulum with an independent voice across radio, film, events, and cultural collaborations.",
   tagline: "An Independent Voice",
-  location: "Tulum, Quintana Roo, Mexico.",
+  location: "Tulum Town, Quintana Roo, Mexico.",
   contactEmail: "radiotulum1@gmail.com",
   sponsorUrl: "https://paypal.me/radiotulum",
   playerUrl: "https://embed.radio.co/player/0db17f8.html",
+  streamUrl: "https://streaming.radio.co/s510dd57df/listen",
   hotelUrl: "https://www.radiotulumhotel.com/",
+  address: "Calle Sol Oriente, between Alfa & Jupiter, Tulum Town, Mexico",
   apps: {
     android: "https://play.google.com/store/apps/details?id=com.radioco.hc9b1afd",
     ios: "https://apps.apple.com/mx/app/radio-tulum/id1142229505"
@@ -28,11 +31,14 @@ export const site = {
   nav: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
+    { href: "https://www.radiotulumhotel.com/", label: "Hotel", external: true },
+    { href: "/beach", label: "Beach" },
     { href: "/radio-shows", label: "Radio Shows" },
+    { href: "/store", label: "Shop" },
     { href: "/production", label: "Production" },
-    { href: "/spaces", label: "Spaces" },
     { href: "/sponsor", label: "Sponsor" },
-    { href: "/store", label: "Store" },
+    { href: "/engage", label: "Engage" },
+    { href: "/reviews", label: "Reviews" },
     { href: "/contact", label: "Contact" }
   ] satisfies NavItem[],
   socials: {
@@ -44,99 +50,143 @@ export const site = {
 export const homeHighlights: InfoCard[] = [
   {
     title: "Live radio",
-    body: "Tune in live through the Radio.co player while the next phase of the platform is prepared.",
+    body: "Tune into the station through the persistent player, the direct stream, or the official Radio Tulum apps.",
     href: "/radio-shows",
     cta: "Listen now"
   },
   {
-    title: "Production",
-    body: "Radio, film, events, and creative support for projects that need a sharp cultural point of view.",
+    title: "Production house",
+    body: "Radio Tulum develops meaningful productions across music, film, TV, events, installations, and cultural programming.",
     href: "/production",
-    cta: "See production"
+    cta: "See capabilities"
   },
   {
-    title: "Spaces",
-    body: "A Tulum-based platform connected to broadcasts, gatherings, collaborations, and hospitality.",
-    href: "/spaces",
-    cta: "Explore spaces"
+    title: "Community platform",
+    body: "Run by artists, scientists, philosophers, misfits, and thinkers, the station stays rooted in collaboration and cultural dialogue.",
+    href: "/engage",
+    cta: "Bring a proposal"
   }
 ];
 
 export const broadcastFormats: InfoCard[] = [
   {
-    title: "Tune in live",
-    body: "The live stream remains the clearest way to hear what Radio Tulum is broadcasting right now."
+    title: "Artist portraits",
+    body: "Programs centered on singular voices, practices, and creative trajectories."
   },
   {
-    title: "Music and curation",
-    body: "Selections, guest sets, and genre-spanning programming shaped around independent listening."
+    title: "Talks",
+    body: "Conversations and dialogues shaped around the contemporary human condition."
   },
   {
-    title: "Conversations and culture",
-    body: "Interviews, spoken-word segments, and cultural programming connected to the wider Radio Tulum community."
+    title: "Investigations",
+    body: "Research-led audio work that follows social, cultural, and philosophical questions."
+  },
+  {
+    title: "Signature shows",
+    body: "Recurring formats that define the tone and identity of the station."
+  },
+  {
+    title: "Electronica",
+    body: "Independent electronic selections, mixes, and genre-spanning listening sessions."
   }
 ];
 
 export const productionServices: InfoCard[] = [
   {
-    title: "Creative direction",
-    body: "Concept development, curation, and project framing for branded or independent work."
+    title: "Event consulting",
+    body: "Curatorial direction and event strategy for cultural, branded, or independent productions."
   },
   {
-    title: "Radio and audio",
-    body: "Broadcast support, recording, live sessions, and audio-led formats."
+    title: "Visual design",
+    body: "Visual systems, spatial interventions, projection thinking, and design support."
   },
   {
-    title: "Film and visual content",
-    body: "Documentary, editorial, and event-oriented visual production."
+    title: "Audio recording and mastering",
+    body: "Recording support, broadcast capture, and audio finishing for live or produced formats."
   },
   {
-    title: "Events and collaborations",
-    body: "On-site production support for cultural events, partnerships, screenings, and special programming."
+    title: "Video and photography",
+    body: "Editorial, documentary, event, and campaign-oriented moving image and still production."
+  },
+  {
+    title: "Mapping and projections",
+    body: "Orb projections, video mapping, VJ support, and immersive visual treatments."
+  },
+  {
+    title: "Location and logistics",
+    body: "Location scouting, coordination, equipment sourcing, and on-the-ground production support."
   }
 ];
 
 export const spaceHighlights: InfoCard[] = [
   {
-    title: "Town base",
-    body: "Radio Tulum operates from Tulum with room for meetings, recordings, and small-format cultural activity."
+    title: "Town hotel and event base",
+    body: "The Radio Tulum Hotel in Tulum Centro doubles as a boutique stay, event location, and production-friendly base."
   },
   {
-    title: "Beach collaborations",
-    body: "Beachside broadcasts and activations can be coordinated through the Radio Tulum team when available."
+    title: "Open-air courtyard",
+    body: "A large courtyard and pool area support intimate gatherings, shoots, workshops, and hospitality-driven activations."
   },
   {
-    title: "Hospitality",
-    body: "The hotel side of the project is referenced separately so guests can find the most current accommodation details."
+    title: "Flexible use",
+    body: "Spaces can support accommodation, community events, production prep, and private cultural programming."
   }
 ];
 
 export const engageOptions: InfoCard[] = [
   {
     title: "Broadcast ideas",
-    body: "Shows, guest mixes, interviews, and other live or recorded concepts."
+    body: "Shows, guest mixes, interviews, and investigations that belong on an independent frequency."
   },
   {
-    title: "Events and screenings",
-    body: "Cultural programming that fits the independent spirit of the station."
+    title: "Events and exhibitions",
+    body: "Multidisciplinary gatherings, workshops, screenings, and installations in Tulum or beyond."
   },
   {
-    title: "Partnerships",
-    body: "Production support, brand collaborations, and community-aligned projects."
+    title: "Research and co-creation",
+    body: "Collaborations between artists, thinkers, scientists, and producers working through new questions."
   }
 ];
 
 export const storeNotes: InfoCard[] = [
   {
-    title: "Merch drops",
-    body: "Radio Tulum merchandise may return in limited releases. There is no live checkout on this version of the site."
+    title: "Unisex T-shirt",
+    body: "USD $20.00. 100% ring-spun cotton, pre-shrunk, shoulder-to-shoulder taping, and quarter-turned construction.",
+    href: "https://www.radiotulum.com/store/p4/RADIO_TULUM_Short-Sleeve_Unisex_T-Shirt.html",
+    cta: "Open product"
   },
   {
-    title: "Editions and releases",
-    body: "Future physical or digital releases can be announced here once details are confirmed."
+    title: "Eco tote bag",
+    body: "USD $22.00. 100% certified organic cotton 3/1 twill, 16 × 14 1/2 × 5 in, open main compartment, 30 lb weight limit.",
+    href: "https://www.radiotulum.com/store/p6/RADIO_TULUM_Eco_Tote_Bag.html",
+    cta: "Open product"
   },
   {
-    title: "Support the station",
-    body: "For now, the clearest support path is direct sponsorship via PayPal."
+    title: "Women's racerback tank",
+    body: "USD $25.00. 50% polyester, 25% combed ring-spun cotton, 25% rayon, relaxed fit, side-seamed construction, racerback.",
+    href: "https://www.radiotulum.com/store/p5/RADIO_TULUM_Women%27s_Racerback_Tank.html",
+    cta: "Open product"
   }
+];
+
+export const investigationTopics = [
+  "The digitalization of societal life",
+  "Purpose, vision, and awakening",
+  "Bridges between analog and digital",
+  "Practical and theoretical sustainability",
+  "Identity, its roots, and the process of redefining it"
+];
+
+export const sponsorLevels = ["$10", "$50", "$100", "$200", "$500", "or any amount that feels right"];
+
+export const productionClients = [
+  "Google",
+  "Volkswagen",
+  "MIT",
+  "Art Basel",
+  "Fashion Week NYC",
+  "Katy Perry",
+  "Karl Lagerfeld + Diet Coke",
+  "Pininfarina",
+  "Heineken"
 ];

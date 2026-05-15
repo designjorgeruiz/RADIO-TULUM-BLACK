@@ -10,12 +10,16 @@ const emailHref = `mailto:${site.contactEmail}?subject=Radio%20Tulum`;
     <span class="eyebrow">Get in touch</span>
     <h1>Contact</h1>
     <p>
-      For listening questions, productions, partnerships, spaces, or support, contact Radio Tulum directly.
+      For listening questions, productions, partnerships, spaces, or support, contact Radio Tulum directly in Tulum Town.
     </p>
   </section>
 
   <section class="section section--narrow">
     <div class="info-grid single-column">
+      <article class="info-card">
+        <h3>Address</h3>
+        <p>{site.address}</p>
+      </article>
       <article class="info-card">
         <h3>Email</h3>
         <p><a href={emailHref}>{site.contactEmail}</a></p>

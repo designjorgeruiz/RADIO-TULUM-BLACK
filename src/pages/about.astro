@@ -1,31 +1,51 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site } from "../data/site";
+import { investigationTopics, site } from "../data/site";
 ---
 
 <BaseLayout title="About" description="About Radio Tulum — an independent voice rooted in Tulum.">
   <section class="page-hero">
-    <span class="eyebrow">Independent · Tulum · Ongoing</span>
+    <span class="eyebrow">Independent · Cultural · Tulum</span>
     <h1>About</h1>
     <p>
-      Radio Tulum is an independent voice from Tulum — built around live radio, cultural exchange,
-      and creative collaboration.
+      Radio Tulum is a community radio station and production house shaped by cultural dialogue,
+      artistic exchange, and an independent point of view.
     </p>
   </section>
 
   <section class="section section--narrow text-block">
-    <span class="section-eyebrow">Welcome to Radio Tulum</span>
-    <h2 class="section-title">A platform first, a fixed format second.</h2>
+    <span class="section-eyebrow">Our essence</span>
+    <h2 class="section-title">A platform for content, investigation, and community.</h2>
     <p>
-      Radio Tulum connects broadcasting, creative production, and physical space. The project moves
-      through sound, gatherings, collaborations, and documentation without pretending to be more settled than it is.
+      At its roots, Radio Tulum operates as a cultural and community-minded platform. The station
+      produces quality content while also opening space for artistic dialogue around the social,
+      economic, political, and philosophical questions shaping the present.
     </p>
     <p>
-      This version of the site focuses on the public essentials: how to listen, how to reach the team,
-      how to support the station, and where production or space-related conversations can begin.
+      Run by artists, scientists, philosophers, misfits, and thinkers, the project moves between
+      broadcasting, film, design, installations, workshops, and community outreach without reducing
+      itself to a single format.
     </p>
     <p>
-      The core idea remains simple: <strong>{site.tagline}</strong>.
+      Tulum matters to the project not just as a location, but as a transmitter. Radio Tulum treats
+      the place as a living frequency and uses it as a base for connecting local energy with a wider
+      global audience.
     </p>
+    <p>The core idea remains simple: <strong>{site.tagline}</strong>.</p>
+  </section>
+
+  <section class="section">
+    <span class="section-eyebrow">Current investigations</span>
+    <h2 class="section-title">Questions the station keeps returning to.</h2>
+    <div class="services">
+      {
+        investigationTopics.map((topic) => (
+          <div class="service">
+            <h4>Investigation</h4>
+            <p>{topic}</p>
+          </div>
+        ))
+      }
+    </div>
   </section>
 </BaseLayout>

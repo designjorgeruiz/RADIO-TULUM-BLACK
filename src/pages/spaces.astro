@@ -8,11 +8,19 @@ import { site, spaceHighlights } from "../data/site";
     <span class="eyebrow">Tulum-based spaces</span>
     <h1>Spaces</h1>
     <p>
-      Radio Tulum connects live broadcasting with physical spaces for meetings, collaborations, and cultural activity.
+      Radio Tulum spaces connect hospitality, production, meetings, and cultural activity between town and the wider Tulum ecosystem.
     </p>
   </section>
 
   <section class="section">
+    <div class="section section--narrow" style="padding-inline: 0; padding-top: 0;">
+      <span class="section-eyebrow">Physical platform</span>
+      <h2 class="section-title">Hotel, event base, and working space.</h2>
+      <p class="section-lead">
+        The original site treated spaces as part boutique hospitality, part event infrastructure, and part cultural platform.
+      </p>
+    </div>
+
     <div class="info-grid">
       {
         spaceHighlights.map((item) => (
@@ -25,8 +33,9 @@ import { site, spaceHighlights } from "../data/site";
     </div>
 
     <div class="note-box">
-      <strong>Hotel note:</strong> accommodation details may live on a separate property site.
-      For the latest hotel-specific information, check
+      <strong>Hotel note:</strong> the original Radio Tulum hotel described a four-bedroom boutique
+      setup for 10-14 guests with a large courtyard, pool, concierge support, and optional event-production services.
+      For the latest accommodation details, check
       <a href={site.hotelUrl} target="_blank" rel="noopener"> radiotulumhotel.com</a>.
     </div>
 

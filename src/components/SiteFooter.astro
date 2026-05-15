@@ -8,7 +8,9 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
   <div class="footer-wrap">
     <div>
       <div class="brand footer-brand"><img src="/assets/logo.png" alt="" /><span>{site.name}</span></div>
-      <p style="margin-top: 16px;">{site.tagline}. Broadcasting from Tulum and staying live through the current Radio.co stream.</p>
+      <p style="margin-top: 16px;">
+        {site.tagline}. A not-for-profit community radio and production house broadcasting from Tulum.
+      </p>
       {
         variant === "home" && (
           <div class="socials">
@@ -23,6 +25,7 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
       <ul>
         <li><a href="/#listen">Tune in live</a></li>
         <li><a href="/radio-shows">Radio Shows</a></li>
+        <li><a href="/about">About</a></li>
         <li><a href={site.apps.android} target="_blank" rel="noopener">Android app</a></li>
         <li><a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a></li>
       </ul>
@@ -30,17 +33,20 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="/about">About</a></li>
         <li><a href="/production">Production</a></li>
+        <li><a href="/beach">Beach</a></li>
         <li><a href="/spaces">Spaces</a></li>
         <li><a href="/store">Store</a></li>
+        <li><a href="/reviews">Reviews</a></li>
       </ul>
     </div>
     <div>
       <h4>Contact</h4>
       <ul>
         <li><a href="/sponsor">Sponsor</a></li>
+        <li><a href="/engage">Engage</a></li>
         <li><a href="/contact">Contact</a></li>
+        <li><a href={site.hotelUrl} target="_blank" rel="noopener">Hotel</a></li>
         <li><a href="/privacy-policy">Privacy Policy</a></li>
         <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
       </ul>

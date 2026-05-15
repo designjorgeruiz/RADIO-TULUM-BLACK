@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { site } from "../data/site";
+import { site, sponsorLevels } from "../data/site";
 ---
 
 <BaseLayout title="Sponsor" description="Support Radio Tulum directly and keep the station independent.">
@@ -8,16 +8,31 @@ import { site } from "../data/site";
     <span class="eyebrow">Support the station</span>
     <h1>Sponsor</h1>
     <p>
-      Radio Tulum remains easiest to support through direct contribution while this version of the site stays intentionally lean.
+      Support the independent voice and help Radio Tulum stay free, ad-free, and community-powered.
     </p>
   </section>
 
   <section class="section section--narrow text-block">
     <span class="section-eyebrow">Direct support</span>
-    <h2 class="section-title">Keep it independent.</h2>
+    <h2 class="section-title">Donating is part of keeping the station alive.</h2>
     <p>
-      If you want to back the stream, the team, or the broader project, use the PayPal link below.
+      The original sponsor page framed support as everything from a cup of tea to a good lunch.
+      The point still holds: recurring support helps sustain hundreds of hours of monthly work across
+      radio, research, and production.
     </p>
+    <div class="services">
+      {
+        sponsorLevels.map((amount) => (
+          <div class="service">
+            <h4>Monthly support</h4>
+            <p>{amount}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="note-box">
+      One-time donations are welcome too. The live PayPal route remains the clearest direct support path.
+    </div>
     <div class="cta-row">
       <a href={site.sponsorUrl} class="button-link" target="_blank" rel="noopener">Support via PayPal</a>
       <a href="/contact" class="button-link secondary">Ask about sponsorship</a>

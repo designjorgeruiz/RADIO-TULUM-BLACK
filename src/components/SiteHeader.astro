@@ -5,6 +5,10 @@ import { site } from "../data/site";
 const { currentPath } = Astro.props as { currentPath: string };
 
 const isActive = (href: string) => {
+  if (href.startsWith("http")) {
+    return false;
+  }
+
   if (href === "/") {
     return currentPath === "/";
   }
@@ -28,7 +32,16 @@ const isActive = (href: string) => {
     <ul class="nav-links" id="navlinks">
       {
         site.nav.map((item) => (
-          <li><a href={item.href} class={isActive(item.href) ? "active" : undefined}>{item.label}</a></li>
+          <li>
+            <a
+              href={item.href}
+              class={isActive(item.href) ? "active" : undefined}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
         ))
       }
     </ul>
