@@ -42,9 +42,62 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
 </aside>
 
 <script is:inline>
+  const bindLiveCtas = (playLive, updateUi) => {
+    document.querySelectorAll("[data-live-cta]").forEach((node) => {
+      if (!(node instanceof HTMLAnchorElement) || node.dataset.playerBound === "true") {
+        return;
+      }
+
+      node.dataset.playerBound = "true";
+      node.addEventListener("click", async (event) => {
+        event.preventDefault();
+        await playLive();
+        document.querySelector("#listen")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        updateUi();
+      });
+    });
+  };
+
   const bindGlobalPlayer = () => {
     const root = document.querySelector("[data-global-player]");
-    if (!(root instanceof HTMLElement) || root.dataset.bound === "true") {
+    if (!(root instanceof HTMLElement)) {
+      return;
+    }
+
+    if (root.dataset.bound === "true") {
+      const playLive = async () => {
+        const audio = root.querySelector("#radio-player-audio");
+        const status = root.querySelector("[data-player-status]");
+        const toggle = root.querySelector("[data-player-toggle]");
+
+        if (
+          !(audio instanceof HTMLAudioElement) ||
+          !(status instanceof HTMLElement) ||
+          !(toggle instanceof HTMLButtonElement)
+        ) {
+          return;
+        }
+
+        const liveStreamUrl = audio.currentSrc || audio.src;
+        status.textContent = "Connecting to the live stream...";
+
+        try {
+          audio.pause();
+          audio.removeAttribute("src");
+          audio.load();
+          audio.src = liveStreamUrl;
+          audio.load();
+          await audio.play();
+          toggle.textContent = "Pause live";
+          toggle.setAttribute("aria-pressed", "true");
+          status.textContent = "Playing live.";
+        } catch (error) {
+          status.textContent = "Playback blocked until you interact with the page.";
+        }
+      };
+
+      const updateUi = () => {};
+      bindLiveCtas(playLive, updateUi);
       return;
     }
 
@@ -66,6 +119,7 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
 
     root.dataset.bound = "true";
     const stationId = "s510dd57df";
+    const liveStreamUrl = audio.currentSrc || audio.src;
     let trackTimer;
 
     const syncMarquee = () => {
@@ -100,6 +154,21 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
       }
     };
 
+    const playLive = async () => {
+      status.textContent = "Connecting to the live stream...";
+
+      try {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+        audio.src = liveStreamUrl;
+        audio.load();
+        await audio.play();
+      } catch (error) {
+        status.textContent = "Playback blocked until you interact with the page.";
+      }
+    };
+
     const updateUi = () => {
       const isPlaying = !audio.paused;
       toggle.textContent = isPlaying ? "Pause live" : "Play live";
@@ -125,19 +194,15 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
 
     toggle.addEventListener("click", async () => {
       if (audio.paused) {
-        status.textContent = "Connecting to the live stream...";
-
-        try {
-          await audio.play();
-        } catch (error) {
-          status.textContent = "Playback blocked until you interact with the page.";
-        }
+        await playLive();
       } else {
         audio.pause();
       }
 
       updateUi();
     });
+
+    bindLiveCtas(playLive, updateUi);
 
     audio.addEventListener("playing", updateUi);
     audio.addEventListener("pause", updateUi);

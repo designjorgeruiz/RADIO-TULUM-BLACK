@@ -26,6 +26,7 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
         <li><a href="/#listen">Tune in live</a></li>
         <li><a href="/radio-shows">Radio Shows</a></li>
         <li><a href="/about">About</a></li>
+        <li><a href="/hotel">Hotel</a></li>
         <li><a href={site.apps.android} target="_blank" rel="noopener">Android app</a></li>
         <li><a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a></li>
       </ul>
@@ -46,7 +47,6 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
         <li><a href="/sponsor">Sponsor</a></li>
         <li><a href="/engage">Engage</a></li>
         <li><a href="/contact">Contact</a></li>
-        <li><a href={site.hotelUrl} target="_blank" rel="noopener">Hotel</a></li>
         <li><a href="/privacy-policy">Privacy Policy</a></li>
         <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
       </ul>

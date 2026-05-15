@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { hotelHighlights, site } from "../data/site";
+---
+
+<BaseLayout title="Hotel" description="Radio Tulum Hotel, a boutique stay and event space in the heart of Tulum Town.">
+  <section class="page-hero">
+    <span class="eyebrow">Tulum Town stay</span>
+    <h1>Hotel</h1>
+    <p>
+      Radio Tulum Hotel is a unique four-bedroom modern boutique hotel with its own artistic design,
+      created for stays, gatherings, and experiences in the heart of Tulum Town.
+    </p>
+  </section>
+
+  <section class="section section--narrow text-block">
+    <span class="section-eyebrow">Enter the multiverse</span>
+    <h2 class="section-title">A boutique stay with the spirit of Radio Tulum.</h2>
+    <p>
+      Located in the center of Tulum and only a short drive from the white sand beaches, the hotel
+      brings together warm hospitality, artistic character, and the independent atmosphere that has
+      shaped Radio Tulum for years.
+    </p>
+    <p>
+      The space is described as four individualized rooms that feel chic, modern, and close to
+      nature, while still carrying the comfort of home. It is a place to stay, but also a place to
+      gather, celebrate, and build experiences around the wider Radio Tulum world.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="info-grid">
+      {
+        hotelHighlights.map((item) => (
+          <article class="info-card">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="section section--narrow text-block" style="padding-inline: 0; padding-bottom: 0;">
+      <span class="section-eyebrow">Guest access</span>
+      <h2 class="section-title">Stay close to town, the beach, and the wider frequency.</h2>
+      <p>
+        The hotel includes four bedrooms of varying sizes, a kitchen, bar, water dispenser, and a
+        large courtyard with a pristine swimming pool. Shopping is within walking distance, the main
+        road is one minute away, and the beach sits roughly 5 km from the property.
+      </p>
+      <p>
+        For groups, events, or longer stays, Radio Tulum can also help coordinate chefs,
+        mixologists, catering, live stream support, photographers, videographers, performers, and
+        other production elements around the stay.
+      </p>
+    </div>
+
+    <div class="note-box">
+      <strong>Temporary booking reference:</strong> for current accommodation details, the existing
+      hotel site is still available at
+      <a href={site.hotelUrl} target="_blank" rel="noopener"> radiotulumhotel.com</a>.
+    </div>
+
+    <div class="cta-row">
+      <a href="/contact" class="button-link">Ask about the hotel</a>
+      <a href={site.hotelUrl} class="button-link secondary" target="_blank" rel="noopener">Hotel link</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -31,7 +31,7 @@ export const site = {
   nav: [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "https://www.radiotulumhotel.com/", label: "Hotel", external: true },
+    { href: "/hotel", label: "Hotel" },
     { href: "/beach", label: "Beach" },
     { href: "/radio-shows", label: "Radio Shows" },
     { href: "/store", label: "Shop" },
@@ -43,6 +43,7 @@ export const site = {
   ] satisfies NavItem[],
   socials: {
     facebook: "https://www.facebook.com/radiotulum1/",
+    instagram: "https://www.instagram.com/radiotulum/",
     youtube: "https://www.youtube.com/channel/UCoL3O4pMrLiDjHUUvG-tUWw"
   }
 };
@@ -50,7 +51,7 @@ export const site = {
 export const homeHighlights: InfoCard[] = [
   {
     title: "Live radio",
-    body: "Tune into the station through the persistent player, the direct stream, or the official Radio Tulum apps.",
+    body: "Tune into the station through the live stream or the official Radio Tulum apps and stay close to the frequency.",
     href: "/radio-shows",
     cta: "Listen now"
   },
@@ -130,6 +131,21 @@ export const spaceHighlights: InfoCard[] = [
   {
     title: "Flexible use",
     body: "Spaces can support accommodation, community events, production prep, and private cultural programming."
+  }
+];
+
+export const hotelHighlights: InfoCard[] = [
+  {
+    title: "Four-bedroom boutique hotel",
+    body: "A modern boutique stay with artistic design, created to host 10-14 guests in the heart of Tulum Town."
+  },
+  {
+    title: "Open-air courtyard and pool",
+    body: "A courtyard of more than 450 square meters with a swimming pool, designed for both hospitality and shared experiences."
+  },
+  {
+    title: "Event-ready atmosphere",
+    body: "Private chef, mixologist, live music, DJ sets, catering, video mapping, and production support can all be shaped around a stay."
   }
 ];
 
