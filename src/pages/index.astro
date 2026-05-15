@@ -36,14 +36,14 @@ import { homeHighlights, site } from "../data/site";
           <a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a>
         </div>
       </div>
-      <div class="player-box">
-        <iframe
-          class="player-frame"
-          src={site.playerUrl}
-          title="Radio Tulum live player"
-          allow="autoplay"
-          loading="lazy"
-        ></iframe>
+      <div class="player-box player-box--note">
+        <span class="section-eyebrow">Persistent player</span>
+        <h3>Start it once. Keep listening everywhere.</h3>
+        <p>
+          This Astro version uses the direct Radio Tulum stream instead of a page-level embed so
+          playback does not reset every time you open another route.
+        </p>
+        <a href="/radio-shows" class="button-link">Open radio page</a>
       </div>
     </div>
   </section>

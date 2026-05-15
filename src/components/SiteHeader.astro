@@ -1,4 +1,5 @@
 ---
+import GlobalPlayer from "./GlobalPlayer.astro";
 import { site } from "../data/site";
 
 const { currentPath } = Astro.props as { currentPath: string };
@@ -14,10 +15,9 @@ const isActive = (href: string) => {
 
 <header class="site-header">
   <div class="nav-wrap">
-    <a href="/" class="brand">
-      <img src="/assets/logo.png" alt="Radio Tulum" />
-      <span>{site.name}</span>
-    </a>
+    <div class="header-player header-player--primary">
+      <GlobalPlayer />
+    </div>
     <button
       class="nav-toggle"
       aria-label="Toggle menu"

@@ -19,21 +19,21 @@ import { broadcastFormats, site } from "../data/site";
         <span class="section-eyebrow">Live player</span>
         <h2>Listen now.</h2>
         <p>
-          Use the embedded player here or jump to the mobile apps for the current Radio Tulum stream.
+          Use the persistent player here or jump to the mobile apps for the current Radio Tulum stream.
         </p>
         <div class="app-links compact">
           <a href={site.apps.android} target="_blank" rel="noopener">Android app</a>
           <a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a>
         </div>
       </div>
-      <div class="player-box">
-        <iframe
-          class="player-frame"
-          src={site.playerUrl}
-          title="Radio Tulum live player"
-          allow="autoplay"
-          loading="lazy"
-        ></iframe>
+      <div class="player-box player-box--note">
+        <span class="section-eyebrow">Persistent playback</span>
+        <h3>Keep the stream moving while you navigate.</h3>
+        <p>
+          This page now points to the same single player used across the site so playback does not reset
+          every time you open another route.
+        </p>
+        <a href="/" class="button-link">Back to home</a>
       </div>
     </div>
 
