@@ -206,3 +206,43 @@ export const productionClients = [
   "Pininfarina",
   "Heineken"
 ];
+
+export type RadioShow = {
+  title: string;
+  category: string;
+  image: string;
+};
+
+// Source-site image base — these images come bundled in /public/assets/source-site
+const showImgBase = "/assets/source-site/uploads/8/1/1/6/81161752";
+
+export const radioShows: RadioShow[] = [
+  { title: "House Secrets",        category: "House",          image: `${showImgBase}/house-secrets.jpg` },
+  { title: "Bossa Nova",           category: "World",          image: `${showImgBase}/bossanova.jpg` },
+  { title: "Jazz It Up",           category: "Jazz",           image: `${showImgBase}/jazzitup.jpg` },
+  { title: "Electroplasm",         category: "Electronic",     image: `${showImgBase}/electroplasm.jpg` },
+  { title: "Chaos & Destruction",  category: "Experimental",   image: `${showImgBase}/chaos-destruction.jpg` },
+  { title: "Fire",                 category: "Elements",       image: `${showImgBase}/fire.jpg` },
+  { title: "Earth",                category: "Elements",       image: `${showImgBase}/earth.jpg` },
+  { title: "Air",                  category: "Elements",       image: `${showImgBase}/air.jpg` },
+  { title: "Orchestra",            category: "Classical",      image: `${showImgBase}/orchestra.jpg` },
+  { title: "Community Hour",       category: "Community",      image: `${showImgBase}/communityhour.jpg` },
+  { title: "Flamenco",             category: "World",          image: `${showImgBase}/flamenco.jpg` },
+  { title: "Gypsy Soul",           category: "World",          image: `${showImgBase}/gypsy-soul-copy.jpg` },
+  { title: "Heart Offering",       category: "Devotional",     image: `${showImgBase}/heart-offering-copy.jpg` },
+  { title: "Bole",                 category: "World",          image: `${showImgBase}/bole.jpg` },
+  { title: "Indian",               category: "World",          image: `${showImgBase}/indian.jpg` },
+  { title: "Prakash",              category: "Devotional",     image: `${showImgBase}/prakash.jpg` },
+  { title: "Documentaries",        category: "Long form",      image: `${showImgBase}/documentaries-recovered.jpg` },
+  { title: "Late Night with Javi", category: "Late",           image: `${showImgBase}/late-night-with-javi.jpg` },
+  { title: "Late Show",            category: "Late",           image: `${showImgBase}/lateshow.jpg` },
+  { title: "Erotic Lounge",        category: "Lounge",         image: `${showImgBase}/eroticlounge.jpg` },
+  { title: "Organic Monster",      category: "Electronic",     image: `${showImgBase}/organic-monster-copy.jpg` },
+  { title: "Whitney Fierce",       category: "Resident",       image: `${showImgBase}/whitney-fierce_orig.jpg` },
+  { title: "Paris",                category: "Geographic",     image: `${showImgBase}/paris-recovered.jpg` },
+  { title: "All As One",           category: "Compilation",    image: `${showImgBase}/all-as-one-show-radio.jpg` },
+  { title: "Controlla",            category: "Electronic",     image: `${showImgBase}/controlla-copy.jpg` },
+  { title: "Lookback",             category: "Archive",        image: `${showImgBase}/lookback.jpg` },
+  { title: "Awake",                category: "Talk",           image: `${showImgBase}/awake.jpg` },
+  { title: "Spirit",               category: "Devotional",     image: `${showImgBase}/spirit_orig.jpg` }
+];
