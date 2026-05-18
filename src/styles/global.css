@@ -184,7 +184,8 @@ a:hover {
 
 .hero {
   position: relative;
-  min-height: 78vh;
+  min-height: min(78vh, 905px);
+  aspect-ratio: 1800 / 905;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -193,14 +194,33 @@ a:hover {
   overflow: hidden;
 }
 
-.hero::before {
+.hero::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.6) 65%, rgba(0, 0, 0, 0.78) 100%),
-    url("/assets/hero.jpg") center/cover no-repeat;
+    linear-gradient(180deg, rgba(244, 237, 226, 0.14) 0%, rgba(244, 237, 226, 0.34) 72%, var(--sand) 100%),
+    rgba(230, 218, 195, 0.24);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-unicorn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url("/assets/rt-banner-hero.png") center/cover no-repeat;
+  filter: sepia(0.14) saturate(0.86) brightness(1.03);
   z-index: 0;
+}
+
+.hero-unicorn canvas,
+.hero-unicorn iframe {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
 }
 
 .hero-inner {
@@ -231,7 +251,19 @@ a:hover {
   box-shadow: 0 22px 70px rgba(0, 0, 0, 0.38);
 }
 
+.hero-intro {
+  background: var(--sand);
+  padding: 84px 28px;
+  text-align: center;
+}
+
+.hero-intro-inner {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
 .hero h1,
+.hero-intro h1,
 .page-hero h1,
 .section-title,
 .split h2,
@@ -239,7 +271,8 @@ a:hover {
   font-family: "Cormorant Garamond", serif;
 }
 
-.hero h1 {
+.hero h1,
+.hero-intro h1 {
   font-weight: 600;
   font-size: clamp(48px, 8vw, 88px);
   line-height: 0.98;
@@ -247,11 +280,23 @@ a:hover {
   margin-bottom: 20px;
 }
 
-.hero p {
+.hero-intro h1 strong {
+  font-weight: 700;
+}
+
+.hero p,
+.hero-intro p {
   font-size: clamp(15px, 1.5vw, 18px);
   max-width: 640px;
   margin: 0 auto 32px;
+}
+
+.hero p {
   opacity: 0.92;
+}
+
+.hero-intro p {
+  color: var(--ink-soft);
 }
 
 .hero-cta,
@@ -275,8 +320,8 @@ a:hover {
 }
 
 .hero-cta {
-  background: #fff;
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--sand);
 }
 
 .hero-cta:hover,
@@ -285,8 +330,8 @@ a:hover {
 }
 
 .hero-cta:hover {
-  background: var(--sand);
-  color: var(--ink);
+  background: var(--terracotta);
+  color: #fff;
 }
 
 .button-link.secondary {

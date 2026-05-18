@@ -54,5 +54,54 @@ const robotsContent =
     <SiteHeader currentPath={Astro.url.pathname} />
     <slot />
     <SiteFooter variant={footerVariant} />
+    <script is:inline>
+      (() => {
+        const unicornScriptId = "unicorn-studio-runtime";
+        const unicornScriptSrc =
+          "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.12/dist/unicornStudio.umd.js";
+
+        function hasUnicornScene() {
+          return Boolean(document.querySelector("[data-us-project], [data-us-project-src]"));
+        }
+
+        function resetEmptySceneMarkers() {
+          document.querySelectorAll("[data-us-project], [data-us-project-src]").forEach((scene) => {
+            if (scene.hasAttribute("data-us-initialized") && !scene.querySelector("canvas, iframe")) {
+              scene.removeAttribute("data-us-initialized");
+              scene.removeAttribute("data-scene-id");
+            }
+          });
+        }
+
+        function initUnicornStudio() {
+          if (!hasUnicornScene()) return;
+
+          resetEmptySceneMarkers();
+
+          if (window.UnicornStudio?.init) {
+            window.UnicornStudio.init();
+            return;
+          }
+
+          if (document.getElementById(unicornScriptId)) return;
+
+          window.UnicornStudio = window.UnicornStudio || { isInitialized: false };
+
+          const script = document.createElement("script");
+          script.id = unicornScriptId;
+          script.src = unicornScriptSrc;
+          script.onload = () => window.UnicornStudio?.init?.();
+          (document.head || document.body).appendChild(script);
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initUnicornStudio);
+        } else {
+          initUnicornStudio();
+        }
+
+        document.addEventListener("astro:page-load", initUnicornStudio);
+      })();
+    </script>
   </body>
 </html>
