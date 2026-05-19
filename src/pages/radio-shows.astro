@@ -1,11 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CardStack from "../components/CardStack";
 import { broadcastFormats, radioShows, site } from "../data/site";
+
+const stackItems = radioShows.map((show, i) => ({
+  id: i,
+  title: show.title,
+  description: show.category,
+  imageSrc: show.image
+}));
 ---
 
 <BaseLayout
   title="Radio Shows"
-  description="The Radio Tulum archive — a curated gallery of resident shows, guest series, and recurring formats from the live frequency."
+  description="The Radio Tulum archive — a curated fan of resident shows, guest series, and recurring formats from the live frequency."
 >
   <section class="page-hero">
     <span class="eyebrow">Tune in live</span>
@@ -16,45 +24,34 @@ import { broadcastFormats, radioShows, site } from "../data/site";
     </p>
   </section>
 
-  <!-- GALLERY -->
-  <section class="section shows-gallery-section">
-    <header class="shows-gallery-header">
+  <!-- CARD STACK GALLERY -->
+  <section class="section shows-stack-section">
+    <header class="shows-stack-header">
       <div>
         <span class="section-eyebrow">The archive</span>
         <h2 class="section-title">The full programme.</h2>
       </div>
-      <p class="shows-gallery-lead">
-        Hover a tile to surface its category. Each card is a window into a recurring show on the
-        station — past, present, or in residency.
+      <p class="shows-stack-lead">
+        Flip through the catalogue — drag the front card, tap any neighbour, or use the arrow keys.
+        The dots track the {radioShows.length} shows currently in the deck.
       </p>
     </header>
 
-    <div class="shows-grid" role="list">
-      {
-        radioShows.map((show, i) => (
-          <article class="show-tile reveal-tile" role="listitem" style={`--i:${i};`}>
-            <div class="show-tile-frame">
-              <img
-                src={show.image}
-                alt={show.title}
-                loading="lazy"
-                decoding="async"
-                width="600"
-                height="600"
-              />
-              <span class="show-tile-num">{String(i + 1).padStart(2, "0")}</span>
-              <div class="show-tile-overlay">
-                <span class="show-tile-category">{show.category}</span>
-              </div>
-            </div>
-            <footer class="show-tile-caption">
-              <h3>{show.title}</h3>
-              <span>{show.category}</span>
-            </footer>
-          </article>
-        ))
-      }
-    </div>
+    <CardStack
+      client:load
+      items={stackItems}
+      cardWidth={420}
+      cardHeight={420}
+      maxVisible={7}
+      overlap={0.5}
+      spreadDeg={44}
+      depthPx={140}
+      tiltXDeg={12}
+      activeLiftPx={22}
+      loop
+      pauseOnHover
+      showDots
+    />
   </section>
 
   <!-- LIVE PLAYER + APPS -->
@@ -108,186 +105,25 @@ import { broadcastFormats, radioShows, site } from "../data/site";
   </section>
 
   <style>
-    /* ===== Gallery header ===== */
-    .shows-gallery-section { padding-bottom: clamp(64px, 6vw, 96px); }
-    .shows-gallery-header {
+    .shows-stack-section { padding-bottom: clamp(64px, 6vw, 96px); }
+    .shows-stack-header {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 32px;
       align-items: end;
       max-width: 1180px;
-      margin: 0 auto 32px;
+      margin: 0 auto 36px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--line);
     }
     @media (max-width: 720px) {
-      .shows-gallery-header { grid-template-columns: 1fr; gap: 14px; }
+      .shows-stack-header { grid-template-columns: 1fr; gap: 14px; }
     }
-    .shows-gallery-lead {
-      max-width: 360px;
+    .shows-stack-lead {
+      max-width: 380px;
       color: var(--ink-soft);
       font-size: 14px;
       line-height: 1.6;
     }
-
-    /* ===== Grid ===== */
-    .shows-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    @media (max-width: 520px) {
-      .shows-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    }
-
-    /* ===== Tile ===== */
-    .show-tile {
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-    .show-tile-frame {
-      position: relative;
-      aspect-ratio: 1;
-      overflow: hidden;
-      background: var(--sand-deep);
-      isolation: isolate;
-    }
-    .show-tile-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition:
-        transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1),
-        filter 0.6s ease;
-      filter: saturate(0.92) contrast(1.02);
-      will-change: transform;
-    }
-    .show-tile:hover .show-tile-frame img,
-    .show-tile:focus-visible .show-tile-frame img {
-      transform: scale(1.07);
-      filter: saturate(1.05) contrast(1.04) brightness(0.78);
-    }
-    .show-tile-num {
-      position: absolute;
-      top: 12px;
-      left: 14px;
-      z-index: 2;
-      font-size: 10px;
-      letter-spacing: 0.35em;
-      color: #fff;
-      mix-blend-mode: difference;
-      opacity: 0.85;
-      font-weight: 500;
-    }
-    .show-tile-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      align-items: flex-end;
-      padding: 18px;
-      background: linear-gradient(180deg, rgba(28, 26, 23, 0) 35%, rgba(28, 26, 23, 0.74) 100%);
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-    .show-tile:hover .show-tile-overlay,
-    .show-tile:focus-visible .show-tile-overlay {
-      opacity: 1;
-    }
-    .show-tile-category {
-      color: #fff;
-      font-size: 10px;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      font-weight: 600;
-      transform: translateY(6px);
-      opacity: 0;
-      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s, opacity 0.5s ease 0.05s;
-    }
-    .show-tile:hover .show-tile-category,
-    .show-tile:focus-visible .show-tile-category {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    /* ===== Caption under tile ===== */
-    .show-tile-caption {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 2px 0;
-    }
-    .show-tile-caption h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 600;
-      font-size: clamp(17px, 1.4vw, 19px);
-      line-height: 1.15;
-      color: var(--ink);
-      letter-spacing: 0.005em;
-      transition: color 0.3s ease;
-    }
-    .show-tile-caption span {
-      font-size: 10px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    .show-tile:hover .show-tile-caption h3 {
-      color: var(--terracotta);
-    }
-
-    /* ===== Stagger reveal ===== */
-    .reveal-tile {
-      opacity: 0;
-      transform: translateY(18px);
-      transition:
-        opacity 0.8s ease,
-        transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-      transition-delay: calc(min(var(--i), 11) * 50ms);
-    }
-    .reveal-tile.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-tile { opacity: 1; transform: none; transition: none; }
-      .show-tile-frame img,
-      .show-tile-overlay,
-      .show-tile-category { transition: none !important; }
-    }
   </style>
-
-  <script>
-    function initShowsReveal() {
-      const tiles = document.querySelectorAll(".reveal-tile");
-      if (!("IntersectionObserver" in window)) {
-        tiles.forEach((t) => t.classList.add("is-visible"));
-        return;
-      }
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
-      );
-      tiles.forEach((t) => io.observe(t));
-    }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initShowsReveal);
-    } else {
-      initShowsReveal();
-    }
-    document.addEventListener("astro:page-load", initShowsReveal);
-  </script>
 </BaseLayout>
