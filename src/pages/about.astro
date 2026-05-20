@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 
 const heroImage = "/assets/About Section Photos/Radio Tulum 2024 2025 marketing - 168 of 208.jpeg";
-const founderImage = "/assets/About Section Photos/Mandeep Sign.jpg";
+const founderImage = "/assets/About Section Photos/Mandeep Collage.PNG";
 
 const investigations = [
   {
@@ -57,28 +57,41 @@ const investigations = [
         </div>
         <div class="portrait-meta">
           <span class="meta-eyebrow">Founder</span>
-          <span class="meta-name">Radio Tulum</span>
-          <span class="meta-role">Mandeep Bhatia · Director · Curator · Producer</span>
+          <span class="meta-name">Mandeep</span>
+          <span class="meta-role">Director, Curator, Producer &amp; Poet</span>
         </div>
       </div>
 
       <div class="founder-content">
-        <span class="section-eyebrow">Origin story</span>
-        <h2 class="founder-title">A frequency of its own.</h2>
-        <p class="founder-lead">
-          Radio Tulum began with founder Mandeep Bhatia’s stubborn belief that a small, magical
-          town on the edge of the Caribbean deserved an independent signal. He built it slowly,
-          gathering collaborators, artists, producers, and curious voices around the frequency.
+        <h2 class="founder-title" data-tw="char" data-tw-speed="80">Radio Tulum is not a place.</h2>
+
+        <p class="founder-lead" data-tw="char" data-tw-speed="70">It’s a signal… a vibration.</p>
+
+        <p data-tw="char">
+          It was born from the idea that every town has a hidden frequency — a private music
+          beneath its noise, a language made of <em>weather, strangers, desire, memory and light</em>.
+          Radio Tulum listens for that frequency and gives it form.
         </p>
-        <p>
-          What started as a quiet broadcast booth has grown into a station, a production house, a
-          venue, a beach, and a community of people who keep finding their way back. The mission
-          remains unchanged: an independent voice, an underground place for artists, by artists.
+
+        <p data-tw="char">
+          It is a refuge for sound, for conversation, for the elegant disorder of being alive — a
+          meeting point for those who understand that culture is not decoration, but
+          <em>a way of paying attention</em>.
         </p>
-        <blockquote class="founder-quote">
-          "I wanted to create an independent voice in this magical town — an underground place for
-          artists, by artists."
-          <cite>— Founder, Radio Tulum</cite>
+
+        <p data-tw="char">
+          At the centre of it is Mandeep — quietly obsessive, deeply intuitive, drawn to the
+          invisible architecture of atmosphere. He does not build by force, but by reverence. A
+          true space, he understands, is designed not only with objects, but with
+          <em>silence, tension, rhythm and soul</em>.
+        </p>
+
+        <blockquote class="founder-manifesto">
+          <span class="manifesto-rule" aria-hidden="true"></span>
+          <span class="manifesto-intro">Radio Tulum is his offering:</span>
+          <span class="manifesto-line">not a brand, not a performance,</span>
+          <span class="manifesto-line">but a signal sent into the dark</span>
+          <span class="manifesto-line">for those still awake enough to hear it.</span>
         </blockquote>
       </div>
     </div>
@@ -293,13 +306,11 @@ const investigations = [
     }
     .portrait-frame {
       position: relative;
-      aspect-ratio: 960/506;
-      background: #eee9df;
-      border-radius: 18px;
+      aspect-ratio: 1122/1402;
+      background: #f8f3eb;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow:
-        0 28px 54px -26px rgba(28, 26, 23, 0.42),
-        0 0 0 1px rgba(28, 26, 23, 0.06);
+      box-shadow: none;
       transform: translateY(0);
       transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -307,21 +318,27 @@ const investigations = [
     .portrait-frame img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       transform: none;
+      filter: sepia(0.12) saturate(0.98) hue-rotate(-5deg) brightness(1.06) contrast(1.08);
+      mix-blend-mode: multiply;
+      opacity: 0.9;
       transition: transform 4s ease;
     }
     .founder-portrait:hover .portrait-frame img { transform: none; }
     .portrait-glow {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(28, 26, 23, 0) 50%, rgba(28, 26, 23, 0.55) 100%);
+      background:
+        linear-gradient(180deg, rgba(248, 243, 235, 0.08), rgba(248, 243, 235, 0.1) 52%, rgba(248, 243, 235, 0.04) 100%),
+        rgba(248, 243, 235, 0.04);
+      mix-blend-mode: normal;
     }
     .portrait-meta {
       position: absolute;
       left: clamp(18px, 3vw, 28px);
       bottom: clamp(18px, 3vw, 28px);
-      color: #fff;
+      color: var(--ink);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -332,7 +349,7 @@ const investigations = [
       font-size: 9px;
       letter-spacing: 0.38em;
       text-transform: uppercase;
-      opacity: 0.85;
+      opacity: 0.74;
       font-weight: 500;
     }
     .meta-name {
@@ -345,7 +362,7 @@ const investigations = [
       font-size: clamp(9px, 0.9vw, 11px);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      opacity: 0.85;
+      opacity: 0.74;
     }
     .founder-content {
       max-width: 720px;
@@ -354,20 +371,55 @@ const investigations = [
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
       font-weight: 500;
-      font-size: clamp(38px, 4.8vw, 64px);
-      line-height: 1.02;
+      /* sized so the full sentence fits on one line in the 720px column */
+      font-size: clamp(26px, 3.4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.005em;
       margin-bottom: 22px;
+      white-space: nowrap;
     }
+    @media (max-width: 540px) {
+      /* allow wrap on narrow phones to avoid overflow */
+      .founder-title { white-space: normal; }
+    }
+    /* Opening standout line — italic serif, larger than body, sits as a sub-headline */
     .founder-lead {
-      font-size: clamp(17px, 1.45vw, 20px);
-      line-height: 1.65;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(22px, 2.2vw, 28px);
+      line-height: 1.3;
+      letter-spacing: -0.003em;
       color: var(--ink);
-      margin-bottom: 18px;
+      margin: 6px 0 26px;
+      max-width: 600px;
+      position: relative;
+      padding-left: 18px;
+    }
+    .founder-lead::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 0 4px rgba(182, 85, 58, 0.18);
     }
     .founder-content p {
       color: var(--ink-soft);
       margin-bottom: 16px;
       max-width: 680px;
+    }
+    /* Soft serif italic accents within body paragraphs */
+    .founder-content p em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.08em;
+      letter-spacing: 0.005em;
     }
     .founder-quote {
       margin-top: 30px;
@@ -391,6 +443,98 @@ const investigations = [
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--ink-soft);
+    }
+
+    /* ===== Founder manifesto (closing stanza) =====
+       Treated like a small poem at the foot of the bio. */
+    .founder-manifesto {
+      position: relative;
+      margin: 40px 0 0;
+      padding: 30px 36px 30px 44px;
+      max-width: 640px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.32));
+      border-radius: 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: clamp(20px, 2vw, 26px);
+      line-height: 1.42;
+      color: var(--ink);
+      letter-spacing: 0.005em;
+      box-shadow: 0 18px 40px -28px rgba(28, 26, 23, 0.35);
+      overflow: hidden;
+    }
+    .manifesto-rule {
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      background: var(--terracotta);
+      border-radius: 2px;
+      transform-origin: top;
+    }
+    .manifesto-intro,
+    .manifesto-line {
+      display: block;
+    }
+    .manifesto-intro {
+      margin-bottom: 8px;
+      font-style: normal;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+    .manifesto-line + .manifesto-line {
+      margin-top: 2px;
+    }
+    .manifesto-line:last-of-type {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Line-by-line stagger — hooked to the section reveal observer */
+    .section--reveal .manifesto-intro,
+    .section--reveal .manifesto-line,
+    .section--reveal .manifesto-rule {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .section--reveal .manifesto-rule {
+      transform: scaleY(0.2);
+      transform-origin: top;
+      transition: opacity 0.9s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    /* nth-child counts ALL siblings (rule + intro + 3 lines = 5 positions),
+       which is what we actually want for the stagger. */
+    .section--reveal.is-visible .founder-manifesto > *:nth-child(1) { transition-delay: 0.15s; }
+    .section--reveal.is-visible .founder-manifesto > *:nth-child(2) { transition-delay: 0.30s; }
+    .section--reveal.is-visible .founder-manifesto > *:nth-child(3) { transition-delay: 0.50s; }
+    .section--reveal.is-visible .founder-manifesto > *:nth-child(4) { transition-delay: 0.70s; }
+    .section--reveal.is-visible .founder-manifesto > *:nth-child(5) { transition-delay: 0.90s; }
+    .section--reveal.is-visible .manifesto-rule {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    .section--reveal.is-visible .manifesto-intro,
+    .section--reveal.is-visible .manifesto-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .section--reveal .manifesto-intro,
+      .section--reveal .manifesto-line,
+      .section--reveal .manifesto-rule {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
 
     /* ===== Investigations list ===== */
@@ -427,11 +571,13 @@ const investigations = [
       font-size: clamp(20px, 2.2vw, 26px);
       line-height: 1.2;
       margin-bottom: 6px;
+      white-space: nowrap;
     }
     .investigation-item p { color: var(--ink-soft); font-size: 15px; }
     @media (max-width: 540px) {
       .investigation-item { grid-template-columns: 56px 1fr; gap: 16px; }
       .investigation-num { font-size: 32px; }
+      .investigation-item h3 { white-space: normal; }
     }
 
     /* ===== Vortex band ===== */
@@ -679,10 +825,89 @@ const investigations = [
     @media (prefers-reduced-motion: reduce) {
       .section--reveal { opacity: 1; transform: none; transition: none; }
     }
+
+    /* ===== Typewriter (mechanical / "old typewriter" feel) =====
+       Each character is pre-wrapped into a .tw-char span by JS, so the paragraph
+       holds its full layout from the moment it loads. Until typed, every char is
+       opacity:0 — which keeps the line widths and line breaks identical to the
+       fully-typed paragraph, so there's zero layout shift as letters appear. */
+    [data-tw="char"] {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    [data-tw="char"].tw-prepared,
+    [data-tw="char"].tw-typing,
+    [data-tw="char"].tw-done {
+      opacity: 1;
+    }
+
+    /* Each pre-wrapped character */
+    .tw-char {
+      display: inline-block;
+      transform-origin: 50% 90%;
+    }
+    .tw-char.tw-pending {
+      opacity: 0;
+    }
+    /* The "key strike" — a brief stamp animation that gives the character
+       weight on landing: drops in from slightly above, blurred and oversized,
+       then snaps into place. */
+    .tw-char.tw-strike {
+      animation: tw-strike 150ms cubic-bezier(0.2, 1.35, 0.4, 1) forwards;
+    }
+    @keyframes tw-strike {
+      0% {
+        opacity: 0;
+        transform: scale(1.55) translateY(-5px);
+        filter: blur(1.4px);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(0.93) translateY(1.5px);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    /* Carriage cursor — CSS-drawn vertical bar that the JS moves to sit right
+       after the most recently struck character. */
+    .tw-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.95em;
+      background: var(--terracotta);
+      vertical-align: text-bottom;
+      margin: 0 2px 0.08em 2px;
+      animation: tw-blink 1.05s steps(2, end) infinite;
+      border-radius: 1px;
+      opacity: 1;
+    }
+    @keyframes tw-blink {
+      0%, 49.99% { opacity: 1; }
+      50%, 100%  { opacity: 0; }
+    }
+
+    /* Reduced motion: skip the show, just reveal everything. */
+    @media (prefers-reduced-motion: reduce) {
+      [data-tw="char"] { opacity: 1; }
+      .tw-char,
+      .tw-char.tw-pending,
+      .tw-char.tw-strike {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+      }
+      .tw-cursor { display: none; }
+    }
   </style>
 
   <script>
-    // Reveal sections as they scroll into view.
+    // ----- Reveal sections as they scroll into view -----
     function initAboutReveal() {
       const targets = document.querySelectorAll(".section--reveal");
       if (!("IntersectionObserver" in window)) {
@@ -702,11 +927,151 @@ const investigations = [
       );
       targets.forEach((t) => io.observe(t));
     }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initAboutReveal);
-    } else {
-      initAboutReveal();
+
+    // ----- Typewriter (old-typewriter feel) -----
+    // 1. prepareCharTypewriter walks the element's DOM tree and wraps every
+    //    non-whitespace character in a <span class="tw-char tw-pending">. This
+    //    runs once on page load so the paragraph holds its full layout while
+    //    every char is invisible. Em tags survive because we only descend
+    //    into them, never split them.
+    // 2. runCharTypewriter sequentially un-pends each char with a strike
+    //    animation, moves a carriage cursor to follow the strike point, and
+    //    schedules the next strike with a human cadence (random ±45%, longer
+    //    pauses on punctuation, occasional hesitations).
+    function prepareCharTypewriter(el) {
+      if (el.dataset.twPrepared === "1") return;
+      el.dataset.twPrepared = "1";
+
+      function wrapNode(node) {
+        if (node.nodeType === 3) {
+          const text = node.textContent || "";
+          if (!text) return;
+          const frag = document.createDocumentFragment();
+          for (const ch of text) {
+            if (ch === " " || ch === "\n" || ch === "\t") {
+              frag.appendChild(document.createTextNode(ch));
+            } else {
+              const span = document.createElement("span");
+              span.className = "tw-char tw-pending";
+              span.textContent = ch;
+              frag.appendChild(span);
+            }
+          }
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === 1) {
+          const children = Array.from(node.childNodes);
+          for (const child of children) wrapNode(child);
+        }
+      }
+
+      const children = Array.from(el.childNodes);
+      for (const child of children) wrapNode(child);
+      el.classList.add("tw-prepared");
     }
-    document.addEventListener("astro:page-load", initAboutReveal);
+
+    function nextStrikeDelay(ch, base, variability) {
+      let d = base;
+      if (ch === "." || ch === "!" || ch === "?") d = base * 9;
+      else if (ch === ",") d = base * 3.5;
+      else if (ch === ";" || ch === ":") d = base * 4.5;
+      else if (ch === "—" || ch === "–") d = base * 3.5;
+      else if (ch === "…" || ch === "...") d = base * 14;
+      // ±variability random factor
+      d *= 1 + (Math.random() * 2 - 1) * variability;
+      // small chance of "thinking" pause — gives organic rhythm
+      if (Math.random() < 0.04) d += 220 + Math.random() * 260;
+      return Math.max(20, d);
+    }
+
+    async function runCharTypewriter(el) {
+      if (el.dataset.twRun === "1") return;
+      el.dataset.twRun = "1";
+      el.classList.add("tw-typing");
+
+      const base = parseInt(el.dataset.twSpeed || "65", 10);
+      const variability = 0.45;
+
+      const cursor = document.createElement("span");
+      cursor.className = "tw-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      // place cursor at the very start of the element initially
+      if (el.firstChild) el.insertBefore(cursor, el.firstChild);
+      else el.appendChild(cursor);
+
+      const chars = el.querySelectorAll(".tw-char.tw-pending");
+      for (const span of chars) {
+        const ch = span.textContent[0];
+        span.classList.remove("tw-pending");
+        span.classList.add("tw-strike");
+        // park the cursor right after this struck char
+        if (span.nextSibling !== cursor) {
+          span.parentNode.insertBefore(cursor, span.nextSibling);
+        }
+        await new Promise((r) => setTimeout(r, nextStrikeDelay(ch, base, variability)));
+      }
+
+      cursor.remove();
+      el.classList.remove("tw-typing");
+      el.classList.add("tw-done");
+    }
+
+    function initTypewriter() {
+      const all = Array.from(document.querySelectorAll('[data-tw="char"]'));
+      all.forEach(prepareCharTypewriter);
+      if (all.length === 0) return;
+
+      const reduce =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) {
+        all.forEach((el) => {
+          el.querySelectorAll(".tw-char.tw-pending").forEach((s) =>
+            s.classList.remove("tw-pending"),
+          );
+          el.classList.add("tw-done");
+        });
+        return;
+      }
+
+      // Sequential chain: type the bio one element at a time, in DOM order.
+      // Triggered once when the FIRST element enters view; the chain then
+      // runs to completion even if subsequent paragraphs are off-screen,
+      // so by the time the reader scrolls past, the line is already typed
+      // or being typed — never "all lines at once".
+      let started = false;
+      const runChain = async () => {
+        if (started) return;
+        started = true;
+        for (const el of all) {
+          // eslint-disable-next-line no-await-in-loop
+          await runCharTypewriter(el);
+        }
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              io.disconnect();
+              runChain();
+              break;
+            }
+          }
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.2 },
+      );
+      io.observe(all[0]);
+    }
+
+    function initAbout() {
+      initAboutReveal();
+      initTypewriter();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initAbout);
+    } else {
+      initAbout();
+    }
+    document.addEventListener("astro:page-load", initAbout);
   </script>
 </BaseLayout>
