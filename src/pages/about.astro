@@ -35,20 +35,23 @@ const investigations = [
 >
   <!-- HERO -->
   <section
-    class="page-hero about-hero"
-    style={`background-image: linear-gradient(180deg, rgba(28,26,23,.30), rgba(28,26,23,.78)), url('${heroImage}'); background-size: cover; background-position: center;`}
-  >
-    <div class="hero-glow" aria-hidden="true"></div>
-    <span class="eyebrow">Independent · Cultural · Tulum</span>
-    <h1>About</h1>
-    <p>
-      A station, a production house, a gathering point. An independent voice rooted in Tulum and
-      tuned to the contemporary human condition.
-    </p>
+    class="page-hero"
+    style={`background-image: url('${heroImage}'); background-position: center 78%;`}
+  ></section>
+
+  <section class="page-intro">
+    <div class="page-intro-inner">
+      <span class="section-eyebrow">Independent · Cultural · Tulum</span>
+      <h1>About</h1>
+      <p>
+        A station, a production house, a gathering point. An independent voice rooted in Tulum and
+        tuned to the contemporary human condition.
+      </p>
+    </div>
   </section>
 
   <!-- FOUNDER SPOTLIGHT -->
-  <section class="founder section--reveal">
+  <section class="founder">
     <div class="founder-wrap">
       <div class="founder-portrait">
         <div class="portrait-frame">
@@ -254,24 +257,6 @@ const investigations = [
 
   <!-- Scoped page styles + scroll reveal -->
   <style>
-    /* ===== Hero ===== */
-    .about-hero {
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-glow {
-      position: absolute;
-      inset: -20%;
-      background: radial-gradient(
-        circle at 50% 110%,
-        rgba(182, 85, 58, 0.4) 0%,
-        rgba(182, 85, 58, 0) 60%
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
-    .about-hero > * { position: relative; z-index: 1; }
-
     /* ===== Founder spotlight ===== */
     .founder {
       background: #f8f3eb;
@@ -831,82 +816,34 @@ const investigations = [
        holds its full layout from the moment it loads. Until typed, every char is
        opacity:0 — which keeps the line widths and line breaks identical to the
        fully-typed paragraph, so there's zero layout shift as letters appear. */
-    [data-tw="char"] {
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    [data-tw="char"].tw-prepared,
-    [data-tw="char"].tw-typing,
-    [data-tw="char"].tw-done {
-      opacity: 1;
+    /* Hide source text until JS clears it and starts typing.
+       visibility:hidden keeps the box's layout, so nothing jumps when text
+       starts appearing. */
+    [data-tw="char"]:not(.tw-ready) {
+      visibility: hidden;
     }
 
-    /* Each pre-wrapped character */
-    .tw-char {
+    /* Blinking cursor at the end of the currently-typing element. */
+    [data-tw="char"].tw-typing::after {
+      content: "|";
       display: inline-block;
-      transform-origin: 50% 90%;
-    }
-    .tw-char.tw-pending {
-      opacity: 0;
-    }
-    /* The "key strike" — a brief stamp animation that gives the character
-       weight on landing: drops in from slightly above, blurred and oversized,
-       then snaps into place. */
-    .tw-char.tw-strike {
-      animation: tw-strike 150ms cubic-bezier(0.2, 1.35, 0.4, 1) forwards;
-    }
-    @keyframes tw-strike {
-      0% {
-        opacity: 0;
-        transform: scale(1.55) translateY(-5px);
-        filter: blur(1.4px);
-      }
-      55% {
-        opacity: 1;
-        transform: scale(0.93) translateY(1.5px);
-        filter: blur(0);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-        filter: blur(0);
-      }
-    }
-
-    /* Carriage cursor — CSS-drawn vertical bar that the JS moves to sit right
-       after the most recently struck character. */
-    .tw-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 0.95em;
-      background: var(--terracotta);
-      vertical-align: text-bottom;
-      margin: 0 2px 0.08em 2px;
-      animation: tw-blink 1.05s steps(2, end) infinite;
-      border-radius: 1px;
-      opacity: 1;
+      color: var(--terracotta);
+      font-weight: 300;
+      margin-left: 2px;
+      animation: tw-blink 1s steps(2, end) infinite;
     }
     @keyframes tw-blink {
       0%, 49.99% { opacity: 1; }
       50%, 100%  { opacity: 0; }
     }
 
-    /* Reduced motion: skip the show, just reveal everything. */
     @media (prefers-reduced-motion: reduce) {
-      [data-tw="char"] { opacity: 1; }
-      .tw-char,
-      .tw-char.tw-pending,
-      .tw-char.tw-strike {
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-        animation: none !important;
-      }
-      .tw-cursor { display: none; }
+      [data-tw="char"]:not(.tw-ready) { visibility: visible; }
+      [data-tw="char"].tw-typing::after { display: none; }
     }
   </style>
 
-  <script>
+  <script is:inline>
     // ----- Reveal sections as they scroll into view -----
     function initAboutReveal() {
       const targets = document.querySelectorAll(".section--reveal");
@@ -928,138 +865,47 @@ const investigations = [
       targets.forEach((t) => io.observe(t));
     }
 
-    // ----- Typewriter (old-typewriter feel) -----
-    // 1. prepareCharTypewriter walks the element's DOM tree and wraps every
-    //    non-whitespace character in a <span class="tw-char tw-pending">. This
-    //    runs once on page load so the paragraph holds its full layout while
-    //    every char is invisible. Em tags survive because we only descend
-    //    into them, never split them.
-    // 2. runCharTypewriter sequentially un-pends each char with a strike
-    //    animation, moves a carriage cursor to follow the strike point, and
-    //    schedules the next strike with a human cadence (random ±45%, longer
-    //    pauses on punctuation, occasional hesitations).
-    function prepareCharTypewriter(el) {
-      if (el.dataset.twPrepared === "1") return;
-      el.dataset.twPrepared = "1";
-
-      function wrapNode(node) {
-        if (node.nodeType === 3) {
-          const text = node.textContent || "";
-          if (!text) return;
-          const frag = document.createDocumentFragment();
-          for (const ch of text) {
-            if (ch === " " || ch === "\n" || ch === "\t") {
-              frag.appendChild(document.createTextNode(ch));
-            } else {
-              const span = document.createElement("span");
-              span.className = "tw-char tw-pending";
-              span.textContent = ch;
-              frag.appendChild(span);
-            }
-          }
-          node.parentNode.replaceChild(frag, node);
-        } else if (node.nodeType === 1) {
-          const children = Array.from(node.childNodes);
-          for (const child of children) wrapNode(child);
-        }
-      }
-
-      const children = Array.from(el.childNodes);
-      for (const child of children) wrapNode(child);
-      el.classList.add("tw-prepared");
-    }
-
-    function nextStrikeDelay(ch, base, variability) {
-      let d = base;
-      if (ch === "." || ch === "!" || ch === "?") d = base * 9;
-      else if (ch === ",") d = base * 3.5;
-      else if (ch === ";" || ch === ":") d = base * 4.5;
-      else if (ch === "—" || ch === "–") d = base * 3.5;
-      else if (ch === "…" || ch === "...") d = base * 14;
-      // ±variability random factor
-      d *= 1 + (Math.random() * 2 - 1) * variability;
-      // small chance of "thinking" pause — gives organic rhythm
-      if (Math.random() < 0.04) d += 220 + Math.random() * 260;
-      return Math.max(20, d);
-    }
-
-    async function runCharTypewriter(el) {
-      if (el.dataset.twRun === "1") return;
-      el.dataset.twRun = "1";
-      el.classList.add("tw-typing");
-
-      const base = parseInt(el.dataset.twSpeed || "65", 10);
-      const variability = 0.45;
-
-      const cursor = document.createElement("span");
-      cursor.className = "tw-cursor";
-      cursor.setAttribute("aria-hidden", "true");
-      // place cursor at the very start of the element initially
-      if (el.firstChild) el.insertBefore(cursor, el.firstChild);
-      else el.appendChild(cursor);
-
-      const chars = el.querySelectorAll(".tw-char.tw-pending");
-      for (const span of chars) {
-        const ch = span.textContent[0];
-        span.classList.remove("tw-pending");
-        span.classList.add("tw-strike");
-        // park the cursor right after this struck char
-        if (span.nextSibling !== cursor) {
-          span.parentNode.insertBefore(cursor, span.nextSibling);
-        }
-        await new Promise((r) => setTimeout(r, nextStrikeDelay(ch, base, variability)));
-      }
-
-      cursor.remove();
-      el.classList.remove("tw-typing");
-      el.classList.add("tw-done");
-    }
-
+    // ----- Typewriter -----
+    // For each [data-tw="char"] element: save its text, empty it, then type
+    // it back one character at a time. When one finishes, start the next.
     function initTypewriter() {
-      const all = Array.from(document.querySelectorAll('[data-tw="char"]'));
-      all.forEach(prepareCharTypewriter);
-      if (all.length === 0) return;
+      const els = document.querySelectorAll('[data-tw="char"]');
+      if (!els.length) return;
 
-      const reduce =
-        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce || !("IntersectionObserver" in window)) {
-        all.forEach((el) => {
-          el.querySelectorAll(".tw-char.tw-pending").forEach((s) =>
-            s.classList.remove("tw-pending"),
-          );
-          el.classList.add("tw-done");
-        });
-        return;
+      // Save the original text and empty each element.
+      const texts = [];
+      els.forEach((el) => {
+        texts.push(el.textContent.replace(/\s+/g, " ").trim());
+        el.textContent = "";
+        el.classList.add("tw-ready");
+      });
+
+      function delayFor(ch, base) {
+        if (ch === "." || ch === "!" || ch === "?") return base * 7;
+        if (ch === ",") return base * 3;
+        if (ch === ";" || ch === ":") return base * 4;
+        if (ch === "—" || ch === "–") return base * 3;
+        if (ch === "…") return base * 10;
+        return base;
       }
 
-      // Sequential chain: type the bio one element at a time, in DOM order.
-      // Triggered once when the FIRST element enters view; the chain then
-      // runs to completion even if subsequent paragraphs are off-screen,
-      // so by the time the reader scrolls past, the line is already typed
-      // or being typed — never "all lines at once".
-      let started = false;
-      const runChain = async () => {
-        if (started) return;
-        started = true;
-        for (const el of all) {
-          // eslint-disable-next-line no-await-in-loop
-          await runCharTypewriter(el);
+      async function typeOne(el, text) {
+        const base = parseInt(el.dataset.twSpeed || "60", 10);
+        el.classList.add("tw-typing");
+        for (const ch of text) {
+          el.appendChild(document.createTextNode(ch));
+          await new Promise((r) => setTimeout(r, delayFor(ch, base)));
         }
-      };
+        el.classList.remove("tw-typing");
+      }
 
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              io.disconnect();
-              runChain();
-              break;
-            }
-          }
-        },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.2 },
-      );
-      io.observe(all[0]);
+      async function typeAll() {
+        for (let i = 0; i < els.length; i++) {
+          await typeOne(els[i], texts[i]);
+        }
+      }
+
+      typeAll();
     }
 
     function initAbout() {
