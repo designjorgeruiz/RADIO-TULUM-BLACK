@@ -32,7 +32,7 @@ export const site = {
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
     { href: "/hotel", label: "Hotel" },
-    { href: "/beach", label: "Beach" },
+    { href: "/library", label: "Library" },
     { href: "/radio-shows", label: "Radio Shows" },
     { href: "/store", label: "Shop" },
     { href: "/production", label: "Production" },
@@ -195,6 +195,48 @@ export const investigationTopics = [
 
 export const sponsorLevels = ["$10", "$50", "$100", "$200", "$500", "or any amount that feels right"];
 
+export type LibraryBook = {
+  title: string;
+  author: string;
+  year: number;
+  category: string;
+  isbn: string;
+};
+
+export const libraryBooks: LibraryBook[] = [
+  // Philosophy
+  { title: "The Society of the Spectacle", author: "Guy Debord", year: 1967, category: "Philosophy", isbn: "9780942299793" },
+  { title: "Ways of Seeing", author: "John Berger", year: 1972, category: "Art & Culture", isbn: "9780140135152" },
+  { title: "The Poetics of Space", author: "Gaston Bachelard", year: 1958, category: "Philosophy", isbn: "9780807064733" },
+  { title: "Simulacra and Simulation", author: "Jean Baudrillard", year: 1981, category: "Philosophy", isbn: "9780472065219" },
+  { title: "Illuminations", author: "Walter Benjamin", year: 1968, category: "Philosophy", isbn: "9780805202410" },
+  // Music & Sound
+  { title: "Noise: The Political Economy of Music", author: "Jacques Attali", year: 1977, category: "Music", isbn: "9780816675685" },
+  { title: "The Rest Is Noise", author: "Alex Ross", year: 2007, category: "Music", isbn: "9780312427719" },
+  { title: "How Music Works", author: "David Byrne", year: 2012, category: "Music", isbn: "9780804188937" },
+  { title: "Musicophilia", author: "Oliver Sacks", year: 2007, category: "Music", isbn: "9781400033539" },
+  // Ecology & Nature
+  { title: "The Mushroom at the End of the World", author: "Anna Lowenhaupt Tsing", year: 2015, category: "Ecology", isbn: "9780691178325" },
+  { title: "Entangled Life", author: "Merlin Sheldrake", year: 2020, category: "Ecology", isbn: "9780525510314" },
+  { title: "Braiding Sweetgrass", author: "Robin Wall Kimmerer", year: 2013, category: "Ecology", isbn: "9781571313560" },
+  { title: "The Hidden Life of Trees", author: "Peter Wohlleben", year: 2015, category: "Ecology", isbn: "9781771642484" },
+  // Literature
+  { title: "One Hundred Years of Solitude", author: "Gabriel García Márquez", year: 1967, category: "Literature", isbn: "9780060883287" },
+  { title: "Pedro Páramo", author: "Juan Rulfo", year: 1955, category: "Literature", isbn: "9780802133908" },
+  { title: "Labyrinths", author: "Jorge Luis Borges", year: 1962, category: "Literature", isbn: "9780811200189" },
+  { title: "The Master and Margarita", author: "Mikhail Bulgakov", year: 1967, category: "Literature", isbn: "9780143108566" },
+  { title: "Invisible Cities", author: "Italo Calvino", year: 1972, category: "Literature", isbn: "9780156453806" },
+  // Anthropology
+  { title: "Tristes Tropiques", author: "Claude Lévi-Strauss", year: 1955, category: "Anthropology", isbn: "9780140252200" },
+  { title: "The Gift", author: "Marcel Mauss", year: 1925, category: "Anthropology", isbn: "9780393320435" },
+  { title: "Sapiens", author: "Yuval Noah Harari", year: 2011, category: "Anthropology", isbn: "9780062316097" },
+  // Art
+  { title: "The Shock of the New", author: "Robert Hughes", year: 1980, category: "Art & Culture", isbn: "9780394711997" },
+  // Consciousness
+  { title: "The Doors of Perception", author: "Aldous Huxley", year: 1954, category: "Consciousness", isbn: "9780061729072" },
+  { title: "The Archaic Revival", author: "Terence McKenna", year: 1991, category: "Consciousness", isbn: "9780062506153" },
+];
+
 export const productionClients = [
   "Google",
   "Volkswagen",
@@ -205,4 +247,44 @@ export const productionClients = [
   "Karl Lagerfeld + Diet Coke",
   "Pininfarina",
   "Heineken"
+];
+
+export type RadioShow = {
+  title: string;
+  category: string;
+  image: string;
+};
+
+// Source-site image base — these images come bundled in /public/assets/source-site
+const showImgBase = "/assets/source-site/uploads/8/1/1/6/81161752";
+
+export const radioShows: RadioShow[] = [
+  { title: "House Secrets",        category: "House",          image: `${showImgBase}/house-secrets.jpg` },
+  { title: "Bossa Nova",           category: "World",          image: `${showImgBase}/bossanova.jpg` },
+  { title: "Jazz It Up",           category: "Jazz",           image: `${showImgBase}/jazzitup.jpg` },
+  { title: "Electroplasm",         category: "Electronic",     image: `${showImgBase}/electroplasm.jpg` },
+  { title: "Chaos & Destruction",  category: "Experimental",   image: `${showImgBase}/chaos-destruction.jpg` },
+  { title: "Fire",                 category: "Elements",       image: `${showImgBase}/fire.jpg` },
+  { title: "Earth",                category: "Elements",       image: `${showImgBase}/earth.jpg` },
+  { title: "Air",                  category: "Elements",       image: `${showImgBase}/air.jpg` },
+  { title: "Orchestra",            category: "Classical",      image: `${showImgBase}/orchestra.jpg` },
+  { title: "Community Hour",       category: "Community",      image: `${showImgBase}/communityhour.jpg` },
+  { title: "Flamenco",             category: "World",          image: `${showImgBase}/flamenco.jpg` },
+  { title: "Gypsy Soul",           category: "World",          image: `${showImgBase}/gypsy-soul-copy.jpg` },
+  { title: "Heart Offering",       category: "Devotional",     image: `${showImgBase}/heart-offering-copy.jpg` },
+  { title: "Bole",                 category: "World",          image: `${showImgBase}/bole.jpg` },
+  { title: "Indian",               category: "World",          image: `${showImgBase}/indian.jpg` },
+  { title: "Prakash",              category: "Devotional",     image: `${showImgBase}/prakash.jpg` },
+  { title: "Documentaries",        category: "Long form",      image: `${showImgBase}/documentaries-recovered.jpg` },
+  { title: "Late Night with Javi", category: "Late",           image: `${showImgBase}/late-night-with-javi.jpg` },
+  { title: "Late Show",            category: "Late",           image: `${showImgBase}/lateshow.jpg` },
+  { title: "Erotic Lounge",        category: "Lounge",         image: `${showImgBase}/eroticlounge.jpg` },
+  { title: "Organic Monster",      category: "Electronic",     image: `${showImgBase}/organic-monster-copy.jpg` },
+  { title: "Whitney Fierce",       category: "Resident",       image: `${showImgBase}/whitney-fierce_orig.jpg` },
+  { title: "Paris",                category: "Geographic",     image: `${showImgBase}/paris-recovered.jpg` },
+  { title: "All As One",           category: "Compilation",    image: `${showImgBase}/all-as-one-show-radio.jpg` },
+  { title: "Controlla",            category: "Electronic",     image: `${showImgBase}/controlla-copy.jpg` },
+  { title: "Lookback",             category: "Archive",        image: `${showImgBase}/lookback.jpg` },
+  { title: "Awake",                category: "Talk",           image: `${showImgBase}/awake.jpg` },
+  { title: "Spirit",               category: "Devotional",     image: `${showImgBase}/spirit_orig.jpg` }
 ];

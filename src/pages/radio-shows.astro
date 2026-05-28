@@ -1,18 +1,64 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { broadcastFormats, site } from "../data/site";
+import CardStack from "../components/CardStack";
+import { broadcastFormats, radioShows, site } from "../data/site";
+
+const stackItems = radioShows.map((show, i) => ({
+  id: i,
+  title: show.title,
+  description: show.category,
+  imageSrc: show.image
+}));
 ---
 
-<BaseLayout title="Radio Shows" description="Tune in live to Radio Tulum and explore the kinds of programming the station shares.">
-  <section class="page-hero">
-    <span class="eyebrow">Tune in live</span>
-    <h1>Radio Shows</h1>
-    <p>
-      Radio Tulum pairs a live independent frequency with artist portraits, talks, investigations,
-      signature formats, and electronic selections.
-    </p>
+<BaseLayout
+  title="Radio Shows"
+  description="The Radio Tulum archive — a curated fan of resident shows, guest series, and recurring formats from the live frequency."
+>
+  <section class="page-hero" style="background-image: url('/assets/radio-show-banner.webp');"></section>
+
+  <section class="page-intro">
+    <div class="page-intro-inner">
+      <span class="section-eyebrow">Tune in live</span>
+      <h1>Radio Shows</h1>
+      <p>
+        A living archive of resident voices, guest selectors, devotional series, late-night sessions
+        and signature formats — each one a thread of the Radio Tulum frequency.
+      </p>
+    </div>
   </section>
 
+  <!-- CARD STACK GALLERY -->
+  <section class="section shows-stack-section">
+    <header class="shows-stack-header">
+      <div>
+        <span class="section-eyebrow">The archive</span>
+        <h2 class="section-title">The full programme.</h2>
+      </div>
+      <p class="shows-stack-lead">
+        Flip through the catalogue — drag the front card, tap any neighbour, or use the arrow keys.
+        The dots track the {radioShows.length} shows currently in the deck.
+      </p>
+    </header>
+
+    <CardStack
+      client:visible
+      items={stackItems}
+      cardWidth={420}
+      cardHeight={420}
+      maxVisible={7}
+      overlap={0.5}
+      spreadDeg={44}
+      depthPx={140}
+      tiltXDeg={12}
+      activeLiftPx={22}
+      loop
+      pauseOnHover
+      showDots
+    />
+  </section>
+
+  <!-- LIVE PLAYER + APPS -->
   <section class="section">
     <div class="split split--top">
       <div>
@@ -37,13 +83,16 @@ import { broadcastFormats, site } from "../data/site";
         <a href="/" class="button-link">Back to home</a>
       </div>
     </div>
+  </section>
 
+  <!-- BROADCAST FORMATS -->
+  <section class="section">
     <div class="section section--narrow" style="padding-inline: 0; padding-bottom: 0;">
       <span class="section-eyebrow">Programming</span>
-      <h2 class="section-title">Main categories from the Radio Tulum archive.</h2>
+      <h2 class="section-title">Editorial formats.</h2>
       <p class="section-lead">
-        These formats trace the editorial character of the station and the way Radio Tulum opens
-        space for sound, thought, and cultural exchange.
+        Beyond the individual shows, these are the families of programming that define the
+        editorial tone of the station.
       </p>
     </div>
 
@@ -58,4 +107,27 @@ import { broadcastFormats, site } from "../data/site";
       }
     </div>
   </section>
+
+  <style>
+    .shows-stack-section { padding-bottom: clamp(64px, 6vw, 96px); }
+    .shows-stack-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: end;
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) {
+      .shows-stack-header { grid-template-columns: 1fr; gap: 14px; }
+    }
+    .shows-stack-lead {
+      max-width: 380px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
 </BaseLayout>

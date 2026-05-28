@@ -42,6 +42,7 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
 </aside>
 
 <script is:inline>
+  (() => {
   const bindLiveCtas = (playLive, updateUi) => {
     document.querySelectorAll("[data-live-cta]").forEach((node) => {
       if (!(node instanceof HTMLAnchorElement) || node.dataset.playerBound === "true") {
@@ -65,39 +66,10 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
     }
 
     if (root.dataset.bound === "true") {
-      const playLive = async () => {
-        const audio = root.querySelector("#radio-player-audio");
-        const status = root.querySelector("[data-player-status]");
-        const toggle = root.querySelector("[data-player-toggle]");
-
-        if (
-          !(audio instanceof HTMLAudioElement) ||
-          !(status instanceof HTMLElement) ||
-          !(toggle instanceof HTMLButtonElement)
-        ) {
-          return;
-        }
-
-        const liveStreamUrl = audio.currentSrc || audio.src;
-        status.textContent = "Connecting to the live stream...";
-
-        try {
-          audio.pause();
-          audio.removeAttribute("src");
-          audio.load();
-          audio.src = liveStreamUrl;
-          audio.load();
-          await audio.play();
-          toggle.textContent = "Pause live";
-          toggle.setAttribute("aria-pressed", "true");
-          status.textContent = "Playing live.";
-        } catch (error) {
-          status.textContent = "Playback blocked until you interact with the page.";
-        }
-      };
-
-      const updateUi = () => {};
-      bindLiveCtas(playLive, updateUi);
+      const controls = window.__radioTulumPlayerControls;
+      if (controls) {
+        bindLiveCtas(controls.playLive, controls.updateUi);
+      }
       return;
     }
 
@@ -119,8 +91,9 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
 
     root.dataset.bound = "true";
     const stationId = "s510dd57df";
-    const liveStreamUrl = audio.currentSrc || audio.src;
+    const liveStreamUrl = audio.currentSrc || audio.src || audio.getAttribute("src") || "";
     let trackTimer;
+    let currentTrackLabel = "";
 
     const syncMarquee = () => {
       const overflow = Math.max(label.scrollWidth - marquee.clientWidth, 0);
@@ -130,11 +103,19 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
     };
 
     const setTrackLabel = (value) => {
+      if (value === currentTrackLabel) {
+        return;
+      }
+      currentTrackLabel = value;
       label.textContent = value;
       window.requestAnimationFrame(syncMarquee);
     };
 
     const refreshTrack = async () => {
+      if (document.visibilityState === "hidden") {
+        return;
+      }
+
       try {
         const response = await fetch(`https://public.radio.co/stations/${stationId}/status`, {
           headers: {
@@ -158,11 +139,10 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
       status.textContent = "Connecting to the live stream...";
 
       try {
-        audio.pause();
-        audio.removeAttribute("src");
-        audio.load();
-        audio.src = liveStreamUrl;
-        audio.load();
+        if (!audio.currentSrc && liveStreamUrl) {
+          audio.src = liveStreamUrl;
+          audio.load();
+        }
         await audio.play();
       } catch (error) {
         status.textContent = "Playback blocked until you interact with the page.";
@@ -203,6 +183,7 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
     });
 
     bindLiveCtas(playLive, updateUi);
+    window.__radioTulumPlayerControls = { playLive, updateUi };
 
     audio.addEventListener("playing", updateUi);
     audio.addEventListener("pause", updateUi);
@@ -214,7 +195,13 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
 
     updateUi();
     refreshTrack();
-    trackTimer = window.setInterval(refreshTrack, 20000);
+    trackTimer = window.setInterval(refreshTrack, 60000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        refreshTrack();
+      }
+    });
 
     window.addEventListener("beforeunload", () => {
       if (trackTimer) {
@@ -224,5 +211,9 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
   };
 
   bindGlobalPlayer();
-  document.addEventListener("astro:page-load", bindGlobalPlayer);
+  if (!window.__radioTulumPlayerPageLoadBound) {
+    window.__radioTulumPlayerPageLoadBound = true;
+    document.addEventListener("astro:page-load", bindGlobalPlayer);
+  }
+  })();
 </script>
