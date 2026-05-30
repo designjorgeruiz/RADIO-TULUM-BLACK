@@ -34,7 +34,6 @@ export const site = {
     { href: "/library", label: "Books" },
     { href: "/vinyls", label: "Vinyls" },
     { href: "/archive", label: "Archives" },
-    { href: "/production", label: "Production" },
     { href: "/engage", label: "Engage" },
     { label: "Contact", modal: "contact" }
   ] satisfies NavItem[],
