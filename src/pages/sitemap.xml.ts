@@ -6,7 +6,6 @@ const routes = [
   "/archive",
   "/production",
   "/engage",
-  "/contact",
   "/about",
   "/privacy-policy"
 ];

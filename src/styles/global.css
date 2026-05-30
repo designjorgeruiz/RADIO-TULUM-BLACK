@@ -125,6 +125,21 @@ a:hover {
   font-size: 22px;
 }
 
+.nav-modal-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: "Montserrat", sans-serif;
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+.nav-modal-trigger:hover { color: var(--terracotta); }
+
 @media (max-width: 1180px) {
   .nav-toggle {
     display: block;

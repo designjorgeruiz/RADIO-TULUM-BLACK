@@ -32,18 +32,26 @@ const isActive = (href: string) => {
     </button>
     <ul class="nav-links" id="navlinks">
       {
-        site.nav.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class={isActive(item.href) ? "active" : undefined}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noopener" : undefined}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
+        site.nav.map((item) =>
+          item.modal ? (
+            <li>
+              <button class="nav-modal-trigger" data-open-modal={item.modal}>
+                {item.label}
+              </button>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={item.href}
+                class={isActive(item.href ?? "") ? "active" : undefined}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          )
+        )
       }
     </ul>
   </div>

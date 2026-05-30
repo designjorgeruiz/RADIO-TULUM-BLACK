@@ -1,7 +1,8 @@
 export type NavItem = {
-  href: string;
+  href?: string;
   label: string;
   external?: boolean;
+  modal?: string;
 };
 
 export type InfoCard = {
@@ -35,7 +36,7 @@ export const site = {
     { href: "/archive", label: "Archives" },
     { href: "/production", label: "Production" },
     { href: "/engage", label: "Engage" },
-    { href: "/contact", label: "Contact" }
+    { label: "Contact", modal: "contact" }
   ] satisfies NavItem[],
   socials: {
     facebook: "https://www.facebook.com/radiotulum1/",

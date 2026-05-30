@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import ContactModal from "../components/ContactModal.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import "../styles/global.css";
@@ -54,6 +55,7 @@ const robotsContent =
     <SiteHeader currentPath={Astro.url.pathname} />
     <slot />
     <SiteFooter variant={footerVariant} />
+    <ContactModal />
     <script is:inline>
       (() => {
         const unicornScriptId = "unicorn-studio-runtime";

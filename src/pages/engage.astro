@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { engageOptions, site } from "../data/site";
+import { engageOptions, site, sponsorLevels } from "../data/site";
 
 const proposalHref = `mailto:${site.contactEmail}?subject=Radio%20Tulum%20Proposal`;
 ---
@@ -48,6 +48,31 @@ const proposalHref = `mailto:${site.contactEmail}?subject=Radio%20Tulum%20Propos
     <div class="spacer"></div>
     <div class="center">
       <a href={proposalHref} class="button-link">Send a proposal</a>
+    </div>
+  </section>
+
+  <section class="section section--narrow text-block">
+    <span class="section-eyebrow">Support the station</span>
+    <h2 class="section-title">Keep the independent signal moving.</h2>
+    <p>
+      Radio Tulum remains ad-free and community-minded. Direct support — modest or generous,
+      monthly or one-time — helps sustain the many hours of work behind the signal: radio,
+      research, curation, and production.
+    </p>
+    <div class="services">
+      {sponsorLevels.map((amount) => (
+        <div class="service">
+          <h4>Monthly support</h4>
+          <p>{amount}</p>
+        </div>
+      ))}
+    </div>
+    <div class="note-box">
+      One-time donations are welcome too. The live PayPal route remains the clearest direct support path.
+    </div>
+    <div class="cta-row">
+      <a href={site.sponsorUrl} class="button-link" target="_blank" rel="noopener">Support via PayPal</a>
+      <button class="button-link secondary" data-open-modal="contact">Ask about sponsorship</button>
     </div>
   </section>
 </BaseLayout>
