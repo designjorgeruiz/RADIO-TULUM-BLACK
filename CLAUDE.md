@@ -26,6 +26,16 @@ npm run build            # validate before any PR
 
 Build must pass before opening or merging a PR.
 
+## Deploy workflow
+
+**Always use branch → PR → merge**, never push directly to main.
+GitHub Actions (`deploy.yml`) only fires on `pull_request` type `closed` with `merged == true`.
+
+For urgent hotfixes on the VPS without a PR merge:
+```bash
+bash /srv/stacks/factories/astro/tools/build-site.sh radio-tulum
+```
+
 ## Current stack (Phase 1 — static)
 
 - **Astro 5** + `@astrojs/react` (React 18 for CardStack and Framer Motion components)
@@ -49,12 +59,13 @@ Do not start Phase 2 work until PocketBase and the client VPS are provisioned.
 ```
 src/
   data/site.ts              ← single source of truth for static content
-  layouts/BaseLayout.astro  ← SEO, OG, header, footer, Unicorn Studio init
+  layouts/BaseLayout.astro  ← SEO, OG, header, footer, Unicorn Studio init, ContactModal
   components/
     SiteHeader.astro        ← sticky nav + GlobalPlayer
     GlobalPlayer.astro      ← persistent audio bar (transition:persist)
     SiteFooter.astro
-    CardStack.tsx           ← React component (radio shows gallery)
+    ContactModal.astro      ← global contact modal, included in BaseLayout
+    CardStack.tsx           ← React component (radio shows carousel)
   pages/                    ← one .astro file per route
   styles/global.css         ← all styles (no modules except CardStack.module.css)
 ```
@@ -65,6 +76,8 @@ src/
 - **BaseLayout props**: `title`, `description`, `footerVariant` ("default" | "home"), `image`, `robots`
 - **InfoCard pattern**: used everywhere — title + body + optional href/cta, rendered via `.info-grid`
 - **Astro View Transitions** are active (`<ClientRouter />`); `GlobalPlayer` uses `transition:persist`
+- **Contact links** → never use `href="/contact"`; use `<button data-open-modal="contact">` instead
+- **Home page** includes the full About content (founder, investigations, vortex, vision) — don't re-add a separate `/about` route
 
 ### Unicorn Studio hero
 
@@ -83,6 +96,14 @@ Persistent audio bar across all pages.
 - Uses `[data-live-cta]` attribute to wire homepage CTA button to the player
 - Player controls exported to `window.__radioTulumPlayerControls`
 - Streaming may migrate to Live365 in the future — isolate any Radio.co-specific logic in an adapter
+
+### ContactModal
+
+Global contact form modal, available on every page via `BaseLayout`.
+- Trigger: any element with `data-open-modal="contact"` attribute
+- Close: `data-contact-close` attribute or Escape key
+- Form submits via `mailto:` (no backend yet — wire to n8n in Phase 2)
+- Do not create a `/contact` page — the modal replaces it
 
 ### SEO invariants — never regress these
 
@@ -108,20 +129,21 @@ Persistent audio bar across all pages.
 
 **Fonts**: `Montserrat` (body, UI) + `Cormorant Garamond` (headings, hero, blockquotes)
 
-## Navigation (target state)
+## Navigation (current)
 
-The nav is being simplified from 11 items to 6:
+`Radio Shows` / `Books` / `Vinyls` / `Archives` / `Engage` / `Contact (modal)`
 
-`Radio Shows` / `Books` / `Vinyls` / `Archives` / `Engage` / `Contact`
-
-Pages being removed from nav (kept as routes or merged): About, Hotel, Production, Sponsor, Reviews, Beach, Spaces, Store.
+- `NavItem` type supports `modal?: string` — renders as `<button data-open-modal>` instead of `<a>`
+- `href` is optional on `NavItem` when `modal` is set
+- Production exists as hidden route `/production` (not in nav — accessible by direct URL)
 
 ## Current pages
 
-`/` `/about` `/hotel` `/library` `/radio-shows` `/store` `/production` `/sponsor` `/engage`
-`/reviews` `/contact` `/beach` `/spaces` `/privacy-policy`
+`/` `/library` `/radio-shows` `/vinyls` `/archive` `/production` `/engage` `/privacy-policy`
 
 Plus generated: `/robots.txt` `/sitemap.xml`
+
+**Merged/removed:** about → home, sponsor → engage, contact → modal. hotel, spaces, beach, store, reviews deleted entirely.
 
 ## Content in `src/data/site.ts`
 
@@ -145,13 +167,20 @@ In Phase 2, `libraryBooks` and a new `vinyls` collection migrate to PocketBase.
 
 ## Known gaps (Phase 2+ work, not current features)
 
-- No archive / podcast system
+- No archive / podcast system (page exists but shows static content)
 - No living program schedule or show detail pages
-- No vinyl catalog (planned for Phase 2)
-- No commerce — store still links out externally
+- `/vinyls` is a placeholder — catalog not yet live (Phase 2)
+- No commerce — no checkout flow yet
 - No vinyl room reservations (space not ready, ~1 month out)
 - Content still hardcoded in `site.ts`
 - Astro still in static mode (needs hybrid + node adapter for Phase 2)
+
+## Gotchas
+
+- **`public/` files go into `dist/` verbatim** — never put page HTML in `public/`; old Weebly `.html` files there caused an "old navbar" bug where Caddy served legacy pages instead of Astro routes
+- **Deployed folder mirrors `dist/` exactly** — `build-site.sh` uses `rsync --delete`; any file in `public/` always reappears unless removed from git
+- **Agent workspace files** (`.openclaw/`, `AGENTS.md`, `HEARTBEAT.md`, `IDENTITY.md`, `SOUL.md`, `TOOLS.md`, `USER.md`, `site-info.txt`) are gitignored — never commit them
+- **GitHub Actions deploy only fires on PR merge** — direct pushes to `main` do not trigger deploy; use `build-site.sh` for hotfixes
 
 ## Assets
 
@@ -159,3 +188,5 @@ In Phase 2, `libraryBooks` and a new `vinyls` collection migrate to PocketBase.
 - `/public/assets/hero.jpg` — inner-page hero background
 - `/public/assets/rt-banner-hero.webp` — homepage hero fallback image
 - `/public/assets/source-site/` — images migrated from original Weebly site (radio show covers, etc.)
+- `/public/assets/About Section Photos/` — founder and about section photos
+- `/public/assets/archive/boheme-2017/` — Bohème 2017 photo archive (62 images + GIFs)

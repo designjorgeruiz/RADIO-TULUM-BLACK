@@ -1,6 +1,6 @@
 # Radio Tulum — Platform Roadmap
 
-Last updated: 2026-05-30
+Last updated: 2026-05-30 (session 2)
 
 ## Vision
 
@@ -71,21 +71,20 @@ User views catalog (Astro SSR → PocketBase)
 
 ---
 
-## Navigation (target)
+## Navigation (current — done)
 
-Simplified from 11 items to 6:
+| Nav item | Route | Notes |
+|---|---|---|
+| Radio Shows | /radio-shows | filterable grid |
+| Books | /library | static for now, → PocketBase in Phase 2 |
+| Vinyls | /vinyls | placeholder — Phase 2 |
+| Archives | /archive | Bohème + show artwork gallery |
+| Engage | /engage | absorbs Sponsor content |
+| Contact | modal | global overlay, no dedicated page |
 
-| New nav | Replaces |
-|---|---|
-| Radio Shows | /radio-shows |
-| Books | /library |
-| Vinyls | new — /vinyls |
-| Archives | new — /archives (show archive, episodes) |
-| Engage | /engage (absorbs Sponsor, Production) |
-| Contact | /contact |
+Hidden routes (accessible by URL, not in nav): `/production`
 
-Removed from nav (kept as routes or merged into footer/other pages):
-`/about` `/hotel` `/production` `/sponsor` `/reviews` `/beach` `/spaces` `/store`
+Deleted entirely: `/about` (merged into home), `/hotel`, `/sponsor`, `/contact`, `/reviews`, `/beach`, `/spaces`, `/store`
 
 ---
 
@@ -95,9 +94,14 @@ Removed from nav (kept as routes or merged into footer/other pages):
 - [x] Astro migration from static HTML complete
 - [x] Shared layout, components, design system
 - [x] GlobalPlayer with Radio.co live stream + now-playing
-- [x] All core pages
-- [ ] Fix stale redirect: `/hotel.html → /spaces` (should point to `/hotel`)
-- [ ] Simplify nav to 6 items
+- [x] All core pages built
+- [x] Nav simplified to 6 items (Radio Shows, Books, Vinyls, Archives, Engage, Contact)
+- [x] Contact converted to global modal (ContactModal.astro in BaseLayout)
+- [x] Home page includes About content (founder, investigations, vision)
+- [x] Sponsor content merged into /engage
+- [x] Legacy Weebly HTML files removed from public/ and repo
+- [x] /radio-shows uses filterable category grid
+- [x] /vinyls placeholder page live
 
 ### Phase 2 — Commerce (next)
 - [ ] Provision Hetzner CX32 + Coolify
