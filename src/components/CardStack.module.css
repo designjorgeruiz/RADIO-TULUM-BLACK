@@ -1,10 +1,13 @@
 /* CardStack — scoped via CSS module so class names don't collide */
 
-.root { width: 100%; }
+.root {
+  width: 100%;
+}
 
 .stage {
   position: relative;
   width: 100%;
+  overflow: hidden;
 }
 
 /* Stage is focusable for arrow-key navigation — kill the default focus ring */
