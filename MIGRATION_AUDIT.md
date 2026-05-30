@@ -1,7 +1,7 @@
 # Radio Tulum Migration Audit
 
-Date: 2026-05-09
-Branch: `feature/astro-foundation`
+Date: 2026-05-27
+Branch baseline audited now: `main`
 
 ## What the current repo is
 
@@ -45,3 +45,31 @@ Why:
 - Shared layout, header, footer, hero, and player components added.
 - All public pages are moving into reusable Astro structure.
 - Existing assets copied into `public/assets/` for migration compatibility.
+
+## State confirmed on 2026-05-27
+
+- The Astro site now builds successfully via `npm run build`.
+- Core Astro routes currently exist for home, about, hotel, beach, radio shows, store, production, sponsor, engage, reviews, contact, spaces, and privacy policy.
+- Legacy `.html` files in `public/` are mostly redirect shims rather than primary pages.
+- Shared metadata/SEO behavior is implemented in `src/layouts/BaseLayout.astro`.
+- The live listening layer is real, but still depends on Radio.co for streaming and now-playing data.
+
+## Gaps that still remain real
+
+- No true archive or podcast layer exists in code yet.
+- Programming is represented only as broad categories, not a living schedule or show system.
+- Editorial is minimal and currently limited to the `reviews` page.
+- Store functionality is outbound-link based, not a first-class catalog or curated shop.
+- Collection / vinyl library / vinyl room concepts are not implemented yet.
+- Content remains mostly hardcoded in templates and `src/data/site.ts`.
+
+## Near-term priorities implied by current state
+
+1. Define a typed content model for programming, editorial, merch, and future collection items.
+2. Choose the next real product layer instead of adding more generic copy:
+   archive/podcasts,
+   richer programming,
+   editorial,
+   curated shop,
+   or collection/vinyl room.
+3. Keep legacy redirects only where they still serve deployed inbound links, and clean up inconsistencies such as `/hotel.html` currently redirecting to `/spaces`.
