@@ -2,8 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 
-const heroImage = "/assets/About Section Photos/radio-tulum-about-hero.webp";
-const founderImage = "/assets/About Section Photos/mandeep-collage.webp";
+const heroImage = "/assets/About Section Photos/Radio Tulum 2024 2025 marketing - 168 of 208.jpeg";
+const founderImage = "/assets/About Section Photos/Mandeep Collage.PNG";
 
 const investigations = [
   {
@@ -866,23 +866,16 @@ const investigations = [
     }
 
     // ----- Typewriter -----
-    // Keep the mechanical feel on the short headline lines only. Typing the
-    // long body copy character by character keeps the main thread busy for too
-    // long and makes the page feel like it is still updating after it settles.
+    // For each [data-tw="char"] element: save its text, empty it, then type
+    // it back one character at a time. When one finishes, start the next.
     function initTypewriter() {
-      const all = Array.from(document.querySelectorAll('[data-tw="char"]'));
-      if (!all.length) return;
-
-      const els = all.filter((el) => el.matches(".founder-title, .founder-lead"));
-      const staticEls = all.filter((el) => !els.includes(el));
-      staticEls.forEach((el) => el.classList.add("tw-ready"));
+      const els = document.querySelectorAll('[data-tw="char"]');
       if (!els.length) return;
 
       // Save the original text and empty each element.
-      const items = [];
+      const texts = [];
       els.forEach((el) => {
-        if (el.dataset.twComplete === "true") return;
-        items.push({ el, text: el.textContent.replace(/\s+/g, " ").trim() });
+        texts.push(el.textContent.replace(/\s+/g, " ").trim());
         el.textContent = "";
         el.classList.add("tw-ready");
       });
@@ -907,9 +900,8 @@ const investigations = [
       }
 
       async function typeAll() {
-        for (const item of items) {
-          await typeOne(item.el, item.text);
-          item.el.dataset.twComplete = "true";
+        for (let i = 0; i < els.length; i++) {
+          await typeOne(els[i], texts[i]);
         }
       }
 
@@ -917,14 +909,6 @@ const investigations = [
     }
 
     function initAbout() {
-      const root = document.querySelector(".founder");
-      if (!(root instanceof HTMLElement)) {
-        return;
-      }
-      if (root.dataset.aboutInitialized === "true") {
-        return;
-      }
-      root.dataset.aboutInitialized = "true";
       initAboutReveal();
       initTypewriter();
     }
