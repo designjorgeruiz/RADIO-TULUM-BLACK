@@ -146,6 +146,7 @@ a:hover {
     padding: 8px 0;
     border-bottom: 1px solid var(--line);
     display: none;
+    z-index: 100;
   }
 
   .nav-links.open {
@@ -784,7 +785,16 @@ a:hover {
   grid-template-columns: 1fr;
 }
 
+/* Tablet: 2 columns */
 @media (max-width: 920px) {
+  .info-grid,
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 600px) {
   .info-grid,
   .services {
     grid-template-columns: 1fr;
@@ -1014,6 +1024,99 @@ a:hover {
 
 .spacer {
   height: 48px;
+}
+
+/* ── Tablet ── */
+@media (max-width: 768px) {
+  .section {
+    padding: 64px 20px;
+  }
+
+  .hero-intro {
+    padding: 56px 20px;
+  }
+
+  .page-intro {
+    padding: 52px 20px 44px;
+  }
+
+  .mission {
+    padding: 72px 20px;
+  }
+
+  .listen {
+    padding: 56px 20px;
+  }
+
+  .section-lead {
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+
+  .page-hero {
+    min-height: clamp(240px, 36vh, 400px);
+  }
+
+  .info-card h3 {
+    font-size: 22px;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .section {
+    padding: 48px 18px;
+  }
+
+  .hero-intro {
+    padding: 44px 18px;
+  }
+
+  .page-intro {
+    padding: 40px 18px 32px;
+  }
+
+  .mission {
+    padding: 52px 18px;
+  }
+
+  .listen {
+    padding: 44px 18px;
+  }
+
+  /* Stack CTA buttons full-width */
+  .cta-row {
+    flex-direction: column;
+  }
+
+  .cta-row .button-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* App links stay inline but wrap gracefully */
+  .app-links {
+    flex-wrap: wrap;
+  }
+
+  .app-links a {
+    flex: 1 1 auto;
+    min-width: 140px;
+    justify-content: center;
+  }
+
+  .note-box {
+    padding: 18px 20px;
+  }
+}
+
+/* ── Nav touch targets (dropdown menu) ── */
+@media (max-width: 1380px) {
+  .nav-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

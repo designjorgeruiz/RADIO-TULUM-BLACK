@@ -38,6 +38,7 @@ export const site = {
     { href: "/production", label: "Production" },
     { href: "/sponsor", label: "Sponsor" },
     { href: "/engage", label: "Engage" },
+    { href: "/archive", label: "Archive" },
     { href: "/reviews", label: "Reviews" },
     { href: "/contact", label: "Contact" }
   ] satisfies NavItem[],

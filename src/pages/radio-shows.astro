@@ -95,16 +95,13 @@ const stackItems = radioShows.map((show, i) => ({
         editorial tone of the station.
       </p>
     </div>
-
     <div class="services">
-      {
-        broadcastFormats.map((item) => (
-          <div class="service">
-            <h4>{item.title}</h4>
-            <p>{item.body}</p>
-          </div>
-        ))
-      }
+      {broadcastFormats.map((item) => (
+        <div class="service">
+          <h4>{item.title}</h4>
+          <p>{item.body}</p>
+        </div>
+      ))}
     </div>
   </section>
 
