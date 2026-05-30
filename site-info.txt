@@ -1,9 +1,0 @@
-Sitio:    radio-tulum
-Dominio:  radio-tulum.athaleo.dev
-Type:     static
-Port:     —
-Created:  2026-05-14
-Repo:     git@github.com:JnL-Studio/RT.Backup.git
-Código:   /srv/stacks/sites/astro/radio-tulum
-Dist:     /srv/www/astro/radio-tulum
-Caddy:    /etc/caddy/sites/radio-tulum.athaleo.dev.caddy

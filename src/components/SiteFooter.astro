@@ -25,8 +25,7 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
       <ul>
         <li><a href="/#listen">Tune in live</a></li>
         <li><a href="/radio-shows">Radio Shows</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/hotel">Hotel</a></li>
+        <li><a href="/archive">Archives</a></li>
         <li><a href={site.apps.android} target="_blank" rel="noopener">Android app</a></li>
         <li><a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a></li>
       </ul>
@@ -34,22 +33,18 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
     <div>
       <h4>Explore</h4>
       <ul>
+        <li><a href="/library">Books</a></li>
+        <li><a href="/vinyls">Vinyls</a></li>
         <li><a href="/production">Production</a></li>
-        <li><a href="/library">Library</a></li>
-        <li><a href="/archive">Archive</a></li>
-        <li><a href="/spaces">Spaces</a></li>
-        <li><a href="/store">Store</a></li>
-        <li><a href="/reviews">Reviews</a></li>
+        <li><a href="/engage">Engage</a></li>
       </ul>
     </div>
     <div>
       <h4>Contact</h4>
       <ul>
-        <li><a href="/sponsor">Sponsor</a></li>
-        <li><a href="/engage">Engage</a></li>
-        <li><a href="/contact">Contact</a></li>
-        <li><a href="/privacy-policy">Privacy Policy</a></li>
+        <li><button class="footer-modal-trigger" data-open-modal="contact">Get in touch</button></li>
         <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
       </ul>
     </div>
   </div>
@@ -58,3 +53,18 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
     <span>{site.location}</span>
   </div>
 </footer>
+
+<style>
+  .footer-modal-trigger {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    transition: color 0.2s ease;
+  }
+  .footer-modal-trigger:hover { color: var(--terracotta, #b6553a); }
+</style>

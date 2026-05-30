@@ -5,3 +5,14 @@ node_modules/
 dist/
 .astro/
 ARCHIVES PHOTOS/
+
+# Agent workspace files
+.openclaw/
+AGENTS.md
+HEARTBEAT.md
+IDENTITY.md
+SOUL.md
+TOOLS.md
+USER.md
+site-info.txt
+docs/repo-state-audit-*.md
