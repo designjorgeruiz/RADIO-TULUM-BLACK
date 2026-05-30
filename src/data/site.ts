@@ -29,17 +29,12 @@ export const site = {
     ios: "https://apps.apple.com/mx/app/radio-tulum/id1142229505"
   },
   nav: [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/hotel", label: "Hotel" },
-    { href: "/library", label: "Library" },
     { href: "/radio-shows", label: "Radio Shows" },
-    { href: "/store", label: "Shop" },
+    { href: "/library", label: "Books" },
+    { href: "/vinyls", label: "Vinyls" },
+    { href: "/archive", label: "Archives" },
     { href: "/production", label: "Production" },
-    { href: "/sponsor", label: "Sponsor" },
     { href: "/engage", label: "Engage" },
-    { href: "/archive", label: "Archive" },
-    { href: "/reviews", label: "Reviews" },
     { href: "/contact", label: "Contact" }
   ] satisfies NavItem[],
   socials: {

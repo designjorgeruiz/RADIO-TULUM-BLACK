@@ -1,16 +1,13 @@
 const routes = [
   "/",
-  "/about",
-  "/hotel",
   "/radio-shows",
+  "/library",
+  "/vinyls",
+  "/archive",
   "/production",
-  "/spaces",
-  "/beach",
-  "/sponsor",
-  "/store",
   "/engage",
-  "/reviews",
   "/contact",
+  "/about",
   "/privacy-policy"
 ];
 
