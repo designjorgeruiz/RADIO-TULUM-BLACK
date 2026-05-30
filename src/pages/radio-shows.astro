@@ -1,21 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CardStack from "../components/CardStack";
 import { broadcastFormats, radioShows, site } from "../data/site";
 
-const stackItems = radioShows.map((show, i) => ({
-  id: i,
-  title: show.title,
-  description: show.category,
-  imageSrc: show.image
-}));
+const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.category))).sort()];
 ---
 
 <BaseLayout
   title="Radio Shows"
-  description="The Radio Tulum archive — a curated fan of resident shows, guest series, and recurring formats from the live frequency."
+  description="The Radio Tulum archive — resident shows, guest series, and recurring formats from the live frequency."
 >
-  <section class="page-hero" style="background-image: url('/assets/radio-show-banner.webp');"></section>
+  <section class="page-hero" style="background-image: url('/assets/RadioShow Banner.png');"></section>
 
   <section class="page-intro">
     <div class="page-intro-inner">
@@ -28,34 +22,49 @@ const stackItems = radioShows.map((show, i) => ({
     </div>
   </section>
 
-  <!-- CARD STACK GALLERY -->
-  <section class="section shows-stack-section">
-    <header class="shows-stack-header">
-      <div>
-        <span class="section-eyebrow">The archive</span>
-        <h2 class="section-title">The full programme.</h2>
-      </div>
-      <p class="shows-stack-lead">
-        Flip through the catalogue — drag the front card, tap any neighbour, or use the arrow keys.
-        The dots track the {radioShows.length} shows currently in the deck.
-      </p>
-    </header>
+  <section class="shows-section">
 
-    <CardStack
-      client:visible
-      items={stackItems}
-      cardWidth={420}
-      cardHeight={420}
-      maxVisible={7}
-      overlap={0.5}
-      spreadDeg={44}
-      depthPx={140}
-      tiltXDeg={12}
-      activeLiftPx={22}
-      loop
-      pauseOnHover
-      showDots
-    />
+    <!-- Tab filter bar -->
+    <div class="shows-filters-wrap">
+      <div class="shows-filters" id="shows-filters" role="tablist">
+        {categories.map((cat) => (
+          <button
+            class={`shows-filter${cat === "All" ? " active" : ""}`}
+            data-category={cat}
+            role="tab"
+            aria-selected={cat === "All" ? "true" : "false"}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Count + hint row -->
+    <div class="shows-meta">
+      <span class="shows-count" id="shows-count">{radioShows.length} shows</span>
+    </div>
+
+    <!-- Grid -->
+    <div class="shows-grid" id="shows-grid">
+      {radioShows.map((show, i) => (
+        <article
+          class="show-tile"
+          data-category={show.category}
+        >
+          <div class="show-tile-img">
+            <img src={show.image} alt={show.title} loading={i < 6 ? "eager" : "lazy"} decoding="async" />
+          </div>
+          <div class="show-tile-overlay">
+            <div class="show-tile-overlay-inner">
+              <span class="show-tile-category">{show.category}</span>
+              <h3 class="show-tile-title">{show.title}</h3>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
   </section>
 
   <!-- LIVE PLAYER + APPS -->
@@ -106,25 +115,203 @@ const stackItems = radioShows.map((show, i) => ({
   </section>
 
   <style>
-    .shows-stack-section { padding-bottom: clamp(64px, 6vw, 96px); }
-    .shows-stack-header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 32px;
-      align-items: end;
-      max-width: 1180px;
-      margin: 0 auto 36px;
-      padding-bottom: 18px;
+    /* ════════════════════════════════════
+       FILTER BAR
+    ════════════════════════════════════ */
+    .shows-filters-wrap {
       border-bottom: 1px solid var(--line);
+      overflow: hidden;
     }
-    @media (max-width: 720px) {
-      .shows-stack-header { grid-template-columns: 1fr; gap: 14px; }
+
+    .shows-filters {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 clamp(18px, 2.4vw, 28px);
     }
-    .shows-stack-lead {
-      max-width: 380px;
+    .shows-filters::-webkit-scrollbar { display: none; }
+
+    .shows-filter {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 16px 18px 14px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      font-weight: 600;
       color: var(--ink-soft);
-      font-size: 14px;
-      line-height: 1.6;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-bottom: -1px;
+      transition: color 0.15s ease, border-color 0.2s ease;
+    }
+
+    .shows-filter:hover {
+      color: var(--ink);
+    }
+
+    .shows-filter.active {
+      color: var(--ink);
+      border-bottom-color: var(--terracotta);
+    }
+
+    /* ── count row ── */
+    .shows-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px clamp(18px, 2.4vw, 28px) 0;
+    }
+
+    .shows-count {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 600;
+      opacity: 0.6;
+    }
+
+    /* ════════════════════════════════════
+       GRID
+    ════════════════════════════════════ */
+    .shows-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1100px) { .shows-grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (max-width: 860px)  { .shows-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 600px)  { .shows-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 380px)  { .shows-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ── Tile ── */
+    .show-tile {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--ink);
+    }
+
+    .show-tile[data-hidden] { display: none; }
+
+    .show-tile-img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .show-tile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition:
+        transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 0.35s ease;
+    }
+
+    .show-tile:hover .show-tile-img img {
+      transform: scale(1.07);
+    }
+
+    /* ── Overlay ── */
+    .show-tile-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(
+        to top,
+        rgba(8, 6, 4, 0.92) 0%,
+        rgba(8, 6, 4, 0.5)  40%,
+        rgba(8, 6, 4, 0)    72%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .show-tile:hover .show-tile-overlay {
+      opacity: 1;
+    }
+
+    .show-tile-overlay-inner {
+      padding: 20px;
+      transform: translateY(8px);
+      transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .show-tile:hover .show-tile-overlay-inner {
+      transform: translateY(0);
+    }
+
+
+    .show-tile-category {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .show-tile-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #fff;
+      font-size: clamp(14px, 1.2vw, 18px);
+    }
+
+    /* Touch: always show overlay */
+    @media (hover: none) {
+      .show-tile-overlay { opacity: 1; }
+      .show-tile-overlay-inner { transform: translateY(0); }
+    }
+
+    /* ── Section spacing ── */
+    .shows-section {
+      padding-bottom: clamp(64px, 8vw, 96px);
     }
   </style>
+
+  <script>
+    const filters = document.querySelectorAll<HTMLButtonElement>(".shows-filter");
+    const tiles   = document.querySelectorAll<HTMLElement>(".show-tile");
+    const countEl = document.getElementById("shows-count");
+
+    filters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filters.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+
+        const cat = btn.dataset.category ?? "All";
+        let visible = 0;
+
+        tiles.forEach((tile) => {
+          const match = cat === "All" || tile.dataset.category === cat;
+          if (match) {
+            tile.removeAttribute("data-hidden");
+            visible++;
+          } else {
+            tile.setAttribute("data-hidden", "");
+          }
+        });
+
+        if (countEl) countEl.textContent = `${visible} show${visible !== 1 ? "s" : ""}`;
+      });
+    });
+  </script>
+
 </BaseLayout>

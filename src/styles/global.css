@@ -160,6 +160,8 @@ a:hover {
   .nav-links a {
     display: block;
     padding: 14px 28px;
+    font-size: 13px;
+    letter-spacing: 0.18em;
   }
   .nav-toggle {
     margin-left: auto;
