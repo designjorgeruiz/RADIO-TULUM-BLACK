@@ -34,49 +34,11 @@ import BooksGrid from "../components/BooksGrid.tsx";
 
   <section class="library-section">
     <div class="library-inner">
-
-      <!-- Category filter -->
-      <div class="lib-filters" id="lib-filters">
-        {categories.map((cat) => (
-          <button
-            class={`lib-filter${cat === "All" ? " active" : ""}`}
-            data-category={cat}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      <!-- Book grid -->
-      <div class="book-grid" id="book-grid">
-        {libraryBooks.map((book) => (
-          <article class="book-card" data-category={book.category}>
-            <div class="book-cover-wrap">
-              <img
-                class="book-cover"
-                src={`https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg`}
-                alt={`Cover of ${book.title}`}
-                loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-              />
-              <div class="book-cover-fallback" style="display:none">
-                <span>{book.title}</span>
-              </div>
-            </div>
-            <div class="book-meta">
-              <span class="book-category">{book.category}</span>
-              <h3 class="book-title">{book.title}</h3>
-              <p class="book-author">{book.author} <span class="book-year">— {book.year}</span></p>
-            </div>
-          </article>
-        ))}
-      </div>
-
+      <BooksGrid client:load />
       <div class="lib-cta-row">
         <button class="button-link" data-open-modal="contact">Suggest a book</button>
         <a href="/engage" class="button-link secondary">Join the community</a>
       </div>
-
     </div>
   </section>
 
