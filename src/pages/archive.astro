@@ -37,48 +37,48 @@ const bohemeImages = bohemeFiles.map((f, i) => ({
 // ── Show artwork ────────────────────────────────────────────────
 const BASE = "/assets/source-site/uploads/8/1/1/6/81161752";
 const showArtwork = [
-  { file: "main-poster.jpg",              title: "Main Poster" },
+  { file: "main-poster.webp",              title: "Main Poster" },
   // — Elemental Evolution series —
-  { file: "air.jpg",                      title: "Air — Elemental Evolution" },
-  { file: "earth.jpg",                    title: "Earth — Elemental Evolution" },
-  { file: "fire.jpg",                     title: "Fire — Elemental Evolution" },
-  { file: "water.jpg",                    title: "Water — Elemental Evolution" },
+  { file: "air.webp",                      title: "Air — Elemental Evolution" },
+  { file: "earth.webp",                    title: "Earth — Elemental Evolution" },
+  { file: "fire.webp",                     title: "Fire — Elemental Evolution" },
+  { file: "water.webp",                    title: "Water — Elemental Evolution" },
   // — rest of show artwork —
-  { file: "awake.jpg",                    title: "Awake" },
-  { file: "bole.jpg",                     title: "Bole" },
-  { file: "bossanova.jpg",               title: "Bossanova" },
-  { file: "chaos-destruction.jpg",        title: "Chaos & Destruction" },
-  { file: "communityhour.jpg",            title: "Community Hour" },
-  { file: "controlla-copy.jpg",           title: "Controlla" },
-  { file: "documentaries-recovered.jpg",  title: "Documentaries" },
-  { file: "electroplasm.jpg",             title: "Electroplasm" },
-  { file: "eroticlounge.jpg",             title: "Erotic Lounge" },
-  { file: "ewm.jpg",                      title: "EWM" },
-  { file: "fait.jpg",                     title: "Fait" },
-  { file: "fait2.jpg",                    title: "Fait II" },
-  { file: "flamenco.jpg",                 title: "Flamenco" },
-  { file: "gypsy-soul-copy.jpg",          title: "Gypsy Soul" },
-  { file: "heart-offering-copy.jpg",      title: "Heart Offering" },
-  { file: "house-secrets.jpg",            title: "House Secrets" },
-  { file: "human.jpg",                    title: "Human" },
-  { file: "indian.jpg",                   title: "Indian" },
-  { file: "jazzitup.jpg",                 title: "Jazz It Up" },
-  { file: "late-night-with-javi.jpg",     title: "Late Night with Javi" },
-  { file: "lateshow.jpg",                 title: "Late Show" },
-  { file: "lookback.jpg",                 title: "Lookback" },
-  { file: "orchestra.jpg",                title: "Orchestra" },
-  { file: "organic-monster-copy.jpg",     title: "Organic Monster" },
-  { file: "paris-recovered.jpg",          title: "Paris" },
-  { file: "prakash.jpg",                  title: "Prakash" },
-  { file: "proper-3.jpg",                 title: "Proper" },
-  { file: "sound-design.jpg",             title: "Sound Design" },
-  { file: "spirit.jpg",                   title: "Spirit" },
-  { file: "thegrandmaharishi.jpg",        title: "The Grand Maharishi" },
-  { file: "thehistoryofrock-roll.jpg",    title: "History of Rock & Roll" },
-  { file: "tribecalledsweat.jpg",         title: "A Tribe Called Sweat" },
-  { file: "unconscious-human-perception.jpg", title: "Unconscious Human Perception" },
-  { file: "whitney-fierce.jpg",           title: "Whitney Fierce" },
-  { file: "all-as-one-show-radio.jpg",    title: "All As One" },
+  { file: "awake.webp",                    title: "Awake" },
+  { file: "bole.webp",                     title: "Bole" },
+  { file: "bossanova.webp",               title: "Bossanova" },
+  { file: "chaos-destruction.webp",        title: "Chaos & Destruction" },
+  { file: "communityhour.webp",            title: "Community Hour" },
+  { file: "controlla-copy.webp",           title: "Controlla" },
+  { file: "documentaries-recovered.webp",  title: "Documentaries" },
+  { file: "electroplasm.webp",             title: "Electroplasm" },
+  { file: "eroticlounge.webp",             title: "Erotic Lounge" },
+  { file: "ewm.webp",                      title: "EWM" },
+  { file: "fait.webp",                     title: "Fait" },
+  { file: "fait2.webp",                    title: "Fait II" },
+  { file: "flamenco.webp",                 title: "Flamenco" },
+  { file: "gypsy-soul-copy.webp",          title: "Gypsy Soul" },
+  { file: "heart-offering-copy.webp",      title: "Heart Offering" },
+  { file: "house-secrets.webp",            title: "House Secrets" },
+  { file: "human.webp",                    title: "Human" },
+  { file: "indian.webp",                   title: "Indian" },
+  { file: "jazzitup.webp",                 title: "Jazz It Up" },
+  { file: "late-night-with-javi.webp",     title: "Late Night with Javi" },
+  { file: "lateshow.webp",                 title: "Late Show" },
+  { file: "lookback.webp",                 title: "Lookback" },
+  { file: "orchestra.webp",                title: "Orchestra" },
+  { file: "organic-monster-copy.webp",     title: "Organic Monster" },
+  { file: "paris-recovered.webp",          title: "Paris" },
+  { file: "prakash.webp",                  title: "Prakash" },
+  { file: "proper-3.webp",                 title: "Proper" },
+  { file: "sound-design.webp",             title: "Sound Design" },
+  { file: "spirit.webp",                   title: "Spirit" },
+  { file: "thegrandmaharishi.webp",        title: "The Grand Maharishi" },
+  { file: "thehistoryofrock-roll.webp",    title: "History of Rock & Roll" },
+  { file: "tribecalledsweat.webp",         title: "A Tribe Called Sweat" },
+  { file: "unconscious-human-perception.webp", title: "Unconscious Human Perception" },
+  { file: "whitney-fierce.webp",           title: "Whitney Fierce" },
+  { file: "all-as-one-show-radio.webp",    title: "All As One" },
 ].map(({ file, title }) => ({
   src: `${BASE}/${file}`,
   title,
@@ -407,80 +407,84 @@ const totalCount = allImages.length;
   </style>
 
   <script>
-    // ── Filter ──────────────────────────────────────
-    const filters  = document.querySelectorAll<HTMLButtonElement>(".archive-filter");
-    const tiles    = document.querySelectorAll<HTMLElement>(".archive-tile");
-    const countEl  = document.getElementById("archive-count")!;
+    function initArchive() {
+      // ── Filter ──────────────────────────────────────
+      const filters = document.querySelectorAll<HTMLButtonElement>(".archive-filter");
+      const tiles   = document.querySelectorAll<HTMLElement>(".archive-tile");
+      const countEl = document.getElementById("archive-count");
+      if (!filters.length || !countEl) return;
 
-    filters.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filters.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected","true");
-        const cat = btn.dataset.category ?? "All";
-        let n = 0;
-        tiles.forEach(tile => {
-          const show = cat === "All" || tile.dataset.category === cat;
-          if (show) { tile.removeAttribute("data-hidden"); n++; }
-          else        tile.setAttribute("data-hidden","");
+      filters.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filters.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected","true");
+          const cat = btn.dataset.category ?? "All";
+          let n = 0;
+          tiles.forEach(tile => {
+            const show = cat === "All" || tile.dataset.category === cat;
+            if (show) { tile.removeAttribute("data-hidden"); n++; }
+            else        tile.setAttribute("data-hidden","");
+          });
+          countEl.textContent = `${n} image${n !== 1 ? "s" : ""}`;
         });
-        countEl.textContent = `${n} image${n !== 1 ? "s" : ""}`;
       });
-    });
 
-    // ── Lightbox ─────────────────────────────────────
-    const lightbox = document.getElementById("lightbox")!;
-    const lbImg    = document.getElementById("lightbox-img") as HTMLImageElement;
-    const lbCount  = document.getElementById("lightbox-counter")!;
-    const lbLabel  = document.getElementById("lightbox-label")!;
-    const lbClose  = document.getElementById("lightbox-close")!;
-    const lbPrev   = document.getElementById("lightbox-prev")!;
-    const lbNext   = document.getElementById("lightbox-next")!;
+      // ── Lightbox ─────────────────────────────────────
+      const lightbox = document.getElementById("lightbox");
+      const lbImg    = document.getElementById("lightbox-img") as HTMLImageElement | null;
+      const lbCount  = document.getElementById("lightbox-counter");
+      const lbLabel  = document.getElementById("lightbox-label");
+      const lbClose  = document.getElementById("lightbox-close");
+      const lbPrev   = document.getElementById("lightbox-prev");
+      const lbNext   = document.getElementById("lightbox-next");
+      if (!lightbox || !lbImg || !lbCount || !lbLabel || !lbClose || !lbPrev || !lbNext) return;
 
-    let visible: HTMLElement[] = [];
-    let cur = 0;
+      let visible: HTMLElement[] = [];
+      let cur = 0;
 
-    function getVisible() {
-      return Array.from(tiles).filter(t => !t.hasAttribute("data-hidden"));
+      const getVisible = () => Array.from(tiles).filter(t => !t.hasAttribute("data-hidden"));
+
+      const showLb = (idx: number) => {
+        cur = (idx + visible.length) % visible.length;
+        const tile = visible[cur];
+        lbImg.src           = tile.dataset.src ?? "";
+        lbImg.alt           = tile.dataset.title ?? "";
+        lbCount.textContent = `${String(cur + 1).padStart(2,"0")} / ${visible.length}`;
+        lbLabel.textContent = tile.dataset.title ?? "";
+      };
+
+      const openLb = (idx: number) => {
+        visible = getVisible();
+        showLb(idx);
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeLb = () => {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+
+      tiles.forEach(tile => tile.addEventListener("click", () => {
+        visible = getVisible();
+        const vi = visible.indexOf(tile);
+        openLb(vi >= 0 ? vi : 0);
+      }));
+
+      lbClose.addEventListener("click", closeLb);
+      lbPrev.addEventListener("click", () => showLb(cur - 1));
+      lbNext.addEventListener("click", () => showLb(cur + 1));
+      lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLb(); });
+
+      document.addEventListener("keydown", e => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape")     closeLb();
+        if (e.key === "ArrowLeft")  showLb(cur - 1);
+        if (e.key === "ArrowRight") showLb(cur + 1);
+      });
     }
 
-    function show(idx: number) {
-      cur = (idx + visible.length) % visible.length;
-      const tile = visible[cur];
-      lbImg.src          = tile.dataset.src ?? "";
-      lbImg.alt          = tile.dataset.title ?? "";
-      lbCount.textContent = `${String(cur + 1).padStart(2,"0")} / ${visible.length}`;
-      lbLabel.textContent = tile.dataset.title ?? "";
-    }
-
-    function open(idx: number) {
-      visible = getVisible();
-      show(idx);
-      lightbox.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function close() {
-      lightbox.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    tiles.forEach((tile, i) => tile.addEventListener("click", () => {
-      visible = getVisible();
-      const vi = visible.indexOf(tile);
-      open(vi >= 0 ? vi : 0);
-    }));
-
-    lbClose.addEventListener("click", close);
-    lbPrev.addEventListener("click", () => show(cur - 1));
-    lbNext.addEventListener("click", () => show(cur + 1));
-    lightbox.addEventListener("click", e => { if (e.target === lightbox) close(); });
-
-    document.addEventListener("keydown", e => {
-      if (!lightbox.classList.contains("open")) return;
-      if (e.key === "Escape")     close();
-      if (e.key === "ArrowLeft")  show(cur - 1);
-      if (e.key === "ArrowRight") show(cur + 1);
-    });
+    document.addEventListener("astro:page-load", initArchive);
   </script>
 </BaseLayout>

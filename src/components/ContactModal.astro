@@ -169,6 +169,8 @@ import { site } from "../data/site";
       }
     }
 
+    window.openContactModal = openModal;
+
     function init() {
       document.querySelectorAll("[data-open-modal='contact']").forEach((el) => {
         el.addEventListener("click", openModal);

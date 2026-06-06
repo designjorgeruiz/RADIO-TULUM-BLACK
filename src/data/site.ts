@@ -54,8 +54,6 @@ export const homeHighlights: InfoCard[] = [
   {
     title: "Production house",
     body: "Radio Tulum develops meaningful productions across music, film, TV, events, installations, and cultural programming.",
-    href: "/production",
-    cta: "See capabilities"
   },
   {
     title: "Community platform",

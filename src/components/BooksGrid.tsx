@@ -578,7 +578,13 @@ export default function BooksGrid() {
             transition={{ delay: stagger ? libraryBooks.length * 0.042 + 0.2 : 0.3 }}
             style={{ marginTop: 68, display: 'flex', gap: 14, flexWrap: 'wrap' }}
           >
-            <a href="/contact" className="button-link">Suggest a book</a>
+            <button
+              type="button"
+              className="button-link"
+              onClick={() => (window as any).openContactModal?.()}
+            >
+              Suggest a book
+            </button>
             <a href="/engage" className="button-link secondary">Join the community</a>
           </motion.div>
         </div>
