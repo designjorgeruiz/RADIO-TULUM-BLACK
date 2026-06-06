@@ -1,6 +1,6 @@
 # Radio Tulum — Platform Roadmap
 
-Last updated: 2026-05-30 (session 2)
+Last updated: 2026-06-06 (session 3)
 
 ## Vision
 
@@ -75,14 +75,14 @@ User views catalog (Astro SSR → PocketBase)
 
 | Nav item | Route | Notes |
 |---|---|---|
-| Radio Shows | /radio-shows | filterable grid |
-| Books | /library | static for now, → PocketBase in Phase 2 |
+| Radio Shows | /radio-shows | filterable grid, 28 shows |
+| Books | /library | static BooksGrid for now → PocketBase in Phase 2 |
 | Vinyls | /vinyls | placeholder — Phase 2 |
-| Archives | /archive | Bohème + show artwork gallery |
-| Engage | /engage | absorbs Sponsor content |
+| Archives | /archive | Bohème 2017 + show artwork gallery (WebP) |
+| Engage | /engage | collaboration + sponsorship, modal CTAs |
 | Contact | modal | global overlay, no dedicated page |
 
-Hidden routes (accessible by URL, not in nav): `/production`
+Hidden routes (accessible by URL, not in nav or footer): `/production`
 
 Deleted entirely: `/about` (merged into home), `/hotel`, `/sponsor`, `/contact`, `/reviews`, `/beach`, `/spaces`, `/store`
 
@@ -100,18 +100,32 @@ Deleted entirely: `/about` (merged into home), `/hotel`, `/sponsor`, `/contact`,
 - [x] Home page includes About content (founder, investigations, vision)
 - [x] Sponsor content merged into /engage
 - [x] Legacy Weebly HTML files removed from public/ and repo
-- [x] /radio-shows uses filterable category grid
+- [x] /radio-shows uses filterable category grid (28 shows)
 - [x] /vinyls placeholder page live
+- [x] /library — BooksGrid React component (24 books, 7 categories, filter + modal)
+- [x] /archive — Bohème 2017 + show artwork gallery with filter tabs and lightbox
+- [x] Performance: all show/archive images converted to WebP; lucide-react removed
+- [x] UI polish round: GlobalPlayer simplified (no duplicate logo/name), footer socials (FB + IG), footer Production link removed, home hero dual CTAs, listen section app store badges, contact modal unified across all CTAs
+- [x] Archive filter + lightbox scripts fixed for Astro view transitions (astro:page-load handler)
+- [x] window.openContactModal() exposed for React components (BooksGrid "Suggest a book")
+- [x] /engage — "Send a proposal" + "Ask about sponsorship" both open contact modal
+
+#### Known issues (Phase 1, unresolved)
+- [ ] **Unicorn Studio hero** — project `AmN0HmvbFCddlYcxY540` returns 404 from Unicorn Studio CDN; WebGL scene inactive. Fallback image shows. Jorge managing the account — needs to republish or provide new project ID.
+- [ ] **Radio Shows filter script** — currently top-level `<script>` block (not wrapped in `astro:page-load`). Works on first load but may fail after view transitions. Migrate to the same pattern as archive.astro when fixing other radio-shows items.
 
 ### Phase 2 — Commerce (next)
+**Prerequisites**: Client VPS provisioned, PocketBase deployed, vinyl catalog CSV imported.
+> Vinyl catalog CSV is ready and waiting.
+
 - [ ] Provision Hetzner CX32 + Coolify
 - [ ] Deploy PocketBase on client VPS
-- [ ] Seed vinyl catalog and book catalog in PocketBase
+- [ ] Seed vinyl catalog (from CSV) and book catalog in PocketBase
 - [ ] Switch Astro to hybrid mode + `@astrojs/node` adapter
-- [ ] `/vinyls` page — catalog from PocketBase, filter by genre/condition
-- [ ] `/books` page — replaces `/library`, catalog from PocketBase
+- [ ] `/vinyls` page — catalog from PocketBase, filter by genre/condition/price
+- [ ] `/library` page — catalog from PocketBase (replaces hardcoded `libraryBooks` in site.ts)
 - [ ] Stripe integration: checkout flow, order success/cancel pages
-- [ ] n8n workflow: Stripe webhook → stock update + email
+- [ ] n8n workflow: Stripe webhook → stock update + confirmation email
 - [ ] Move production deploy to Coolify (retire GitHub Actions static deploy)
 
 ### Phase 3 — Vinyl Room reservations (~1 month out)
@@ -122,14 +136,15 @@ Deleted entirely: `/about` (merged into home), `/hotel`, `/sponsor`, `/contact`,
 
 ### Phase 4 — Archives + Radio
 - [ ] Adapter layer for radio shows: `/api/shows`, `/api/now-playing` (Radio.co or Live365, swappable)
-- [ ] `/archives` — show episode archive, embeds or hosted audio
-- [ ] Show detail pages with episode history
+- [ ] Live program schedule on `/radio-shows` — pull from Radio.co schedule API
+- [ ] Show detail pages with episode history and hosted audio
+- [ ] `/archive` — expand with show episodes, not just artwork
 - [ ] Possible migration from Radio.co to Live365 or self-hosted AzuraCast
 
 ### Phase 5 — Editorial (future)
 - [ ] Astro Content Collections for editorial content (articles, interviews)
 - [ ] `/editorial` or integrated into Archives
-- [ ] Expand beyond the current reviews page
+- [ ] Research/investigation feature — deep-dive audio journalism section
 
 ---
 
@@ -139,3 +154,4 @@ Deleted entirely: `/about` (merged into home), `/hotel`, `/sponsor`, `/contact`,
 - **Bluehost** — can't run the required stack
 - **Astro Content Collections for catalog** — catalog is transactional, belongs in PocketBase not markdown files
 - **Custom auth** — Stripe Customer Portal handles user accounts; no need to build login from scratch
+- **Separate /contact page** — the global modal replaces it permanently

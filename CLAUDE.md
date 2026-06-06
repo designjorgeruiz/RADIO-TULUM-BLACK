@@ -38,11 +38,11 @@ bash /srv/stacks/factories/astro/tools/build-site.sh radio-tulum
 
 ## Current stack (Phase 1 — static)
 
-- **Astro 5** + `@astrojs/react` (React 18 for CardStack and Framer Motion components)
+- **Astro 5** + `@astrojs/react` (React 18 for BooksGrid and CardStack)
 - **No CSS framework** — single global stylesheet at `src/styles/global.css`
 - **No CMS** — all content lives in `src/data/site.ts` as typed arrays/objects
 - **Output**: fully static, deployed to `/srv/www/astro/radio-tulum/`
-- `framer-motion` and `lucide-react` are available as dependencies
+- `framer-motion` is an active dependency; `lucide-react` was removed (icon inlined in code)
 
 ## Planned stack (Phase 2 — hybrid + commerce)
 
@@ -62,10 +62,11 @@ src/
   layouts/BaseLayout.astro  ← SEO, OG, header, footer, Unicorn Studio init, ContactModal
   components/
     SiteHeader.astro        ← sticky nav + GlobalPlayer
-    GlobalPlayer.astro      ← persistent audio bar (transition:persist)
-    SiteFooter.astro
+    GlobalPlayer.astro      ← persistent audio bar (transition:persist), no logo/name
+    SiteFooter.astro        ← 4-col footer, Facebook+Instagram always visible
     ContactModal.astro      ← global contact modal, included in BaseLayout
-    CardStack.tsx           ← React component (radio shows carousel)
+    BooksGrid.tsx           ← React component (books catalog, filter, modal)
+    CardStack.tsx           ← React component (radio shows carousel — currently unused)
   pages/                    ← one .astro file per route
   styles/global.css         ← all styles (no modules except CardStack.module.css)
 ```
@@ -77,19 +78,22 @@ src/
 - **InfoCard pattern**: used everywhere — title + body + optional href/cta, rendered via `.info-grid`
 - **Astro View Transitions** are active (`<ClientRouter />`); `GlobalPlayer` uses `transition:persist`
 - **Contact links** → never use `href="/contact"`; use `<button data-open-modal="contact">` instead
+- **Contact modal from React** → call `(window as any).openContactModal?.()` — exposed by `ContactModal.astro`
 - **Home page** includes the full About content (founder, investigations, vortex, vision) — don't re-add a separate `/about` route
+- **Scripts in page `<script>` blocks** that touch the DOM must wrap their logic in `astro:page-load` handler to work correctly with view transitions (see `archive.astro` for the pattern)
 
 ### Unicorn Studio hero
 
 The homepage hero uses Unicorn Studio (interactive WebGL). Project ID: `AmN0HmvbFCddlYcxY540`.
 - Runtime script loaded lazily from jsDelivr CDN (`unicornStudio.umd.js @v2.1.12`)
-- Falls back to static image `/assets/rt-banner-hero.webp` while JS loads
+- Falls back to static image `/assets/rt-banner-hero.webp` while JS loads (or if scene fails)
 - The init/resize logic lives in `BaseLayout.astro` — don't duplicate it
 - `.hero-unicorn` div gets `[data-us-project="..."]` attribute to trigger init
+- **⚠️ Known issue**: the project `AmN0HmvbFCddlYcxY540` currently returns 404 from Unicorn Studio's CDN — the scene data is inaccessible. Jorge is managing the Unicorn Studio account and needs to republish or provide a new project ID. The fallback image shows correctly in the meantime.
 
 ### GlobalPlayer
 
-Persistent audio bar across all pages.
+Persistent audio bar across all pages. Shows "On air" pill + status text (no logo or station name — those are in the header).
 - Stream URL: `https://streaming.radio.co/s510dd57df/listen`
 - Station ID for now-playing API: `s510dd57df`
 - Now-playing polls `https://public.radio.co/stations/{stationId}/status` every 60s
@@ -101,6 +105,7 @@ Persistent audio bar across all pages.
 
 Global contact form modal, available on every page via `BaseLayout`.
 - Trigger: any element with `data-open-modal="contact"` attribute
+- Trigger from React/JS: call `(window as any).openContactModal?.()` — exposed globally by the modal's `is:inline` script
 - Close: `data-contact-close` attribute or Escape key
 - Form submits via `mailto:` (no backend yet — wire to n8n in Phase 2)
 - Do not create a `/contact` page — the modal replaces it
@@ -121,7 +126,7 @@ Global contact form modal, available on every page via `BaseLayout`.
 --ink-soft: #44403a     /* secondary text */
 --sand: #f4ede2         /* page background */
 --sand-deep: #e6dac3    /* alternate section bg */
---jungle: #2f5d3a       /* accent green */
+--jungle: #2f5d3a       /* accent green (unused) */
 --terracotta: #b6553a   /* accent warm red, hover states, eyebrows */
 --line: rgba(28,26,23,0.12)
 --max: 1180px           /* content max-width */
@@ -135,7 +140,7 @@ Global contact form modal, available on every page via `BaseLayout`.
 
 - `NavItem` type supports `modal?: string` — renders as `<button data-open-modal>` instead of `<a>`
 - `href` is optional on `NavItem` when `modal` is set
-- Production exists as hidden route `/production` (not in nav — accessible by direct URL)
+- `/production` exists as a hidden route (accessible by direct URL, not in nav or footer)
 
 ## Current pages
 
@@ -145,13 +150,64 @@ Plus generated: `/robots.txt` `/sitemap.xml`
 
 **Merged/removed:** about → home, sponsor → engage, contact → modal. hotel, spaces, beach, store, reviews deleted entirely.
 
+## Page-by-page notes
+
+### `/` (Home)
+
+- Hero: Unicorn Studio WebGL scene (⚠️ currently showing fallback image — see Known Issues)
+- Hero intro: two CTAs side by side — "Tune in live" (triggers GlobalPlayer) + "Radio Shows" link
+- Listen section (#listen): centered layout with Google Play + App Store badges
+- "What we do" section: 3 InfoCards (Live radio → /radio-shows, Production house — no link, Community → /engage)
+- Full About content: founder portrait, essence, investigations, vortex, Why Tulum, vision
+
+### `/radio-shows`
+
+- Filterable 6-column grid of 28 show tiles (WebP images)
+- Category filter tabs — filter + count logic in `<script>` block (vanilla JS)
+- "Programming — Editorial formats" section at the bottom
+- No live player embed (removed); GlobalPlayer in the header handles live listening
+
+### `/library`
+
+- BooksGrid React component (client:idle) — 24 books, 7 categories, filterable, modal detail
+- Book covers fetched from OpenLibrary via ISBN (some ISBNs have no cover → fallback design shown)
+- "Suggest a book" button calls `window.openContactModal()` — not a link to `/contact`
+- "Join the community" links to `/engage`
+
+### `/vinyls`
+
+- Placeholder page only. Full catalog pending PocketBase (Phase 2)
+- User has a CSV with the full vinyl catalog ready to import
+
+### `/archive`
+
+- Masonry gallery: Bohème 2017 (62 photos/GIFs) + Show artwork (37 WebP images)
+- Filter tabs (All / Bohème 2017 / Shows) — script wrapped in `astro:page-load` for view transitions
+- Lightbox viewer with keyboard navigation
+- All show artwork images are `.webp` (converted from `.jpg` in June 2026)
+
+### `/engage`
+
+- 3 engagement options (broadcast, events, research)
+- "Send a proposal" → opens contact modal (not mailto)
+- Support/sponsorship section with 6 levels
+- "Support via PayPal" → external PayPal link; "Ask about sponsorship" → contact modal
+
+### `/production` (hidden)
+
+- Not in nav or footer. Accessible by direct URL only.
+- Full production services + client list (Google, VW, MIT, Art Basel, etc.)
+
 ## Content in `src/data/site.ts`
 
-The file exports: `site` (metadata, nav, socials, URLs), `homeHighlights`, `broadcastFormats`,
+The file exports: `site` (metadata, nav, socials, URLs, app links), `homeHighlights`, `broadcastFormats`,
 `productionServices`, `spaceHighlights`, `hotelHighlights`, `engageOptions`, `storeNotes`,
 `investigationTopics`, `sponsorLevels`, `libraryBooks`, `radioShows`, `productionClients`.
 
-Radio shows use images from `/public/assets/source-site/uploads/8/1/1/6/81161752/`.
+Radio shows use WebP images from `/public/assets/source-site/uploads/8/1/1/6/81161752/`.
+`site.socials` has Facebook, Instagram, YouTube URLs.
+`site.apps` has Android (Google Play) and iOS (App Store) URLs.
+
 In Phase 2, `libraryBooks` and a new `vinyls` collection migrate to PocketBase.
 
 ## Architectural decisions (don't undo without reason)
@@ -163,30 +219,37 @@ In Phase 2, `libraryBooks` and a new `vinyls` collection migrate to PocketBase.
 - **Adapter pattern for radio backend** — all Radio.co calls go through a local API route so Live365 migration only touches the adapter
 - **Radio.co stays for Phase 1** — streaming + now-playing remain on Radio.co; self-hosted AzuraCast is the likely Phase 3 direction
 - **Single CSS file** — no Tailwind, no CSS modules (except CardStack); keep styles in `global.css`
-- **Content in `site.ts` until PocketBase is live** — don't add new hardcoded arrays; wait for the DB
+- **Content in `site.ts` until PocketBase is live** — don't add new hardcoded arrays for catalog content; wait for the DB
+- **Modal-first contact** — no `/contact` page; all contact CTAs use `data-open-modal="contact"` or `window.openContactModal()`
 
 ## Known gaps (Phase 2+ work, not current features)
 
-- No archive / podcast system (page exists but shows static content)
-- No living program schedule or show detail pages
-- `/vinyls` is a placeholder — catalog not yet live (Phase 2)
-- No commerce — no checkout flow yet
-- No vinyl room reservations (space not ready, ~1 month out)
-- Content still hardcoded in `site.ts`
-- Astro still in static mode (needs hybrid + node adapter for Phase 2)
+- **Unicorn Studio hero broken** — project 404 on Unicorn Studio's CDN; Jorge managing the account
+- **No program schedule** — `/radio-shows` shows a static grid of show tiles; no live schedule from Radio.co API yet
+- **No show detail pages** — each show tile has no dedicated page or episode history
+- **Vinyls catalog** — `/vinyls` is a placeholder; CSV with full catalog is ready, waiting for PocketBase
+- **No commerce** — no checkout flow yet (Phase 2)
+- **No vinyl room reservations** — space not ready (~1 month out)
+- **Library images** — some books have no OpenLibrary cover (expected; fallback design shown)
+- **Astro in static mode** — needs hybrid + node adapter for Phase 2 SSR
 
 ## Gotchas
 
 - **`public/` files go into `dist/` verbatim** — never put page HTML in `public/`; old Weebly `.html` files there caused an "old navbar" bug where Caddy served legacy pages instead of Astro routes
 - **Deployed folder mirrors `dist/` exactly** — `build-site.sh` uses `rsync --delete`; any file in `public/` always reappears unless removed from git
+- **Archive show images are `.webp`** — the `archive.astro` `showArtwork` array references `.webp` files; the original `.jpg` source files were deleted after conversion in June 2026. Don't revert to `.jpg`.
+- **`<script>` blocks and view transitions** — Astro module scripts run once per module identity; DOM queries at top level become stale after a view transition. Always wrap DOM initialization in a function called from `astro:page-load` (see `archive.astro` for the pattern).
+- **`window.openContactModal()`** — exposed by `ContactModal.astro`'s `is:inline` script. Use this from React components instead of `data-open-modal` (which only works on static elements scanned by the modal init).
 - **Agent workspace files** (`.openclaw/`, `AGENTS.md`, `HEARTBEAT.md`, `IDENTITY.md`, `SOUL.md`, `TOOLS.md`, `USER.md`, `site-info.txt`) are gitignored — never commit them
 - **GitHub Actions deploy only fires on PR merge** — direct pushes to `main` do not trigger deploy; use `build-site.sh` for hotfixes
 
 ## Assets
 
 - `/public/assets/logo.png` — circular Radio Tulum logo (used in header + favicon)
-- `/public/assets/hero.jpg` — inner-page hero background
-- `/public/assets/rt-banner-hero.webp` — homepage hero fallback image
-- `/public/assets/source-site/` — images migrated from original Weebly site (radio show covers, etc.)
-- `/public/assets/About Section Photos/` — founder and about section photos
-- `/public/assets/archive/boheme-2017/` — Bohème 2017 photo archive (62 images + GIFs)
+- `/public/assets/hero.jpg` — inner-page hero background (default `.page-hero` background)
+- `/public/assets/rt-banner-hero.webp` — homepage hero fallback image (shows when Unicorn Studio fails)
+- `/public/assets/source-site/` — images migrated from original Weebly site (radio show covers, all `.webp`)
+- `/public/assets/About Section Photos/` — founder and about section photos (`.webp`)
+- `/public/assets/archive/boheme-2017/` — Bohème 2017 photo archive (62 images: `.jpg` + `.gif`)
+- `/public/assets/library-banner.webp` — library page hero banner
+- `/public/assets/RadioShow Banner.webp` — radio shows page hero banner
