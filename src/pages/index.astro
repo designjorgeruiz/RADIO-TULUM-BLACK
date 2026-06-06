@@ -51,14 +51,13 @@ const investigations = [
   </section>
 
   <section class="listen" id="listen">
-    <div class="listen-wrap">
-      <div>
-        <span class="section-eyebrow">On air</span>
-        <h2>Listen anywhere.</h2>
-        <p>
-          Take the Radio Tulum frequency with you — stream live through the official apps for Android and iPhone.
-        </p>
-        <div class="app-badges">
+    <div class="listen-center">
+      <span class="section-eyebrow">On air</span>
+      <h2>Listen anywhere.</h2>
+      <p>
+        Take the Radio Tulum frequency with you — stream live through the official apps for Android and iPhone.
+      </p>
+      <div class="app-badges">
           <a href={site.apps.android} class="app-badge" target="_blank" rel="noopener" aria-label="Get the Android app on Google Play">
             <svg class="app-badge-icon" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
               <path d="M0.5 1.1C0.5 0.5 1.1 0.1 1.6 0.4L19.2 10.3c.5.3.5 1 0 1.3L1.6 21.5c-.5.3-1.1-.1-1.1-.7V1.1z"/>
@@ -77,15 +76,6 @@ const investigations = [
               <span class="app-badge-name">App Store</span>
             </div>
           </a>
-        </div>
-      </div>
-      <div class="player-box player-box--note">
-        <span class="section-eyebrow">Live signal</span>
-        <h3>Enter the multiverse.</h3>
-        <p>
-          A continuous independent voice from Tulum, carrying music, dialogue, investigations, and
-          the atmosphere that has shaped Radio Tulum for years.
-        </p>
       </div>
     </div>
   </section>
@@ -325,6 +315,17 @@ const investigations = [
   </section>
 
   <style>
+    /* ===== Listen center layout ===== */
+    .listen-center {
+      max-width: var(--max);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .listen-center .app-badges {
+      justify-content: center;
+    }
+
     /* ===== Hero CTA group ===== */
     .hero-cta-group {
       display: inline-flex;
