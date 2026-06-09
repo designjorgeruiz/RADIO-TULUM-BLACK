@@ -47,7 +47,7 @@ bash /srv/stacks/factories/astro/tools/build-site.sh radio-tulum
 ## Planned stack (Phase 2 — hybrid + commerce)
 
 - **Astro hybrid mode** (`output: 'hybrid'`, `@astrojs/node` adapter) — SSR for catalog/checkout pages
-- **PocketBase** — catalog (vinyls, books), stock management, reservations (vinyl room)
+- **PocketBase** — catalog (vinyls, books), stock management, reservations (The Listening Room)
 - **Stripe** — payment processing, hosted checkout, customer portal
 - **n8n** (already running on Athaleo VPS) — Stripe webhooks → stock update → email notifications
 - Hosting: dedicated client VPS on **Hetzner CX32** (Ashburn, US East) with **Coolify**
@@ -229,7 +229,7 @@ In Phase 2, `libraryBooks` and a new `vinyls` collection migrate to PocketBase.
 - **No show detail pages** — each show tile has no dedicated page or episode history
 - **Vinyls catalog** — `/vinyls` is a placeholder; CSV with full catalog is ready, waiting for PocketBase
 - **No commerce** — no checkout flow yet (Phase 2)
-- **No vinyl room reservations** — space not ready (~1 month out)
+- **No Listening Room reservations** — space not ready (~1 month out)
 - **Library images** — some books have no OpenLibrary cover (expected; fallback design shown)
 - **Astro in static mode** — needs hybrid + node adapter for Phase 2 SSR
 

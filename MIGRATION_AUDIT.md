@@ -60,7 +60,7 @@ Why:
 - Programming is represented only as broad categories, not a living schedule or show system.
 - Editorial is minimal and currently limited to the `reviews` page.
 - Store functionality is outbound-link based, not a first-class catalog or curated shop.
-- Collection / vinyl library / vinyl room concepts are not implemented yet.
+- Collection / vinyl library / The Listening Room concepts are not implemented yet.
 - Content remains mostly hardcoded in templates and `src/data/site.ts`.
 
 ## Near-term priorities implied by current state
@@ -71,5 +71,5 @@ Why:
    richer programming,
    editorial,
    curated shop,
-   or collection/vinyl room.
+   or collection/The Listening Room.
 3. Keep legacy redirects only where they still serve deployed inbound links, and clean up inconsistencies such as `/hotel.html` currently redirecting to `/spaces`.

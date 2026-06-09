@@ -68,9 +68,10 @@ Current implementation details worth protecting:
 - The new source collection is real, not hypothetical: `PUBLIC_CANONICAL_CATALOG` contains 1,182 canonical rows plus one blank export row, and `CLASSICAL_ARCHIVAL_DEDUPED` contains 159 real rows plus one blank export row.
 - Additional planning inputs now exist for cover lookup, duplicate handling, Prince QA sanity checks, and summary metrics inside the same local export set.
 - The working Drive sheet remains `Radio Tulum - Tabla Viva de Implementación` under `JNL_Studio / Clients / radio-tulum`.
-- Strategy should remain curatorial, not inventory-first: visible collection, appointment-led vinyl room, editorial drops, curated shop later, app features after web validation.
+- Strategy should remain curatorial, not inventory-first: visible collection, The Listening Room at Radio Tulum, editorial drops, curated shop later, app features after web validation.
 - The Astro site should be the first implementation surface for this collection work.
-- Do not reuse `/library` for records. In this repo `/library` already means the books/library concept, so collection work should be documented and later implemented as a separate section such as `Vinyl Collection` or `Record Room`.
+- Do not reuse `/library` for records. In this repo `/library` already means the books/library concept, so collection work should be documented and later implemented as a separate section such as `Vinyl Collection` or `The Listening Room`.
+- Treat `The Listening Room` as the new working name for what older notes called `The Vinyl Room`; do not assume yet that it must share the `/vinyls` page.
 - The first editorial drop currently recommended is `Latin America / Brazil / Global`, anchored by artists already called out in planning: Charly Garcia, Invisible, Luis Alberto Spinetta, Seru Giran, Fito Paez, Mercedes Sosa, Gustavo Cerati, Pescado Rabioso, and Soda Stereo.
 
 ## Known gaps and cautions
@@ -79,14 +80,14 @@ Current implementation details worth protecting:
 - The current radio experience is live-stream-first. There is no real archive, no podcast system, no schedule/program grid, and no episode detail model in code yet.
 - Editorial presence is minimal: there is one `reviews` page and no broader editorial system.
 - Commerce is still a small outbound merch layer; there is no curated shop system, cart, inventory, or collection model in the Astro codebase.
-- A real catalog source now exists for collection planning, but collection/vinyl library, vinyl room, editorial drops, and curated shop are still not implemented in this repo and must continue to be treated as roadmap items rather than current features.
+- A real catalog source now exists for collection planning, but collection/vinyl library, The Listening Room, editorial drops, and curated shop are still not implemented in this repo and must continue to be treated as roadmap items rather than current features.
 - Legacy redirects remain in `public/` for old `.html` paths. They are intentional compatibility residue, but should be cleaned up carefully once deployment behavior is confirmed.
 - `public/_redirects` currently maps `/hotel.html` to `/spaces`, even though `/hotel` now exists as its own Astro route. Verify whether that redirect is still intentional before changing it.
 
 ## Recommended next steps
 
 1. Review `MIGRATION_AUDIT.md` and `docs/repo-state-audit-2026-05-27.md` before making structural changes.
-2. Treat collection as the current web-first candidate slice, but keep the scope explicit: separate `Vinyl Collection` or `Record Room` from the existing books-oriented `Library`.
+2. Treat collection as the current web-first candidate slice, but keep the scope explicit: separate `Vinyl Collection` or `The Listening Room` from the existing books-oriented `Library`.
 3. Use the 2026-05-30 catalog export and the Drive implementation sheet to define the first publishable curatorial subset instead of trying to expose all records at once.
 4. Move programming, editorial, products, and future collection items out of hardcoded arrays/templates into a typed content model.
 5. Define whether legacy redirect-only routes such as `listen`, `listen-and-watch`, and `interviews` should stay as aliases or become proper destination pages again.

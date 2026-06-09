@@ -4,7 +4,9 @@ Last updated: 2026-06-06 (session 3)
 
 ## Vision
 
-Radio Tulum is becoming a full media + culture platform: live radio, curated book and vinyl catalog with commerce, a physical vinyl room with reservations, and a show archive. The site stays on Astro — the custom design and existing integrations are worth preserving.
+Radio Tulum is becoming a full media + culture platform: live radio, a curated book and vinyl catalog with commerce, The Listening Room at Radio Tulum, and a show archive. The site stays on Astro — the custom design and existing integrations are worth preserving.
+
+Documentation note: `The Listening Room` is the new working name for the concept previously referred to as `The Vinyl Room`. Whether it will ultimately live inside `/vinyls` or on a separate route/page is still undecided.
 
 ---
 
@@ -44,7 +46,7 @@ n8n                           ← stock decrement, order emails, automation
 - title, artist, genre, year (number)
 - price (number), stock (number)
 - cover (file), condition (select: Mint / Very Good / Good)
-- available_in_room (bool) — for vinyl room reservation feature
+- available_in_room (bool) — for The Listening Room feature
 - stripe_price_id (text)
 
 **books**
@@ -52,7 +54,7 @@ n8n                           ← stock decrement, order emails, automation
 - price (number), stock (number)
 - cover (file), stripe_price_id (text)
 
-**reservations** ← Phase 3 (vinyl room not ready yet)
+**reservations** ← Phase 3 (The Listening Room not ready yet)
 - date, time_slot, guest_name, guest_email
 - vinyl_ids (relation), status (pending / confirmed / cancelled)
 
@@ -128,10 +130,10 @@ Deleted entirely: `/about` (merged into home), `/hotel`, `/sponsor`, `/contact`,
 - [ ] n8n workflow: Stripe webhook → stock update + confirmation email
 - [ ] Move production deploy to Coolify (retire GitHub Actions static deploy)
 
-### Phase 3 — Vinyl Room reservations (~1 month out)
-- [ ] Physical vinyl room space ready at Radio Tulum Hotel
+### Phase 3 — The Listening Room at Radio Tulum (~1 month out)
+- [ ] Physical Listening Room space ready at Radio Tulum
 - [ ] Add `reservations` collection to PocketBase
-- [ ] Reservation form on `/vinyls` — pick date/time, select vinyls
+- [ ] Reservation form on route TBD — pick date/time, select vinyls once IA/URL is decided
 - [ ] n8n workflow: reservation created → confirmation email → calendar entry
 
 ### Phase 4 — Archives + Radio
