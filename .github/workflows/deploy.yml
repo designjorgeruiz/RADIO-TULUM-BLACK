@@ -17,12 +17,16 @@ jobs:
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
 
-      - name: Deploy to VPS
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          port: 2288
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.DEPLOY_KEY }}
-          known_hosts: ${{ secrets.VPS_KNOWN_HOSTS }}
-          script: bash /srv/stacks/factories/astro/tools/build-site.sh radio-tulum
+      - name: Trigger Coolify redeploy
+        env:
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
+        run: |
+          response=$(curl -s -o /tmp/coolify_response.json -w "%{http_code}" \
+            "http://100.105.171.16:8000/api/v1/deploy?uuid=tcyhq1zshr405kqkrz4panis" \
+            -H "Authorization: Bearer $COOLIFY_TOKEN")
+          echo "HTTP status: $response"
+          cat /tmp/coolify_response.json
+          if [ "$response" != "200" ]; then
+            echo "Coolify deploy trigger failed with status $response"
+            exit 1
+          fi
