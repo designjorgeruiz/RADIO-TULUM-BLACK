@@ -9,12 +9,9 @@ See `docs/ROADMAP.md` for the platform vision and next phases.
 
 | What | Where |
 |---|---|
-| Staging URL | https://radio-tulum.athaleo.dev |
+| Staging URL | https://web.staging.radiotulum.com |
 | Production URL | https://www.radiotulum.com |
-| Repo path (staging) | `/srv/stacks/sites/astro/radio-tulum` |
-| Built output | `/srv/www/astro/radio-tulum` |
-| Caddy config | `/etc/caddy/sites/radio-tulum.athaleo.dev.caddy` |
-| Deploy | Merged PR into `main` → GitHub Actions (`deploy.yml`) |
+| Deploy | Merged PR into `main` → GitHub Actions (`deploy.yml`) → Coolify API |
 
 ## Dev workflow
 
@@ -136,19 +133,22 @@ Global contact form modal, available on every page via `BaseLayout`.
 
 ## Navigation (current)
 
-`Radio Shows` / `Books` / `Vinyls` / `Archives` / `Engage` / `Contact (modal)`
+`Radio Shows` / `The Listening Room` / `Magazine` / `Contact (modal)`
 
 - `NavItem` type supports `modal?: string` — renders as `<button data-open-modal>` instead of `<a>`
 - `href` is optional on `NavItem` when `modal` is set
 - `/production` exists as a hidden route (accessible by direct URL, not in nav or footer)
+- `/library`, `/vinyls`, `/engage` still exist as routes but are **hidden from nav and footer** (removed in July 2026 nav restructure)
 
 ## Current pages
 
-`/` `/library` `/radio-shows` `/vinyls` `/archive` `/production` `/engage` `/privacy-policy`
+`/` `/radio-shows` `/listening-room` `/archive` `/production` `/privacy-policy`
 
 Plus generated: `/robots.txt` `/sitemap.xml`
 
-**Merged/removed:** about → home, sponsor → engage, contact → modal. hotel, spaces, beach, store, reviews deleted entirely.
+Hidden from nav/footer but still live: `/library` `/vinyls` `/engage`
+
+**Merged/removed:** about → home, sponsor → engage, contact → modal. hotel, spaces, beach, store, reviews deleted entirely. Books, Vinyls, Engage removed from nav (July 2026).
 
 ## Page-by-page notes
 
@@ -157,7 +157,7 @@ Plus generated: `/robots.txt` `/sitemap.xml`
 - Hero: Unicorn Studio WebGL scene (⚠️ currently showing fallback image — see Known Issues)
 - Hero intro: two CTAs side by side — "Tune in live" (triggers GlobalPlayer) + "Radio Shows" link
 - Listen section (#listen): centered layout with Google Play + App Store badges
-- "What we do" section: 3 InfoCards (Live radio → /radio-shows, Production house — no link, Community → /engage)
+- "What we do" section: 3 InfoCards (Live radio → /radio-shows, Production house — no link, Community → /engage — note: /engage still exists but is not in the main nav)
 - Full About content: founder portrait, essence, investigations, vortex, Why Tulum, vision
 
 ### `/radio-shows`
@@ -167,31 +167,43 @@ Plus generated: `/robots.txt` `/sitemap.xml`
 - "Programming — Editorial formats" section at the bottom
 - No live player embed (removed); GlobalPlayer in the header handles live listening
 
-### `/library`
+### `/listening-room`
 
-- BooksGrid React component (client:idle) — 24 books, 7 categories, filterable, modal detail
-- Book covers fetched from OpenLibrary via ISBN (some ISBNs have no cover → fallback design shown)
-- "Suggest a book" button calls `window.openContactModal()` — not a link to `/contact`
-- "Join the community" links to `/engage`
+- Placeholder page — "Nueva experiencia" eyebrow, intro copy in Spanish
+- CTA button links to `https://thelisteningroom.radiotulum.com` (external, opens in new tab)
+- `robots: noindex,nofollow` while the external URL is not yet live
+- In Phase 3, this becomes the reservation page for the physical Listening Room space
 
-### `/vinyls`
+### `/archive` (titled "Magazine")
 
-- Placeholder page only. Full catalog pending PocketBase (Phase 2)
-- User has a CSV with the full vinyl catalog ready to import
-
-### `/archive`
-
+- Page title and h1 are "Magazine"; URL stays `/archive`
 - Masonry gallery: Bohème 2017 (62 photos/GIFs) + Show artwork (37 WebP images)
 - Filter tabs (All / Bohème 2017 / Shows) — script wrapped in `astro:page-load` for view transitions
 - Lightbox viewer with keyboard navigation
 - All show artwork images are `.webp` (converted from `.jpg` in June 2026)
 
-### `/engage`
+### `/library` (hidden from nav)
 
+- Removed from nav in July 2026 — page still accessible by direct URL
+- BooksGrid React component (client:idle) — 24 books, 7 categories, filterable, modal detail
+- Book covers fetched from OpenLibrary via ISBN (some ISBNs have no cover → fallback design shown)
+- "Suggest a book" button calls `window.openContactModal()`
+- "Join the community" links to `/engage`
+
+### `/vinyls` (hidden from nav)
+
+- Removed from nav in July 2026 — page still accessible by direct URL
+- Placeholder page only. Full catalog pending PocketBase (Phase 2)
+- User has a CSV with the full vinyl catalog ready to import
+
+### `/engage` (hidden from nav)
+
+- Removed from nav in July 2026 — page still accessible by direct URL
 - 3 engagement options (broadcast, events, research)
 - "Send a proposal" → opens contact modal (not mailto)
 - Support/sponsorship section with 6 levels
 - "Support via PayPal" → external PayPal link; "Ask about sponsorship" → contact modal
+- Still linked from home "Community platform" InfoCard (`homeHighlights` in site.ts)
 
 ### `/production` (hidden)
 
@@ -227,9 +239,9 @@ In Phase 2, `libraryBooks` and a new `vinyls` collection migrate to PocketBase.
 - **Unicorn Studio hero broken** — project 404 on Unicorn Studio's CDN; Jorge managing the account
 - **No program schedule** — `/radio-shows` shows a static grid of show tiles; no live schedule from Radio.co API yet
 - **No show detail pages** — each show tile has no dedicated page or episode history
-- **Vinyls catalog** — `/vinyls` is a placeholder; CSV with full catalog is ready, waiting for PocketBase
+- **The Listening Room** — `/listening-room` is a placeholder with external CTA; reservations and full experience pending Phase 3
+- **Vinyls catalog** — `/vinyls` exists but is hidden from nav; CSV with full catalog is ready, waiting for PocketBase (Phase 2)
 - **No commerce** — no checkout flow yet (Phase 2)
-- **No Listening Room reservations** — space not ready (~1 month out)
 - **Library images** — some books have no OpenLibrary cover (expected; fallback design shown)
 - **Astro in static mode** — needs hybrid + node adapter for Phase 2 SSR
 

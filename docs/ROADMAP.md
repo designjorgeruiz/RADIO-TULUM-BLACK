@@ -78,11 +78,11 @@ User views catalog (Astro SSR → PocketBase)
 | Nav item | Route | Notes |
 |---|---|---|
 | Radio Shows | /radio-shows | filterable grid, 28 shows |
-| Books | /library | static BooksGrid for now → PocketBase in Phase 2 |
-| Vinyls | /vinyls | placeholder — Phase 2 |
-| Archives | /archive | Bohème 2017 + show artwork gallery (WebP) |
-| Engage | /engage | collaboration + sponsorship, modal CTAs |
+| The Listening Room | /listening-room | placeholder → CTA to thelisteningroom.radiotulum.com |
+| Magazine | /archive | Bohème 2017 + show artwork gallery (WebP) |
 | Contact | modal | global overlay, no dedicated page |
+
+Hidden from nav/footer but still live: `/library` (BooksGrid), `/vinyls` (placeholder), `/engage` (collaboration + sponsorship)
 
 Hidden routes (accessible by URL, not in nav or footer): `/production`
 
@@ -111,6 +111,10 @@ Deleted entirely: `/about` (merged into home), `/hotel`, `/sponsor`, `/contact`,
 - [x] Archive filter + lightbox scripts fixed for Astro view transitions (astro:page-load handler)
 - [x] window.openContactModal() exposed for React components (BooksGrid "Suggest a book")
 - [x] /engage — "Send a proposal" + "Ask about sponsorship" both open contact modal
+- [x] Nav restructured to 4 items: Radio Shows, The Listening Room, Magazine, Contact (Books/Vinyls/Engage removed from nav, still accessible by URL)
+- [x] /listening-room placeholder page with CTA to thelisteningroom.radiotulum.com
+- [x] /archive renamed to "Magazine" (title + h1; URL unchanged)
+- [x] Deploy migrated to Coolify API (GitHub Actions triggers Coolify redeploy on PR merge)
 
 #### Known issues (Phase 1, unresolved)
 - [ ] **Unicorn Studio hero** — project `AmN0HmvbFCddlYcxY540` returns 404 from Unicorn Studio CDN; WebGL scene inactive. Fallback image shows. Jorge managing the account — needs to republish or provide new project ID.
