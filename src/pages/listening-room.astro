@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="The Listening Room"
+  description="A new space for deep listening — coming soon from Radio Tulum."
+  robots="noindex,nofollow"
+>
+
+  <section class="page-hero" style="background-image: url('/assets/rt-banner-hero.webp'); background-position: center;"></section>
+
+  <section class="page-intro">
+    <div class="page-intro-inner">
+      <span class="section-eyebrow">Nueva experiencia</span>
+      <h1>The Listening Room</h1>
+      <p>
+        Un espacio íntimo para escuchar con atención. Música, conversaciones y sonidos
+        seleccionados desde la frecuencia de Radio Tulum.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--narrow listening-room-placeholder">
+    <span class="section-eyebrow">Próximamente</span>
+    <h2 class="section-title">Una nueva forma de escuchar.</h2>
+    <p>
+      The Listening Room es el nuevo espacio de Radio Tulum para la escucha profunda —
+      programación curada, sesiones íntimas y encuentros con la música que define
+      nuestra frecuencia.
+    </p>
+    <a
+      href="https://thelisteningroom.radiotulum.com"
+      target="_blank"
+      rel="noopener"
+      class="button-link"
+      style="margin-top: 40px; display: inline-block;"
+    >
+      Visitar The Listening Room
+    </a>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .listening-room-placeholder {
+    text-align: center;
+    padding-block: 80px;
+  }
+
+  .listening-room-placeholder .section-title {
+    margin-top: 12px;
+  }
+
+  .listening-room-placeholder p {
+    max-width: 520px;
+    margin-inline: auto;
+    margin-top: 16px;
+    color: var(--ink-soft);
+  }
+</style>
