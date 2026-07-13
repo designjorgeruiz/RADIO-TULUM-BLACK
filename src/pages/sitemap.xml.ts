@@ -1,11 +1,9 @@
 const routes = [
   "/",
   "/radio-shows",
-  "/library",
-  "/vinyls",
+  "/listening-room",
   "/archive",
   "/production",
-  "/engage",
   "/privacy-policy"
 ];
 

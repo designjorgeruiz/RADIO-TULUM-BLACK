@@ -31,10 +31,8 @@ export const site = {
   },
   nav: [
     { href: "/radio-shows", label: "Radio Shows" },
-    { href: "/library", label: "Books" },
-    { href: "/vinyls", label: "Vinyls" },
-    { href: "/archive", label: "Archives" },
-    { href: "/engage", label: "Engage" },
+    { href: "/listening-room", label: "The Listening Room" },
+    { href: "/archive", label: "Magazine" },
     { label: "Contact", modal: "contact" }
   ] satisfies NavItem[],
   socials: {
