@@ -39,7 +39,8 @@ export const site = {
   socials: {
     facebook: "https://www.facebook.com/radiotulum1/",
     instagram: "https://www.instagram.com/radiotulum/",
-    youtube: "https://www.youtube.com/channel/UCoL3O4pMrLiDjHUUvG-tUWw"
+    mixcloud: "https://www.mixcloud.com/RADIOTULUM/",
+    youtube: "https://www.youtube.com/@radiotulum6741"
   }
 };
 
