@@ -973,7 +973,7 @@ a:hover {
 .site-footer {
   background: var(--ink);
   color: var(--sand);
-  padding: 64px 28px 32px;
+  padding: 64px 28px calc(56px + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-wrap {
@@ -1061,7 +1061,7 @@ a:hover {
 
 .legal {
   max-width: var(--max);
-  margin: 48px auto 0;
+  margin: 36px auto 0;
   padding-top: 24px;
   border-top: 1px solid rgba(244, 237, 226, 0.15);
   font-size: 12px;
