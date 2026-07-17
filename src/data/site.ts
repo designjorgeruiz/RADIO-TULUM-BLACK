@@ -30,6 +30,7 @@ export const site = {
     ios: "https://apps.apple.com/mx/app/radio-tulum/id1142229505"
   },
   nav: [
+    { href: "/", label: "Home" },
     { href: "/radio-shows", label: "Radio Shows" },
     { href: "/the-space", label: "The Space" },
     { href: "/listening-room", label: "The Listening Room" },
