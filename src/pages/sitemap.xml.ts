@@ -1,6 +1,7 @@
 const routes = [
   "/",
   "/radio-shows",
+  "/the-space",
   "/listening-room",
   "/magazine",
   "/production",

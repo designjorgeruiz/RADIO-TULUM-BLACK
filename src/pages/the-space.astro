@@ -1,0 +1,904 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, spaceEquipment, spaceEventTypes, spaceExperiences, spaceProServices } from "../data/site";
+
+const verbs = ["Stay", "Create", "Work", "Record", "Eat", "Drink", "Relax", "Host", "Connect"];
+
+const facts = [
+  { value: "4", label: "Boutique bedrooms" },
+  { value: "450 m²", label: "Open-air courtyard" },
+  { value: "1", label: "Pool at the centre" },
+  { value: "24/7", label: "Signal on air" }
+];
+---
+
+<BaseLayout
+  title="The Space"
+  description="The Space is Radio Tulum's creative campus in Tulum Town — a boutique hotel, artist residency, restaurant and bar, coworking, pool, boutique, and private event venue built around an independent radio station."
+  image="/assets/the-space-hero.webp"
+>
+  <!-- ─── HERO ─────────────────────────────────────────── -->
+  <section class="space-hero">
+    <div class="space-hero-media">
+      <img
+        src="/assets/the-space-hero.webp"
+        alt="Venue for everything — collage of The Space: the pool and courtyard, the bar, palms, and a poolside studio with mixers, keys and decks"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="space-hero-card">
+      <span class="section-eyebrow hero-seq">Radio Tulum · {site.location}</span>
+      <h1 class="hero-seq">The Space</h1>
+      <p class="space-hero-verbline hero-seq" aria-hidden="true">
+        {verbs.slice(0, 5).map((v, i) => (
+          <>
+            {i > 0 && <span class="verb-dot">·</span>}
+            <span>{v}</span>
+          </>
+        ))}
+      </p>
+      <p class="space-hero-lead hero-seq">
+        More than a hotel — a home for the frequency. A boutique stay, artist residency, kitchen,
+        pool, and stage where hospitality and broadcasting share the same walls.
+      </p>
+      <div class="cta-row center-row hero-seq">
+        <a href={site.hotelUrl} class="hero-cta" target="_blank" rel="noopener">Book your stay</a>
+        <button class="button-link secondary space-hero-secondary" data-open-modal="contact">Plan a private event</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── VERB MARQUEE ─────────────────────────────────── -->
+  <div class="space-verbs" aria-hidden="true">
+    <div class="space-verbs-track">
+      {[0, 1].map(() => (
+        <div class="space-verbs-run">
+          {verbs.map((v) => (
+            <span class="space-verb">{v}<i>·</i></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ─── INTRO ────────────────────────────────────────── -->
+  <section class="section space-intro sr">
+    <div class="space-intro-grid">
+      <div>
+        <span class="section-eyebrow">The idea</span>
+        <h2 class="space-intro-title">A frequency you can inhabit.</h2>
+      </div>
+      <div class="space-intro-copy">
+        <p>
+          Radio Tulum has always been more than a stream — it is a house of sound in the heart of
+          Tulum Town. The Space is that house opened up: rooms to sleep in, tables to gather
+          around, water to float in, desks to work at, and a stage that is never quite off.
+        </p>
+        <p>
+          Travellers, artists, founders, and neighbours move through the same courtyard. Some stay
+          a night, some a season. What they share is the atmosphere — <em>designed with silence,
+          tension, rhythm and soul</em> — and the low hum of a station broadcasting from the next room.
+        </p>
+      </div>
+    </div>
+    <dl class="space-facts">
+      {facts.map((f) => (
+        <div class="space-fact">
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- ─── EXPERIENCES INDEX ────────────────────────────── -->
+  <section class="space-index-band">
+    <div class="section space-index sr">
+      <span class="section-eyebrow">The experiences</span>
+      <h2 class="section-title">Seven ways to move through the house.</h2>
+      <p class="section-lead">
+        Every space is an instrument in the same composition — stay in one, or let the whole
+        property play for you.
+      </p>
+
+      <ol class="space-list">
+        {spaceExperiences.map((item, i) => (
+          <li class:list={["space-item", { "is-soon": item.comingSoon }]}>
+            <span class="space-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <div class="space-item-main">
+              <span class="space-item-eyebrow">
+                {item.category}
+                {item.comingSoon && <span class="soon-pill">Coming soon</span>}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+            <ul class="space-amenities" aria-label={`${item.title} highlights`}>
+              {item.amenities.map((a) => (
+                <li>{a}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+
+      <div class="space-index-cta">
+        <p>Rooms, desks, and tables can be reserved directly — everything else begins with a conversation.</p>
+        <div class="cta-row">
+          <a href={site.hotelUrl} class="button-link" target="_blank" rel="noopener">Book accommodations</a>
+          <button class="button-link secondary" data-open-modal="contact">Reserve a space</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRIVATE EVENTS ───────────────────────────────── -->
+  <section class="space-events">
+    <div class="space-events-glow" aria-hidden="true"></div>
+    <div class="space-events-inner sr">
+      <span class="section-eyebrow space-events-eyebrow">Private events</span>
+      <h2>The entire property, yours.</h2>
+      <p class="space-events-lead">
+        For one night or one week, The Space becomes a private universe — courtyard, pool, kitchen,
+        rooms, and sound system handed over to a single story. Our production house designs the
+        experience around you: staging, light, projection, menus, and music.
+      </p>
+
+      <ul class="space-event-types" role="list">
+        {spaceEventTypes.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+
+      <div class="space-buyout">
+        <span class="space-buyout-rule" aria-hidden="true"></span>
+        <p>
+          <strong>Full property buyout.</strong> Rent the whole house for customised experiences —
+          produced end to end by the team behind Radio Tulum's events, films, and installations.
+        </p>
+      </div>
+
+      <div class="cta-row center-row">
+        <button class="hero-cta space-events-cta" data-open-modal="contact">Plan your event</button>
+        <button class="button-link space-events-secondary" data-open-modal="contact">Request a quote</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ADD-ONS ──────────────────────────────────────── -->
+  <section class="space-addons">
+    <div class="section sr">
+      <span class="section-eyebrow">Enhance your experience</span>
+      <h2 class="section-title">Everything the room needs, in tune.</h2>
+      <p class="section-lead">
+        Add professional equipment and people to any stay, session, or event — sourced from the
+        station's own production inventory and roster.
+      </p>
+
+      <div class="space-addons-grid">
+        <div class="space-equipment">
+          <h3 class="space-addons-heading">Equipment rental</h3>
+          <ul class="space-equipment-list" role="list">
+            {spaceEquipment.map((item) => (
+              <li><span class="equip-mark" aria-hidden="true">+</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="space-services">
+          <h3 class="space-addons-heading">Professional services</h3>
+          <div class="space-services-cards">
+            {spaceProServices.map((s) => (
+              <article class="space-service-card">
+                <h4>{s.title}</h4>
+                <p>{s.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="center space-addons-cta">
+        <button class="button-link" data-open-modal="contact">Add to your reservation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── QUOTE ────────────────────────────────────────── -->
+  <section class="mission sr">
+    <blockquote>
+      "Hospitality is another way of broadcasting — a signal made of rooms, tables, water and light,
+      sent to whoever walks through the door."
+      <cite>— The Space, Radio Tulum</cite>
+    </blockquote>
+  </section>
+
+  <!-- ─── FINAL CTA ────────────────────────────────────── -->
+  <section class="section space-final sr">
+    <span class="section-eyebrow">Begin</span>
+    <h2 class="space-final-title">Come stay inside the signal.</h2>
+    <p>
+      Book a room, reserve a space, or tell us about the experience you want to create — the team
+      answers every message personally.
+    </p>
+    <div class="cta-row center-row">
+      <a href={site.hotelUrl} class="hero-cta" target="_blank" rel="noopener">Book your stay</a>
+      <button class="button-link secondary" data-open-modal="contact">Contact the team</button>
+    </div>
+    <p class="space-final-address">{site.address}</p>
+  </section>
+
+  <style>
+    /* ═══ Hero — collage poster + overlapping title card ═══ */
+    .space-hero {
+      background: var(--sand);
+    }
+
+    .space-hero-media {
+      position: relative;
+      overflow: hidden;
+      background: var(--sand-deep);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .space-hero-media img {
+      display: block;
+      width: 100%;
+      height: clamp(420px, 74svh, 720px);
+      object-fit: cover;
+      object-position: center 40%;
+      transform: scale(1.045);
+      animation: heroSettle 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes heroSettle {
+      to { transform: scale(1); }
+    }
+
+    .space-hero-card {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: clamp(-72px, -8vw, -48px) auto 0;
+      background: var(--sand);
+      border-radius: 24px 24px 0 0;
+      padding: clamp(36px, 5vw, 56px) clamp(22px, 5vw, 64px) 8px;
+      text-align: center;
+      box-shadow: 0 -28px 60px -42px rgba(28, 26, 23, 0.55);
+    }
+
+    .space-hero-card .section-eyebrow {
+      letter-spacing: 0.42em;
+    }
+
+    .space-hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(56px, 9.5vw, 116px);
+      line-height: 0.94;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 8px 0 18px;
+    }
+
+    .space-hero-verbline {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+    }
+
+    .verb-dot { color: var(--terracotta); font-size: 16px; letter-spacing: 0; }
+
+    .space-hero-lead {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .space-hero-secondary { cursor: pointer; }
+
+    .space-hero .cta-row { justify-content: center; }
+
+    /* Hero load sequence */
+    .hero-seq {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroSeq 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .space-hero-card .hero-seq:nth-child(1) { animation-delay: 0.15s; }
+    .space-hero-card .hero-seq:nth-child(2) { animation-delay: 0.3s; }
+    .space-hero-card .hero-seq:nth-child(3) { animation-delay: 0.5s; }
+    .space-hero-card .hero-seq:nth-child(4) { animation-delay: 0.65s; }
+    .space-hero-card .hero-seq:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes heroSeq {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══ Verb marquee ═══ */
+    .space-verbs {
+      border-block: 1px solid var(--line);
+      background: var(--sand);
+      overflow: hidden;
+      padding: 18px 0;
+    }
+
+    .space-verbs-track {
+      display: flex;
+      width: max-content;
+      animation: verbsDrift 36s linear infinite;
+    }
+
+    .space-verbs-run {
+      display: flex;
+      flex: 0 0 auto;
+    }
+
+    .space-verb {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(20px, 2.4vw, 30px);
+      color: var(--ink);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .space-verb i {
+      font-style: normal;
+      color: var(--terracotta);
+      margin: 0 26px;
+      font-size: 0.7em;
+    }
+
+    @keyframes verbsDrift {
+      to { transform: translateX(-50%); }
+    }
+
+    /* ═══ Intro ═══ */
+    .space-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(36px, 5vw, 80px);
+      align-items: start;
+    }
+
+    .space-intro-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(38px, 4.8vw, 62px);
+      line-height: 1.02;
+    }
+
+    .space-intro-copy p {
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+      font-size: 16.5px;
+    }
+
+    .space-intro-copy em {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+      font-size: 1.1em;
+    }
+
+    .space-facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin: clamp(48px, 6vw, 72px) 0 0;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+    }
+
+    .space-fact dt {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .space-fact dd {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    /* ═══ Experiences index ═══ */
+    .space-index-band {
+      background: #f8f3eb;
+      border-block: 1px solid var(--line);
+    }
+
+    .space-list {
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+    }
+
+    .space-item {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1.5fr) minmax(200px, 0.8fr);
+      gap: clamp(20px, 3vw, 44px);
+      padding: clamp(30px, 3.6vw, 44px) 0;
+      border-top: 1px solid var(--line);
+      transition: padding-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .space-item:last-child { border-bottom: 1px solid var(--line); }
+
+    .space-item:hover { padding-left: 14px; }
+
+    .space-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(40px, 4.6vw, 64px);
+      font-weight: 500;
+      line-height: 0.9;
+      color: var(--sand-deep);
+      -webkit-text-stroke: 1px rgba(28, 26, 23, 0.35);
+      transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+    }
+
+    .space-item:hover .space-num {
+      color: var(--terracotta);
+      -webkit-text-stroke-color: var(--terracotta);
+    }
+
+    .space-item-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+
+    .space-item-main h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .space-item-main p {
+      color: var(--ink-soft);
+      max-width: 560px;
+      font-size: 15.5px;
+    }
+
+    .space-amenities {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      align-self: center;
+    }
+
+    .space-amenities li {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(28, 26, 23, 0.08);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .space-amenities li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      opacity: 0.65;
+      flex: 0 0 auto;
+      transform: translateY(-2px);
+    }
+
+    .space-amenities li:last-child { border-bottom: 0; }
+
+    .soon-pill {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      padding: 5px 11px 4px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .space-item.is-soon .space-item-main p,
+    .space-item.is-soon .space-amenities { opacity: 0.72; }
+
+    .space-index-cta {
+      margin-top: clamp(40px, 5vw, 64px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .space-index-cta p {
+      color: var(--ink-soft);
+      max-width: 460px;
+      font-size: 15px;
+    }
+
+    /* ═══ Private events ═══ */
+    .space-events {
+      position: relative;
+      background: var(--ink);
+      color: var(--sand);
+      padding: clamp(96px, 12vw, 150px) 28px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .space-events-glow {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse 44% 34% at 50% 8%, rgba(182, 85, 58, 0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 32% 26% at 12% 92%, rgba(182, 85, 58, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .space-events-inner {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .space-events-eyebrow { color: var(--terracotta); }
+
+    .space-events h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(40px, 5.6vw, 68px);
+      line-height: 1.02;
+      margin-bottom: 22px;
+      color: var(--sand);
+    }
+
+    .space-events-lead {
+      color: rgba(244, 237, 226, 0.78);
+      max-width: 640px;
+      margin: 0 auto 44px;
+      font-size: clamp(15px, 1.4vw, 17px);
+    }
+
+    .space-event-types {
+      list-style: none;
+      margin: 0 auto 44px;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 8px;
+      row-gap: 14px;
+      max-width: 720px;
+    }
+
+    .space-event-types li {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(20px, 2.6vw, 30px);
+      line-height: 1.2;
+      color: rgba(244, 237, 226, 0.92);
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .space-event-types li:hover { color: var(--terracotta); }
+
+    .space-event-types li:not(:last-child)::after {
+      content: "·";
+      color: var(--terracotta);
+      margin-left: 14px;
+      font-style: normal;
+    }
+
+    .space-buyout {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto 44px;
+      padding: 22px 28px 22px 34px;
+      text-align: left;
+      background: rgba(244, 237, 226, 0.06);
+      border: 1px solid rgba(244, 237, 226, 0.14);
+      border-radius: 14px;
+    }
+
+    .space-buyout-rule {
+      position: absolute;
+      left: 0;
+      top: 16%;
+      bottom: 16%;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--terracotta);
+    }
+
+    .space-buyout p {
+      color: rgba(244, 237, 226, 0.78);
+      font-size: 14.5px;
+    }
+
+    .space-buyout strong { color: var(--sand); }
+
+    .space-events-cta {
+      border: 0;
+      cursor: pointer;
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    .space-events-cta:hover { background: var(--sand); color: var(--ink); }
+
+    .space-events-secondary {
+      background: transparent;
+      color: var(--sand);
+      border: 1px solid rgba(244, 237, 226, 0.32);
+      cursor: pointer;
+    }
+
+    .space-events-secondary:hover {
+      border-color: var(--sand);
+      color: var(--sand);
+    }
+
+    /* ═══ Add-ons ═══ */
+    .space-addons { background: var(--sand-deep); }
+
+    .space-addons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: clamp(36px, 5vw, 72px);
+      align-items: start;
+      margin-top: 12px;
+    }
+
+    .space-addons-heading {
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .space-equipment-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      columns: 2;
+      column-gap: 32px;
+    }
+
+    .space-equipment-list li {
+      break-inside: avoid;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(28, 26, 23, 0.14);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .equip-mark {
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 15px;
+      flex: 0 0 auto;
+    }
+
+    .space-services-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .space-service-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 22px;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+    }
+
+    .space-service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 44px -30px rgba(28, 26, 23, 0.45);
+    }
+
+    .space-service-card h4 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .space-service-card p {
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .space-addons-cta { margin-top: clamp(40px, 5vw, 56px); }
+
+    /* ═══ Final CTA ═══ */
+    .space-final { text-align: center; }
+
+    .space-final .section-eyebrow { color: var(--terracotta); }
+
+    .space-final-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.04;
+      margin-bottom: 16px;
+    }
+
+    .space-final > p {
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+
+    .space-final .cta-row { justify-content: center; }
+
+    .space-final-address {
+      margin-top: 36px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-soft) !important;
+    }
+
+    /* ═══ Scroll reveal ═══ */
+    .sr {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sr.is-visible { opacity: 1; transform: translateY(0); }
+
+    .space-list .space-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+        padding-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sr.is-visible .space-item { opacity: 1; transform: translateY(0); }
+    .sr.is-visible .space-item:nth-child(1) { transition-delay: 0.05s; }
+    .sr.is-visible .space-item:nth-child(2) { transition-delay: 0.14s; }
+    .sr.is-visible .space-item:nth-child(3) { transition-delay: 0.23s; }
+    .sr.is-visible .space-item:nth-child(4) { transition-delay: 0.32s; }
+    .sr.is-visible .space-item:nth-child(5) { transition-delay: 0.41s; }
+    .sr.is-visible .space-item:nth-child(6) { transition-delay: 0.5s; }
+    .sr.is-visible .space-item:nth-child(7) { transition-delay: 0.59s; }
+    .sr.is-visible .space-item { transition-property: opacity, transform; }
+    .sr.is-visible .space-item:hover { transition-property: opacity, transform, padding-left; transition-delay: 0s; }
+
+    /* ═══ Responsive ═══ */
+    @media (max-width: 920px) {
+      .space-intro-grid { grid-template-columns: 1fr; gap: 20px; }
+      .space-facts { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+      .space-item { grid-template-columns: 56px 1fr; }
+      .space-amenities {
+        grid-column: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-self: start;
+        margin-top: 14px;
+      }
+      .space-amenities li {
+        border: 1px solid rgba(28, 26, 23, 0.16);
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 11px;
+      }
+      .space-amenities li::before { display: none; }
+      .space-num { font-size: 34px; }
+      .space-addons-grid { grid-template-columns: 1fr; }
+      .space-services-cards { grid-template-columns: repeat(2, 1fr); }
+      .space-index-cta { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .space-hero-media img { height: clamp(300px, 52svh, 440px); }
+      .space-hero-card { margin-top: -36px; border-radius: 18px 18px 0 0; }
+      .space-item:hover { padding-left: 0; }
+      .space-equipment-list { columns: 1; }
+      .space-services-cards { grid-template-columns: 1fr; }
+      .space-event-types li:not(:last-child)::after { margin-left: 10px; }
+    }
+
+    /* ═══ Reduced motion ═══ */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-seq,
+      .space-hero-media img {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .space-verbs-track { animation: none; }
+      .sr,
+      .space-list .space-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .space-service-card { transition: none; }
+    }
+  </style>
+
+  <script is:inline>
+    function initSpaceReveal() {
+      const targets = document.querySelectorAll(".sr");
+      if (!targets.length) return;
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach((t) => t.classList.add("is-visible"));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }
+      );
+      targets.forEach((t) => io.observe(t));
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initSpaceReveal);
+    } else {
+      initSpaceReveal();
+    }
+    document.addEventListener("astro:page-load", initSpaceReveal);
+  </script>
+</BaseLayout>

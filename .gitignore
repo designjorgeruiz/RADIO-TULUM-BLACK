@@ -16,3 +16,6 @@ TOOLS.md
 USER.md
 site-info.txt
 docs/repo-state-audit-*.md
+
+# Local agent tooling
+.claude/

@@ -1,8 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { broadcastFormats, radioShows, site } from "../data/site";
+import { broadcastFormats, radioShows } from "../data/site";
 
-const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.category))).sort()];
+const showsJson = JSON.stringify(
+  radioShows.map((s) => ({
+    title: s.title,
+    genre: s.category,
+    image: s.image,
+    description: s.description,
+    schedule: s.schedule,
+    artists: s.artists ?? "Radio Tulum residents",
+    date: s.date ?? null
+  }))
+);
 ---
 
 <BaseLayout
@@ -17,45 +27,29 @@ const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.categor
       <h1>Radio Shows</h1>
       <p>
         A living archive of resident voices, guest selectors, devotional series, late-night sessions
-        and signature formats — each one a thread of the Radio Tulum frequency.
+        and signature formats — each one a thread of the Radio Tulum frequency. Open any cover to
+        read its liner notes.
       </p>
     </div>
   </section>
 
   <section class="shows-section">
-
-    <!-- Tab filter bar -->
-    <div class="shows-filters-wrap">
-      <div class="shows-filters" id="shows-filters" role="tablist">
-        {categories.map((cat) => (
-          <button
-            class={`shows-filter${cat === "All" ? " active" : ""}`}
-            data-category={cat}
-            role="tab"
-            aria-selected={cat === "All" ? "true" : "false"}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-    </div>
-
-    <!-- Count + hint row -->
-    <div class="shows-meta">
-      <span class="shows-count" id="shows-count">{radioShows.length} shows</span>
-    </div>
-
     <!-- Grid -->
     <div class="shows-grid" id="shows-grid">
       {radioShows.map((show, i) => (
         <article
           class="show-tile"
-          data-category={show.category}
+          data-index={i}
+          tabindex="0"
+          role="button"
+          aria-haspopup="dialog"
+          aria-label={`${show.title} — open show notes`}
         >
           <div class="show-tile-img">
             <img src={show.image} alt={show.title} loading={i < 6 ? "eager" : "lazy"} decoding="async" />
           </div>
           <div class="show-tile-overlay">
+            <span class="show-tile-plus" aria-hidden="true">+</span>
             <div class="show-tile-overlay-inner">
               <span class="show-tile-category">{show.category}</span>
               <h3 class="show-tile-title">{show.title}</h3>
@@ -64,8 +58,59 @@ const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.categor
         </article>
       ))}
     </div>
-
   </section>
+
+  <!-- ─── SHOW NOTES MODAL ─────────────────────────────── -->
+  <div class="show-modal" id="show-modal" role="dialog" aria-modal="true" aria-label="Show notes" hidden>
+    <div class="show-modal-backdrop" data-show-close></div>
+
+    <div class="show-modal-panel">
+      <button class="show-modal-close" data-show-close aria-label="Close show notes">✕</button>
+
+      <div class="show-modal-art">
+        <img data-show-img src="" alt="" />
+        <span class="show-modal-onair" aria-hidden="true">Radio Tulum</span>
+      </div>
+
+      <div class="show-modal-body">
+        <span class="show-modal-eyebrow" data-show-genre></span>
+        <h3 class="show-modal-title" data-show-title></h3>
+        <p class="show-modal-onairline">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="onair-label">Live</span>
+          <span data-show-schedule></span>
+        </p>
+        <p class="show-modal-desc" data-show-desc></p>
+
+        <dl class="show-modal-meta">
+          <div class="show-meta-row">
+            <dt>Genre</dt>
+            <dd data-show-meta-genre></dd>
+          </div>
+          <div class="show-meta-row">
+            <dt>Artists</dt>
+            <dd data-show-meta-artists></dd>
+          </div>
+          <div class="show-meta-row" data-show-meta-date-row hidden>
+            <dt>On air since</dt>
+            <dd data-show-meta-date></dd>
+          </div>
+        </dl>
+
+        <div class="show-modal-nav">
+          <button class="show-nav-btn" data-show-prev type="button" aria-label="Previous show">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+          </button>
+          <span class="show-nav-counter" data-show-counter aria-live="polite"></span>
+          <button class="show-nav-btn" data-show-next type="button" aria-label="Next show">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" id="shows-data" set:html={showsJson} />
 
   <!-- BROADCAST FORMATS -->
   <section class="section">
@@ -88,67 +133,6 @@ const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.categor
   </section>
 
   <style>
-    /* ════════════════════════════════════
-       FILTER BAR
-    ════════════════════════════════════ */
-    .shows-filters-wrap {
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .shows-filters {
-      display: flex;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding: 0 clamp(18px, 2.4vw, 28px);
-    }
-    .shows-filters::-webkit-scrollbar { display: none; }
-
-    .shows-filter {
-      flex: 0 0 auto;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 16px 18px 14px;
-      font-family: "Montserrat", sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      font-weight: 600;
-      color: var(--ink-soft);
-      cursor: pointer;
-      white-space: nowrap;
-      margin-bottom: -1px;
-      transition: color 0.15s ease, border-color 0.2s ease;
-    }
-
-    .shows-filter:hover {
-      color: var(--ink);
-    }
-
-    .shows-filter.active {
-      color: var(--ink);
-      border-bottom-color: var(--terracotta);
-    }
-
-    /* ── count row ── */
-    .shows-meta {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding: 10px clamp(18px, 2.4vw, 28px) 0;
-    }
-
-    .shows-count {
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      font-weight: 600;
-      opacity: 0.6;
-    }
-
     /* ════════════════════════════════════
        GRID
     ════════════════════════════════════ */
@@ -173,7 +157,11 @@ const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.categor
       background: var(--ink);
     }
 
-    .show-tile[data-hidden] { display: none; }
+    .show-tile:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: -2px;
+      z-index: 1;
+    }
 
     .show-tile-img {
       position: absolute;
@@ -210,8 +198,33 @@ const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.categor
       transition: opacity 0.3s ease;
     }
 
-    .show-tile:hover .show-tile-overlay {
+    .show-tile:hover .show-tile-overlay,
+    .show-tile:focus-visible .show-tile-overlay {
       opacity: 1;
+    }
+
+    .show-tile-plus {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      transform: rotate(-90deg);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s ease;
+    }
+
+    .show-tile:hover .show-tile-plus {
+      transform: rotate(0deg);
+      background: rgba(182, 85, 58, 0.85);
+      border-color: transparent;
     }
 
     .show-tile-overlay-inner {
@@ -220,10 +233,10 @@ const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.categor
       transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    .show-tile:hover .show-tile-overlay-inner {
+    .show-tile:hover .show-tile-overlay-inner,
+    .show-tile:focus-visible .show-tile-overlay-inner {
       transform: translateY(0);
     }
-
 
     .show-tile-category {
       display: block;
@@ -247,44 +260,464 @@ const categories = ["All", ...Array.from(new Set(radioShows.map((s) => s.categor
     @media (hover: none) {
       .show-tile-overlay { opacity: 1; }
       .show-tile-overlay-inner { transform: translateY(0); }
+      .show-tile-plus { transform: rotate(0deg); }
     }
 
     /* ── Section spacing ── */
     .shows-section {
       padding-bottom: clamp(64px, 8vw, 96px);
     }
+
+    /* ════════════════════════════════════
+       SHOW NOTES MODAL
+    ════════════════════════════════════ */
+    .show-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 3vw, 40px);
+    }
+
+    .show-modal[hidden] { display: none; }
+
+    .show-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 16, 14, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: showFade 0.35s ease both;
+    }
+
+    @keyframes showFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Fixed-size module: square art column + constant panel height,
+       so every show presents identically and prev/next feels like flipping covers */
+    .show-modal-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      width: min(920px, 100%);
+      height: min(500px, 88svh);
+      background: var(--sand);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.7);
+      animation: showRise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes showRise {
+      from { opacity: 0; transform: translateY(26px) scale(0.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .show-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(244, 237, 226, 0.92);
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .show-modal-close:hover {
+      background: var(--ink);
+      color: var(--sand);
+      transform: rotate(90deg);
+    }
+
+    /* ── Artwork side — always a square, covers cropped like record sleeves ── */
+    .show-modal-art {
+      position: relative;
+      background: var(--ink);
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .show-modal-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: artSettle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes artSettle {
+      from { transform: scale(1.06); }
+      to { transform: scale(1); }
+    }
+
+    .show-modal-onair {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      font-size: 9px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 6px 12px 5px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      background: rgba(8, 6, 4, 0.35);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* ── Notes side ── */
+    .show-modal-body {
+      padding: clamp(26px, 3.4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      min-width: 0;
+    }
+
+    .show-modal-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+
+    .show-modal-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.02;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .show-modal-desc {
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .show-modal-meta {
+      margin: 0 0 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .show-meta-row[hidden] { display: none; }
+
+    .show-meta-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .show-meta-row dt {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .show-meta-row dd {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* ── On-air schedule line ── */
+    .show-modal-onairline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      margin-bottom: 16px;
+      padding: 8px 16px 7px;
+      border: 1px solid rgba(182, 85, 58, 0.4);
+      background: rgba(182, 85, 58, 0.07);
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .show-modal-onairline .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      animation: pulse 1.6s infinite;
+      flex: 0 0 auto;
+    }
+
+    .show-modal-onairline .onair-label {
+      color: var(--terracotta);
+      padding-right: 10px;
+      border-right: 1px solid rgba(182, 85, 58, 0.35);
+    }
+
+    /* ── Prev / next ── */
+    .show-modal-nav {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .show-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .show-nav-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    .show-nav-counter {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Content swap animation ── */
+    .show-modal-body.is-swapping .show-modal-eyebrow,
+    .show-modal-body.is-swapping .show-modal-title,
+    .show-modal-body.is-swapping .show-modal-onairline,
+    .show-modal-body.is-swapping .show-modal-desc,
+    .show-modal-body.is-swapping .show-modal-meta {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .show-modal-eyebrow,
+    .show-modal-title,
+    .show-modal-onairline,
+    .show-modal-desc,
+    .show-modal-meta {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    /* ── Mobile: bottom sheet, square cover on top, constant height ── */
+    @media (max-width: 720px) {
+      .show-modal { padding: 0; align-items: end; }
+
+      .show-modal-panel {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+        width: 100%;
+        height: min(780px, 92svh);
+        border-radius: 20px 20px 0 0;
+        align-self: end;
+      }
+
+      .show-modal-art {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-height: 52svh;
+      }
+
+      .show-modal-art img { height: 100%; }
+
+      .show-modal-body { padding: 24px 22px 28px; }
+
+      .show-meta-row { grid-template-columns: 92px 1fr; }
+
+      .show-modal-onairline { white-space: normal; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .show-modal-backdrop,
+      .show-modal-panel,
+      .show-modal-art img { animation: none; }
+
+      .show-tile-img img,
+      .show-tile-plus,
+      .show-modal-close,
+      .show-nav-btn { transition: none; }
+
+      .show-modal-onairline .dot { animation: none; }
+
+      .show-modal-body.is-swapping .show-modal-eyebrow,
+      .show-modal-body.is-swapping .show-modal-title,
+      .show-modal-body.is-swapping .show-modal-onairline,
+      .show-modal-body.is-swapping .show-modal-desc,
+      .show-modal-body.is-swapping .show-modal-meta {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 
-  <script>
-    const filters = document.querySelectorAll<HTMLButtonElement>(".shows-filter");
-    const tiles   = document.querySelectorAll<HTMLElement>(".show-tile");
-    const countEl = document.getElementById("shows-count");
+  <script is:inline>
+    (() => {
+      function initShowModal() {
+        const modal = document.getElementById("show-modal");
+        const dataEl = document.getElementById("shows-data");
+        const grid = document.getElementById("shows-grid");
+        if (!modal || !dataEl || !grid || grid.dataset.modalBound === "true") return;
+        grid.dataset.modalBound = "true";
 
-    filters.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filters.forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
+        const shows = JSON.parse(dataEl.textContent || "[]");
+        const body = modal.querySelector(".show-modal-body");
+        const img = modal.querySelector("[data-show-img]");
+        const eyebrow = modal.querySelector("[data-show-genre]");
+        const title = modal.querySelector("[data-show-title]");
+        const desc = modal.querySelector("[data-show-desc]");
+        const schedule = modal.querySelector("[data-show-schedule]");
+        const metaGenre = modal.querySelector("[data-show-meta-genre]");
+        const metaArtists = modal.querySelector("[data-show-meta-artists]");
+        const metaDateRow = modal.querySelector("[data-show-meta-date-row]");
+        const metaDate = modal.querySelector("[data-show-meta-date]");
+        const counter = modal.querySelector("[data-show-counter]");
+        const closeBtn = modal.querySelector(".show-modal-close");
 
-        const cat = btn.dataset.category ?? "All";
-        let visible = 0;
+        let current = 0;
+        let lastFocused = null;
 
-        tiles.forEach((tile) => {
-          const match = cat === "All" || tile.dataset.category === cat;
-          if (match) {
-            tile.removeAttribute("data-hidden");
-            visible++;
+        function render(index) {
+          const show = shows[index];
+          if (!show) return;
+          current = index;
+          img.src = show.image;
+          img.alt = `${show.title} — show artwork`;
+          eyebrow.textContent = show.genre;
+          title.textContent = show.title;
+          desc.textContent = show.description;
+          schedule.textContent = show.schedule;
+          metaGenre.textContent = show.genre;
+          metaArtists.textContent = show.artists;
+          if (show.date) {
+            metaDate.textContent = show.date;
+            metaDateRow.hidden = false;
           } else {
-            tile.setAttribute("data-hidden", "");
+            metaDateRow.hidden = true;
           }
+          counter.textContent =
+            String(index + 1).padStart(2, "0") + " / " + String(shows.length).padStart(2, "0");
+        }
+
+        function swapTo(index) {
+          const next = (index + shows.length) % shows.length;
+          body.classList.add("is-swapping");
+          setTimeout(() => {
+            render(next);
+            body.classList.remove("is-swapping");
+          }, 220);
+        }
+
+        function open(index) {
+          lastFocused = document.activeElement;
+          render(index);
+          modal.removeAttribute("hidden");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+
+        function close() {
+          modal.setAttribute("hidden", "");
+          document.body.style.overflow = "";
+          if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+        }
+
+        grid.querySelectorAll(".show-tile").forEach((tile) => {
+          const idx = Number(tile.dataset.index);
+          tile.addEventListener("click", () => open(idx));
+          tile.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              open(idx);
+            }
+          });
         });
 
-        if (countEl) countEl.textContent = `${visible} show${visible !== 1 ? "s" : ""}`;
-      });
-    });
-  </script>
+        modal.querySelectorAll("[data-show-close]").forEach((el) => {
+          el.addEventListener("click", close);
+        });
 
+        modal.querySelector("[data-show-prev]").addEventListener("click", () => swapTo(current - 1));
+        modal.querySelector("[data-show-next]").addEventListener("click", () => swapTo(current + 1));
+
+        // Swipe left/right on the panel to flip between shows
+        const panel = modal.querySelector(".show-modal-panel");
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        panel.addEventListener(
+          "touchstart",
+          (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          },
+          { passive: true }
+        );
+
+        panel.addEventListener(
+          "touchend",
+          (e) => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+              swapTo(current + (dx < 0 ? 1 : -1));
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener("keydown", (e) => {
+          if (modal.hasAttribute("hidden")) return;
+          if (e.key === "Escape") close();
+          if (e.key === "ArrowLeft") swapTo(current - 1);
+          if (e.key === "ArrowRight") swapTo(current + 1);
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initShowModal);
+      } else {
+        initShowModal();
+      }
+      document.addEventListener("astro:page-load", initShowModal);
+    })();
+  </script>
 </BaseLayout>
