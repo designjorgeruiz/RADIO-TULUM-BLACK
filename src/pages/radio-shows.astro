@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { broadcastFormats, radioShows } from "../data/site";
+import { radioShows } from "../data/site";
 
 const showsJson = JSON.stringify(
   radioShows.map((s) => ({
@@ -111,26 +111,6 @@ const showsJson = JSON.stringify(
   </div>
 
   <script is:inline type="application/json" id="shows-data" set:html={showsJson} />
-
-  <!-- BROADCAST FORMATS -->
-  <section class="section">
-    <div class="section section--narrow" style="padding-inline: 0; padding-bottom: 0;">
-      <span class="section-eyebrow">Programming</span>
-      <h2 class="section-title">Editorial formats.</h2>
-      <p class="section-lead">
-        Beyond the individual shows, these are the families of programming that define the
-        editorial tone of the station.
-      </p>
-    </div>
-    <div class="services">
-      {broadcastFormats.map((item) => (
-        <div class="service">
-          <h4>{item.title}</h4>
-          <p>{item.body}</p>
-        </div>
-      ))}
-    </div>
-  </section>
 
   <style>
     /* ════════════════════════════════════

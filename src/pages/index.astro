@@ -31,17 +31,16 @@ const investigations = [
 
 <BaseLayout footerVariant="home">
   <section class="hero hero--home" style={`background-image: url('${heroImage}');`}>
-    <div class="hero-inner hero-inner--home">
-      <div class="hero-copy-surface">
-        <span class="section-eyebrow">Live from Tulum, Mexico</span>
-        <p class="hero-kicker">Community radio · production house · cultural magazine</p>
-        <h1>Enter the <strong>Multiverse</strong></h1>
-        <p>
-          An independent voice broadcasting the song of humanity — curated radio, original production,
-          and an open house for artists, scientists, philosophers, misfits and thinkers.
-        </p>
-      </div>
-    </div>
+  </section>
+
+  <section class="section section--narrow home-intro">
+    <span class="section-eyebrow">Live from Tulum, Mexico</span>
+    <p class="hero-kicker">Community radio · production house · cultural magazine</p>
+    <h1>Enter the <strong>Multiverse</strong></h1>
+    <p class="section-lead">
+      An independent voice broadcasting the song of humanity — curated radio, original production,
+      and an open house for artists, scientists, philosophers, misfits and thinkers.
+    </p>
   </section>
 
   <section class="mission">
@@ -49,139 +48,6 @@ const investigations = [
       "Our intention is to orchestrate the song of humanity and discover the melodies that connect us all."
       <cite>— Radio Tulum</cite>
     </blockquote>
-  </section>
-
-  <section class="section">
-    <span class="section-eyebrow">What we do</span>
-    <h2 class="section-title">Broadcast, production, and cultural exchange.</h2>
-    <p class="section-lead">
-      Three entry points into the world around the station: what you can wear, what you can carry with you, and what you can read.
-    </p>
-
-    <div class="info-grid info-grid--explore">
-      <article class="info-card info-card--feature">
-        <a href="/shop" class="feature-card-link" aria-label="Open Shop">
-          <figure class="feature-art">
-          <div class="feature-art__shop" aria-hidden="true">
-            <div class="feature-art__shop-frame feature-art__shop-frame--tote">
-              <img
-                src="/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp"
-                alt=""
-                loading="lazy"
-              />
-            </div>
-            <div class="feature-art__shop-frame feature-art__shop-frame--shirt">
-              <img
-                src="/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p4_i1_w1000__q184436124.webp"
-                alt=""
-                loading="lazy"
-              />
-            </div>
-          </div>
-          </figure>
-        </a>
-        <div class="feature-copy">
-          <span class="feature-tag">Shop</span>
-          <h3>Radio Tulum objects, uniforms, and future merch drops.</h3>
-          <p>
-            The existing shop language already lives in the archive: shirts, totes, and identity-led
-            objects that feel closer to station memorabilia than generic merch.
-          </p>
-          <div class="feature-actions">
-            <a class="button-link secondary feature-button" href="/shop">Open Shop</a>
-          </div>
-          <span class="feature-status">Shop coming soon</span>
-        </div>
-      </article>
-
-      <article class="info-card info-card--feature">
-        <figure class="feature-art">
-          <div class="feature-art__app" aria-hidden="true">
-            <div class="phone-preview">
-              <div class="phone-preview__notch"></div>
-              <div class="phone-preview__screen">
-                <img
-                  src="/assets/source-site/uploads/8/1/1/6/81161752/lookback.webp"
-                  alt=""
-                  loading="lazy"
-                  class="phone-preview__cover"
-                />
-                <div class="phone-preview__player">
-                  <span class="phone-preview__meta">Now playing</span>
-                  <strong>A Lookback on Dylan</strong>
-                  <span class="phone-preview__track">Radio Tulum live stream</span>
-                  <div class="phone-preview__progress">
-                    <span></span>
-                  </div>
-                  <div class="phone-preview__controls">
-                    <span></span>
-                    <span class="phone-preview__play"></span>
-                    <span></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </figure>
-        <div class="feature-copy">
-          <span class="feature-tag">App</span>
-          <h3>Get the app and keep the signal close.</h3>
-          <p>
-            Carry the frequency with you on the beach, in the studio, or on the road with direct
-            access to the live stream from both stores.
-          </p>
-          <div class="feature-actions feature-actions--stores">
-            <a class="button-link secondary feature-button feature-button--store" href={site.apps.android} target="_blank" rel="noopener">
-              <svg viewBox="0 0 512 512" aria-hidden="true" class="store-mark store-mark--play">
-                <path fill="#32A071" d="M325.3 250.3 87.2 12.4 389 185.6z"></path>
-                <path fill="#A6CE39" d="M27 0l298.3 250.3L389 185.6z"></path>
-                <path fill="#00A0FF" d="m27 0 298.3 250.3L27 512c-13.1-18.7-19.6-40.4-19.6-62.7V62.7C7.4 40.4 13.9 18.7 27 0Z"></path>
-                <path fill="#FBBE08" d="M389 326.4 87.2 499.6l238.1-237.9z"></path>
-                <path fill="#EB3131" d="M27 512 389 326.4l-63.7-64.7z"></path>
-              </svg>
-              <span>Google Play</span>
-            </a>
-            <a class="button-link secondary feature-button feature-button--store" href={site.apps.ios} target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="store-mark">
-                <path d="M15.2 12.2c0-1.8 1.5-2.7 1.5-2.8-.8-1.2-2.1-1.4-2.6-1.4-1.1-.1-2.2.7-2.8.7-.6 0-1.5-.7-2.4-.7-1.3 0-2.4.7-3 1.8-1.3 2.2-.3 5.5.9 7.2.6.9 1.3 1.9 2.2 1.9.9 0 1.2-.5 2.3-.5 1 0 1.3.5 2.3.5.9 0 1.6-.9 2.2-1.8.7-1 1-2 1-2.1-.1 0-1.6-.6-1.6-2.8Z" fill="currentColor"></path>
-                <path d="M13.7 6.7c.5-.6.9-1.4.8-2.2-.8 0-1.7.5-2.3 1.1-.5.6-.9 1.4-.8 2.2.9.1 1.7-.4 2.3-1.1Z" fill="currentColor"></path>
-              </svg>
-              <span>App Store</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="info-card info-card--feature">
-        <figure class="feature-art">
-          <div class="feature-art__magazine" aria-hidden="true">
-            <img
-              src="/assets/archive/boheme-2017/boheme-01.jpg"
-              alt=""
-              loading="lazy"
-              class="feature-art__magazine-photo"
-            />
-            <img
-              src="/assets/source-site/uploads/8/1/1/6/81161752/main-poster.webp"
-              alt=""
-              loading="lazy"
-              class="feature-art__magazine-poster"
-            />
-          </div>
-        </figure>
-        <div class="feature-copy">
-          <span class="feature-tag">Magazine</span>
-          <h3>A visual editorial space for the station archive.</h3>
-          <p>
-            Posters, photography, memories, and visual notes now live under a clearer editorial
-            frame that treats the archive like a living publication.
-          </p>
-          <div class="feature-actions">
-            <a class="button-link secondary feature-button" href="/magazine">Open Magazine</a>
-          </div>
-        </div>
-      </article>
-    </div>
   </section>
 
   <!-- ─── ABOUT ─────────────────────────────────────────── -->
@@ -252,6 +118,136 @@ const investigations = [
       reducing itself to a single format or scene.
     </p>
     <p>The core idea remains simple: <strong>{site.tagline}</strong>.</p>
+  </section>
+
+  <section class="section explore-section">
+    <span class="section-eyebrow">What we do</span>
+    <h2 class="section-title">Broadcast, production, and cultural exchange.</h2>
+    <p class="section-lead explore-lead">
+      Three entry points into the world around the station: what you can wear, what you can carry with you, and what you can read.
+    </p>
+
+    <div class="info-grid info-grid--explore">
+      <article class="info-card info-card--feature">
+        <a href="/shop" class="feature-card-link" aria-label="Open Shop">
+          <figure class="feature-art">
+            <div class="feature-art__shop" aria-hidden="true">
+              <div class="feature-art__shop-frame feature-art__shop-frame--tote">
+                <img
+                  src="/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
+              <div class="feature-art__shop-frame feature-art__shop-frame--shirt">
+                <img
+                  src="/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p4_i1_w1000__q184436124.webp"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </figure>
+        </a>
+        <div class="feature-copy">
+          <span class="feature-tag">Shop</span>
+          <h3>Objects, uniforms, and future merch drops.</h3>
+          <p>
+            Identity-led pieces that feel closer to station memorabilia than generic merch.
+          </p>
+          <div class="feature-actions">
+            <a class="button-link secondary feature-button" href="/shop">Open Shop</a>
+          </div>
+          <span class="feature-status">Shop coming soon</span>
+        </div>
+      </article>
+
+      <article class="info-card info-card--feature">
+        <figure class="feature-art">
+          <div class="feature-art__app" aria-hidden="true">
+            <div class="phone-preview">
+              <div class="phone-preview__notch"></div>
+              <div class="phone-preview__screen">
+                <img
+                  src="/assets/source-site/uploads/8/1/1/6/81161752/lookback.webp"
+                  alt=""
+                  loading="lazy"
+                  class="phone-preview__cover"
+                />
+                <div class="phone-preview__player">
+                  <span class="phone-preview__meta">Now playing</span>
+                  <strong>A Lookback on Dylan</strong>
+                  <span class="phone-preview__track">Radio Tulum live stream</span>
+                  <div class="phone-preview__progress">
+                    <span></span>
+                  </div>
+                  <div class="phone-preview__controls">
+                    <span></span>
+                    <span class="phone-preview__play"></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="feature-copy">
+          <span class="feature-tag">App</span>
+          <h3>Keep the signal close.</h3>
+          <p>
+            Direct access to the live stream from both stores, wherever the day takes you.
+          </p>
+          <div class="feature-actions feature-actions--stores">
+            <a class="button-link secondary feature-button feature-button--store" href={site.apps.android} target="_blank" rel="noopener">
+              <svg viewBox="0 0 512 512" aria-hidden="true" class="store-mark store-mark--play">
+                <path fill="#32A071" d="M325.3 250.3 87.2 12.4 389 185.6z"></path>
+                <path fill="#A6CE39" d="M27 0l298.3 250.3L389 185.6z"></path>
+                <path fill="#00A0FF" d="m27 0 298.3 250.3L27 512c-13.1-18.7-19.6-40.4-19.6-62.7V62.7C7.4 40.4 13.9 18.7 27 0Z"></path>
+                <path fill="#FBBE08" d="M389 326.4 87.2 499.6l238.1-237.9z"></path>
+                <path fill="#EB3131" d="M27 512 389 326.4l-63.7-64.7z"></path>
+              </svg>
+              <span>Google Play</span>
+            </a>
+            <a class="button-link secondary feature-button feature-button--store" href={site.apps.ios} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="store-mark">
+                <path d="M15.2 12.2c0-1.8 1.5-2.7 1.5-2.8-.8-1.2-2.1-1.4-2.6-1.4-1.1-.1-2.2.7-2.8.7-.6 0-1.5-.7-2.4-.7-1.3 0-2.4.7-3 1.8-1.3 2.2-.3 5.5.9 7.2.6.9 1.3 1.9 2.2 1.9.9 0 1.2-.5 2.3-.5 1 0 1.3.5 2.3.5.9 0 1.6-.9 2.2-1.8.7-1 1-2 1-2.1-.1 0-1.6-.6-1.6-2.8Z" fill="currentColor"></path>
+                <path d="M13.7 6.7c.5-.6.9-1.4.8-2.2-.8 0-1.7.5-2.3 1.1-.5.6-.9 1.4-.8 2.2.9.1 1.7-.4 2.3-1.1Z" fill="currentColor"></path>
+              </svg>
+              <span>App Store</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="info-card info-card--feature">
+        <figure class="feature-art">
+          <div class="feature-art__magazine" aria-hidden="true">
+            <img
+              src="/assets/archive/boheme-2017/boheme-01.jpg"
+              alt=""
+              loading="lazy"
+              class="feature-art__magazine-photo"
+            />
+            <img
+              src="/assets/source-site/uploads/8/1/1/6/81161752/main-poster.webp"
+              alt=""
+              loading="lazy"
+              class="feature-art__magazine-poster"
+            />
+          </div>
+        </figure>
+        <div class="feature-copy">
+          <span class="feature-tag">Magazine</span>
+          <h3>A visual editorial space for the archive.</h3>
+          <p>
+            Posters, photography, memories, and visual notes arranged as a living publication.
+          </p>
+          <div class="feature-actions">
+            <a class="button-link secondary feature-button" href="/magazine">Open Magazine</a>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- INVESTIGATIONS -->
@@ -387,39 +383,60 @@ const investigations = [
   </section>
 
   <style>
+    .hero--home {
+      min-height: 100svh;
+    }
+
+    .hero--home .hero-inner {
+      min-height: 100svh;
+      justify-content: flex-end;
+    }
+
     .hero--home::after {
       background:
-        linear-gradient(180deg, rgba(7, 5, 4, 0.16) 0%, rgba(7, 5, 4, 0.42) 42%, rgba(244, 237, 226, 0.18) 100%),
-        linear-gradient(90deg, rgba(7, 5, 4, 0.42) 0%, rgba(7, 5, 4, 0.16) 46%, rgba(7, 5, 4, 0.34) 100%);
+        linear-gradient(180deg, rgba(7, 5, 4, 0.08) 0%, rgba(7, 5, 4, 0.22) 58%, rgba(7, 5, 4, 0.3) 100%),
+        linear-gradient(90deg, rgba(7, 5, 4, 0.16) 0%, rgba(7, 5, 4, 0.06) 46%, rgba(7, 5, 4, 0.18) 100%);
       mix-blend-mode: normal;
     }
 
-    .hero-copy-surface {
-      max-width: min(100%, 780px);
-      padding: clamp(20px, 3vw, 30px) clamp(20px, 4vw, 34px);
-      border-radius: 24px;
-      background: linear-gradient(180deg, rgba(18, 14, 11, 0.12), rgba(18, 14, 11, 0.28));
-      backdrop-filter: blur(3px);
+    .hero--home {
+      background-position: center top;
     }
 
-    .hero-copy-surface .section-eyebrow {
-      color: rgba(255, 236, 208, 0.92);
+    .home-intro {
+      padding-block: clamp(56px, 8vw, 92px) clamp(32px, 5vw, 56px);
+      text-align: center;
     }
 
-    .hero-copy-surface h1,
-    .hero-copy-surface p {
-      text-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    .home-intro h1 {
+      font-size: clamp(48px, 7vw, 86px);
+      margin: 10px 0 18px;
+    }
+
+    .home-intro .section-lead {
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    .explore-section {
+      padding-top: clamp(36px, 5vw, 56px);
+    }
+
+    .explore-lead {
+      max-width: 660px;
+      margin-bottom: clamp(28px, 4vw, 38px);
     }
 
     .info-grid--explore {
       align-items: stretch;
+      gap: clamp(18px, 2.4vw, 28px);
     }
 
     .info-card--feature {
-      padding: 24px;
+      padding: clamp(18px, 2vw, 24px);
       display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      gap: 24px;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 18px;
       background: #fff;
       border: 1px solid var(--line);
       box-shadow: 0 18px 40px -34px rgba(28, 26, 23, 0.24);
@@ -438,7 +455,7 @@ const investigations = [
     .feature-art {
       position: relative;
       border-radius: 18px;
-      aspect-ratio: 2 / 3;
+      aspect-ratio: 1.35 / 1;
       overflow: hidden;
       background: #ece2d2;
     }
@@ -490,18 +507,18 @@ const investigations = [
     }
 
     .feature-art__shop-frame--tote {
-      left: 7%;
+      left: 8%;
       top: 10%;
-      width: 58%;
-      height: 72%;
+      width: 54%;
+      height: 74%;
       transform: rotate(-4deg);
     }
 
     .feature-art__shop-frame--shirt {
-      right: 8%;
-      bottom: 8%;
-      width: 42%;
-      height: 52%;
+      right: 10%;
+      bottom: 10%;
+      width: 38%;
+      height: 56%;
       transform: rotate(5deg);
     }
 
@@ -520,8 +537,8 @@ const investigations = [
     .feature-art__magazine-poster {
       position: absolute;
       right: 9%;
-      bottom: 9%;
-      width: 47%;
+      bottom: 7%;
+      width: 34%;
       height: auto;
       border-radius: 8px;
       box-shadow: 0 26px 40px -26px rgba(0, 0, 0, 0.55);
@@ -541,7 +558,7 @@ const investigations = [
     }
 
     .phone-preview {
-      width: min(100%, 250px);
+      width: min(100%, 210px);
       aspect-ratio: 0.58;
       border-radius: 30px;
       background: linear-gradient(180deg, #111 0%, #2a241f 100%);
@@ -648,8 +665,9 @@ const investigations = [
 
     .feature-copy {
       display: grid;
+      grid-template-rows: auto auto auto 1fr auto auto;
       min-height: 100%;
-      gap: 12px;
+      gap: 10px;
       align-content: start;
     }
 
@@ -670,11 +688,15 @@ const investigations = [
     }
 
     .feature-copy h3 {
-      min-height: 5.8rem;
+      min-height: 0;
+      font-size: clamp(24px, 2.2vw, 30px);
+      line-height: 1.08;
     }
 
     .feature-copy p {
       margin: 0;
+      color: var(--ink-soft);
+      max-width: 30ch;
     }
 
     .feature-actions {
@@ -682,7 +704,7 @@ const investigations = [
       gap: 12px;
       flex-wrap: wrap;
       margin-top: auto;
-      padding-top: 4px;
+      padding-top: 8px;
     }
 
     .feature-actions--stores {
@@ -719,11 +741,6 @@ const investigations = [
     }
 
     @media (max-width: 480px) {
-      .hero-copy-surface {
-        padding: 18px 16px;
-        border-radius: 18px;
-      }
-
       .info-card--feature {
         padding: 16px;
       }

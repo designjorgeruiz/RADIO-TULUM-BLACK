@@ -4,58 +4,113 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="The Listening Room"
-  description="A new space for deep listening — coming soon from Radio Tulum."
+  description="A new way of listening is coming soon from Radio Tulum."
   robots="noindex,nofollow"
+  image="/assets/listening-room-hero.png"
+  footerVariant="none"
 >
+  <section class="listening-room-hero">
+    <div class="listening-room-hero__media">
+      <img
+        src="/assets/listening-room-hero.png"
+        alt="Dark listening room with vinyl records, warm lamps, and an intimate analog atmosphere"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
 
-  <section class="page-hero" style="background-image: url('/assets/rt-banner-hero.webp'); background-position: center;"></section>
+    <div class="listening-room-hero__overlay"></div>
 
-  <section class="page-intro">
-    <div class="page-intro-inner">
-      <span class="section-eyebrow">Nueva experiencia</span>
+    <div class="listening-room-hero__content">
+      <span class="listening-room-hero__eyebrow">Coming soon</span>
       <h1>The Listening Room</h1>
-      <p>
-        Un espacio íntimo para escuchar con atención. Música, conversaciones y sonidos
-        seleccionados desde la frecuencia de Radio Tulum.
+      <p class="listening-room-hero__lead">A new way of listening.</p>
+      <p class="listening-room-hero__body">
+        Deep listening, intimate sessions, and a curated frequency in a room built for the music.
       </p>
     </div>
   </section>
-
-  <section class="section section--narrow listening-room-placeholder">
-    <span class="section-eyebrow">Próximamente</span>
-    <h2 class="section-title">Una nueva forma de escuchar.</h2>
-    <p>
-      The Listening Room es el nuevo espacio de Radio Tulum para la escucha profunda —
-      programación curada, sesiones íntimas y encuentros con la música que define
-      nuestra frecuencia.
-    </p>
-    <a
-      href="https://thelisteningroom.radiotulum.com"
-      target="_blank"
-      rel="noopener"
-      class="button-link"
-      style="margin-top: 40px; display: inline-block;"
-    >
-      Visitar The Listening Room
-    </a>
-  </section>
-
 </BaseLayout>
 
 <style>
-  .listening-room-placeholder {
+  .listening-room-hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    background: #0c0908;
+  }
+
+  .listening-room-hero__media,
+  .listening-room-hero__overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .listening-room-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transform: scale(1.02);
+  }
+
+  .listening-room-hero__overlay {
+    background:
+      linear-gradient(180deg, rgba(5, 4, 4, 0.54) 0%, rgba(5, 4, 4, 0.22) 24%, rgba(5, 4, 4, 0.7) 100%),
+      radial-gradient(circle at 50% 45%, rgba(120, 46, 26, 0.16) 0%, rgba(12, 9, 8, 0) 38%);
+  }
+
+  .listening-room-hero__content {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 760px);
     text-align: center;
-    padding-block: 80px;
+    color: #f4ede2;
+    padding: clamp(112px, 18vw, 164px) 0 clamp(72px, 10vw, 108px);
   }
 
-  .listening-room-placeholder .section-title {
-    margin-top: 12px;
+  .listening-room-hero__eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: rgba(244, 237, 226, 0.72);
   }
 
-  .listening-room-placeholder p {
-    max-width: 520px;
-    margin-inline: auto;
-    margin-top: 16px;
-    color: var(--ink-soft);
+  .listening-room-hero h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(52px, 9vw, 112px);
+    line-height: 0.92;
+    margin: 0 0 16px;
+    color: #fff7ef;
+  }
+
+  .listening-room-hero__lead {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.05;
+    margin: 0 0 18px;
+    color: #f2d9c4;
+  }
+
+  .listening-room-hero__body {
+    max-width: 33ch;
+    margin: 0 auto;
+    font-size: clamp(15px, 1.6vw, 18px);
+    line-height: 1.7;
+    color: rgba(244, 237, 226, 0.82);
+  }
+
+  @media (max-width: 640px) {
+    .listening-room-hero__content {
+      width: min(100% - 28px, 760px);
+    }
   }
 </style>
