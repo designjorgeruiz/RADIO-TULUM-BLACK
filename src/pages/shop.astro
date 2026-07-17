@@ -1,0 +1,147 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const shopItems = [
+  {
+    title: "Radio Tulum T-shirt",
+    note: "Placeholder drop",
+    body: "A first pass at the station shop: core apparel, simple silhouettes, and identity-led pieces.",
+    image: "/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p4_i1_w1000__q184436124.webp"
+  },
+  {
+    title: "Eco tote bag",
+    note: "Placeholder drop",
+    body: "Soft goods and everyday objects drawn from the legacy store language already present in the archive.",
+    image: "/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp"
+  },
+  {
+    title: "Racerback tank",
+    note: "Placeholder drop",
+    body: "A mockup-led catalog for now, while the real shop structure, inventory, and product details are still being defined.",
+    image: "/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p5_i1_w1000__q184436124.webp"
+  }
+];
+---
+
+<BaseLayout
+  title="Shop"
+  description="A placeholder first look at the future Radio Tulum shop — apparel, objects, and station pieces."
+>
+  <section class="page-hero" style="background-image: url('/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp'); background-position: center;"></section>
+
+  <section class="page-intro">
+    <div class="page-intro-inner">
+      <span class="section-eyebrow">Station Objects</span>
+      <h1>Shop</h1>
+      <p>
+        A first placeholder for the future Radio Tulum store — early mockups, simple apparel,
+        and the visual language of objects that belong to the station.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="section-eyebrow">Coming soon</span>
+    <h2 class="section-title">An early catalog of placeholders and mockups.</h2>
+    <p class="section-lead">
+      These are not live products yet. For now, the page simply holds the shape, tone, and
+      merchandising direction of a future Radio Tulum shop.
+    </p>
+
+    <div class="shop-grid">
+      {
+        shopItems.map((item) => (
+          <article class="shop-card">
+            <figure class="shop-card-media">
+              <img src={item.image} alt={item.title} loading="lazy" />
+            </figure>
+            <div class="shop-card-copy">
+              <span class="shop-card-note">{item.note}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <a href="#" class="button-link secondary shop-card-button">Coming soon</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .shop-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 38px -34px rgba(28, 26, 23, 0.24);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .shop-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(182, 85, 58, 0.22);
+    box-shadow: 0 26px 52px -36px rgba(28, 26, 23, 0.32);
+  }
+
+  .shop-card-media {
+    aspect-ratio: 1 / 1;
+    background: #f3ede4;
+  }
+
+  .shop-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shop-card-copy {
+    padding: 24px;
+  }
+
+  .shop-card-note {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+
+  .shop-card h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .shop-card p {
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+
+  .shop-card-button {
+    min-height: 44px;
+    padding-inline: 20px;
+  }
+
+  @media (max-width: 920px) {
+    .shop-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .shop-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

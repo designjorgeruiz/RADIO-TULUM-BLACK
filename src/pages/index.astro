@@ -60,7 +60,8 @@ const investigations = [
 
     <div class="info-grid info-grid--explore">
       <article class="info-card info-card--feature">
-        <figure class="feature-art">
+        <a href="/shop" class="feature-card-link" aria-label="Open Shop">
+          <figure class="feature-art">
           <div class="feature-art__shop" aria-hidden="true">
             <div class="feature-art__shop-frame feature-art__shop-frame--tote">
               <img
@@ -77,7 +78,8 @@ const investigations = [
               />
             </div>
           </div>
-        </figure>
+          </figure>
+        </a>
         <div class="feature-copy">
           <span class="feature-tag">Shop</span>
           <h3>Radio Tulum objects, uniforms, and future merch drops.</h3>
@@ -86,7 +88,7 @@ const investigations = [
             objects that feel closer to station memorabilia than generic merch.
           </p>
           <div class="feature-actions">
-            <a class="button-link secondary feature-button" href="/engage">Ask about drops</a>
+            <a class="button-link secondary feature-button" href="#">Opening soon</a>
           </div>
           <span class="feature-status">Shop coming soon</span>
         </div>
@@ -439,6 +441,15 @@ const investigations = [
       aspect-ratio: 2 / 3;
       overflow: hidden;
       background: #ece2d2;
+    }
+
+    .feature-card-link {
+      display: block;
+      color: inherit;
+    }
+
+    .feature-card-link:hover {
+      color: inherit;
     }
 
     .feature-art::after {
