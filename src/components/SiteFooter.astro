@@ -4,88 +4,114 @@ import { site } from "../data/site";
 const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
 ---
 
-<footer class="site-footer">
-  <div class="footer-wrap">
-    <div>
-      <a href="/" class="brand footer-brand" aria-label="Radio Tulum home">
-        <img
-          src="/assets/radio-tulum-wordmark-footer.png"
-          alt="Radio Tulum Hear the Love"
-          class="brand-wordmark brand-wordmark--footer"
-        />
-      </a>
-      <p style="margin-top: 16px;">
-        {site.tagline}. A not-for-profit community radio and production house broadcasting from Tulum.
-      </p>
-      <div class="socials">
+<footer class={`site-footer site-footer--${variant}`}>
+  <div class="footer-shell">
+    <div class="footer-primary">
+      <div class="footer-intro">
+        <p class="footer-kicker">Radio Tulum</p>
+        <a href="/" class="brand footer-brand" aria-label="Radio Tulum home">
+          <img
+            src="/assets/radio-tulum-wordmark-footer.png"
+            alt="Radio Tulum Hear the Love"
+            class="brand-wordmark brand-wordmark--footer"
+          />
+        </a>
+        <p class="footer-copy">
+          {site.tagline}. A not-for-profit community radio and production house broadcasting from Tulum.
+        </p>
+        <div class="footer-actions">
+          <a href={site.playerUrl} target="_blank" rel="noopener" class="footer-action footer-action--solid">
+            Tune in live
+          </a>
+          <button class="footer-action footer-action--ghost footer-modal-trigger" data-open-modal="contact">
+            Get in touch
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links" aria-label="Footer navigation">
+        <section class="footer-column">
+          <h4>Listen</h4>
+          <ul>
+            <li><a href="/radio-shows">Radio Shows</a></li>
+            <li><a href="/magazine">Magazine</a></li>
+            <li><a href={site.apps.android} target="_blank" rel="noopener">Android app</a></li>
+            <li><a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a></li>
+          </ul>
+        </section>
+
+        <section class="footer-column">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/the-space">The Space</a></li>
+            <li><a href="/listening-room">The Listening Room</a></li>
+            <li><a href="/shop">Shop</a></li>
+          </ul>
+        </section>
+
+        <section class="footer-column">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><span>{site.location}</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="socials" aria-label="Social links">
         <a href={site.socials.facebook} aria-label="Facebook" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
           </svg>
         </a>
         <a href={site.socials.instagram} aria-label="Instagram" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+            <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="4.75" ry="4.75"></rect>
+            <circle cx="12" cy="12" r="4.15"></circle>
+            <circle cx="17.35" cy="6.65" r="0.9" fill="currentColor" stroke="none"></circle>
           </svg>
         </a>
         <a href={site.socials.mixcloud} aria-label="Mixcloud" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
-            <path d="M18.8 10.2a4.8 4.8 0 0 0-4.6-3.6 5.3 5.3 0 0 0-10 2.1A3.6 3.6 0 0 0 4.6 16h13.7A3.4 3.4 0 0 0 18.8 10.2Zm-8 4.1H7.4V9.4h3.4Zm5.1 0h-3.4V8.2h3.4Z"/>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true">
+            <path d="M18.8 10.2a4.8 4.8 0 0 0-4.6-3.6 5.3 5.3 0 0 0-10 2.1A3.6 3.6 0 0 0 4.6 16h13.7A3.4 3.4 0 0 0 18.8 10.2Zm-8 4.1H7.4V9.4h3.4Zm5.1 0h-3.4V8.2h3.4Z"></path>
           </svg>
         </a>
         <a href={site.socials.youtube} aria-label="YouTube" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
-            <path d="M23 12s0-3.4-.4-5.1a2.7 2.7 0 0 0-1.9-1.9C19 4.5 12 4.5 12 4.5s-7 0-8.7.5A2.7 2.7 0 0 0 1.4 6.9C1 8.6 1 12 1 12s0 3.4.4 5.1a2.7 2.7 0 0 0 1.9 1.9c1.7.5 8.7.5 8.7.5s7 0 8.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-5.1.4-5.1ZM9.2 15.7V8.3l6.3 3.7Z"/>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true">
+            <path d="M23 12s0-3.4-.4-5.1a2.7 2.7 0 0 0-1.9-1.9C19 4.5 12 4.5 12 4.5s-7 0-8.7.5A2.7 2.7 0 0 0 1.4 6.9C1 8.6 1 12 1 12s0 3.4.4 5.1a2.7 2.7 0 0 0 1.9 1.9c1.7.5 8.7.5 8.7.5s7 0 8.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-5.1.4-5.1ZM9.2 15.7V8.3l6.3 3.7Z"></path>
           </svg>
         </a>
       </div>
+
+      <div class="footer-meta">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span>{site.address}</span>
+      </div>
     </div>
-    <div>
-      <h4>Listen</h4>
-      <ul>
-        <li><a href={site.playerUrl} target="_blank" rel="noopener">Tune in live</a></li>
-        <li><a href="/radio-shows">Radio Shows</a></li>
-        <li><a href="/magazine">Magazine</a></li>
-        <li><a href={site.apps.android} target="_blank" rel="noopener">Android app</a></li>
-        <li><a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="/shop">Shop</a></li>
-        <li><a href="/the-space">The Space</a></li>
-        <li><a href="/listening-room">The Listening Room</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <ul>
-        <li><button class="footer-modal-trigger" data-open-modal="contact">Get in touch</button></li>
-        <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
-        <li><a href="/privacy-policy">Privacy Policy</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="legal">
-    <span>© {new Date().getFullYear()} {site.name}</span>
-    <span>{site.location}</span>
   </div>
 </footer>
 
 <style>
   .footer-modal-trigger {
     background: none;
-    border: none;
-    padding: 0;
+    border: 1px solid rgba(244, 237, 226, 0.26);
     cursor: pointer;
     font-size: inherit;
     font-family: inherit;
     color: inherit;
-    text-align: left;
-    transition: color 0.2s ease;
+    text-align: center;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background 0.2s ease;
   }
-  .footer-modal-trigger:hover { color: var(--terracotta, #b6553a); }
+
+  .footer-modal-trigger:hover {
+    color: var(--sand, #f4ede2);
+    border-color: rgba(244, 237, 226, 0.46);
+    background: rgba(244, 237, 226, 0.06);
+  }
 </style>
