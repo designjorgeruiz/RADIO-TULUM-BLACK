@@ -8,7 +8,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   robots="noindex,nofollow"
   image="/assets/listening-room-hero.png"
   footerVariant="none"
-  bodyClass="body--no-scroll"
 >
   <section class="listening-room-hero">
     <div class="listening-room-hero__media">
@@ -36,7 +35,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <style>
   .listening-room-hero {
     position: relative;
-    min-height: calc(100svh - 122px);
+    height: calc(100svh - 122px);
     display: grid;
     place-items: center;
     overflow: clip;
@@ -111,7 +110,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   @media (max-width: 640px) {
     .listening-room-hero {
-      min-height: calc(100svh - 116px);
+      height: calc(100svh - 116px);
     }
 
     .listening-room-hero__content {

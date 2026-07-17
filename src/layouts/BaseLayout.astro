@@ -10,14 +10,12 @@ const {
   title,
   description,
   footerVariant = "default",
-  bodyClass,
   image,
   robots
 } = Astro.props as {
   title?: string;
   description?: string;
   footerVariant?: "default" | "home" | "none";
-  bodyClass?: string;
   image?: string;
   robots?: string;
 };
@@ -55,7 +53,7 @@ const robotsContent =
     <meta name="twitter:image" content={socialImage} />
     <ClientRouter />
   </head>
-  <body class={bodyClass}>
+  <body>
     <SiteHeader currentPath={Astro.url.pathname} />
     <slot />
     {footerVariant !== "none" && <SiteFooter variant={footerVariant} />}
