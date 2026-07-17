@@ -32,7 +32,7 @@ export const site = {
   nav: [
     { href: "/radio-shows", label: "Radio Shows" },
     { href: "/listening-room", label: "The Listening Room" },
-    { href: "/archive", label: "Magazine" },
+    { href: "/magazine", label: "Magazine" },
     { label: "Contact", modal: "contact" }
   ] satisfies NavItem[],
   socials: {

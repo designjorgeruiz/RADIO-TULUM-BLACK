@@ -193,6 +193,7 @@ a:hover {
   text-align: center;
   color: #fff;
   overflow: hidden;
+  background: #31261d center/cover no-repeat;
 }
 
 .hero::after {
@@ -207,21 +208,10 @@ a:hover {
   z-index: 1;
 }
 
-.hero-unicorn {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: url("/assets/rt-banner-hero.webp") center/cover no-repeat;
-  filter: sepia(0.14) saturate(0.86) brightness(1.03);
-  z-index: 0;
-}
-
-.hero-unicorn canvas,
-.hero-unicorn iframe {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
+.hero--home {
+  min-height: 100svh;
+  aspect-ratio: auto;
+  background-position: center;
 }
 
 @media (max-width: 760px) {
@@ -235,10 +225,6 @@ a:hover {
       linear-gradient(180deg, rgba(244, 237, 226, 0.1) 0%, rgba(244, 237, 226, 0.3) 66%, var(--sand) 100%),
       rgba(230, 218, 195, 0.18);
   }
-
-  .hero-unicorn {
-    background-position: center top;
-  }
 }
 
 @media (max-width: 420px) {
@@ -247,11 +233,37 @@ a:hover {
   }
 }
 
+@media (max-width: 760px) {
+  .hero--home {
+    min-height: 100svh;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero--home {
+    min-height: 100svh;
+  }
+}
+
 .hero-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding: 80px 28px;
   max-width: 880px;
+}
+
+.hero-inner--home {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+}
+
+.hero-kicker {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 224, 0.82);
 }
 
 .eyebrow {
