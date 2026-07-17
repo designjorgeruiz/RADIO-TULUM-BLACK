@@ -30,10 +30,10 @@ export const site = {
     ios: "https://apps.apple.com/mx/app/radio-tulum/id1142229505"
   },
   nav: [
-    { href: "/shop", label: "Shop" },
     { href: "/radio-shows", label: "Radio Shows" },
     { href: "/the-space", label: "The Space" },
     { href: "/listening-room", label: "The Listening Room" },
+    { href: "/shop", label: "Shop" },
     { href: "/magazine", label: "Magazine" },
     { label: "Contact", modal: "contact" }
   ] satisfies NavItem[],

@@ -88,7 +88,7 @@ const investigations = [
             objects that feel closer to station memorabilia than generic merch.
           </p>
           <div class="feature-actions">
-            <a class="button-link secondary feature-button" href="#">Opening soon</a>
+            <a class="button-link secondary feature-button" href="/shop">Open Shop</a>
           </div>
           <span class="feature-status">Shop coming soon</span>
         </div>
@@ -686,7 +686,10 @@ const investigations = [
     }
 
     .feature-actions--stores {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      width: 100%;
     }
 
     .feature-button {
@@ -695,6 +698,8 @@ const investigations = [
     }
 
     .feature-button--store {
+      width: 100%;
+      justify-content: center;
       gap: 10px;
       min-height: 42px;
       padding-inline: 16px 18px;
@@ -729,6 +734,10 @@ const investigations = [
 
       .feature-actions {
         flex-direction: column;
+      }
+
+      .feature-actions--stores {
+        grid-template-columns: 1fr;
       }
 
       .feature-button,
