@@ -55,13 +55,13 @@ a:hover {
 .nav-wrap {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 18px 28px;
+  padding: 8px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   position: relative;
-  min-height: 112px;
+  min-height: 76px;
 }
 
 .brand {
@@ -69,6 +69,7 @@ a:hover {
   align-items: center;
   gap: 10px;
   flex: 0 0 auto;
+  height: 100%;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -84,10 +85,12 @@ a:hover {
 }
 
 .brand-wordmark {
-  width: clamp(420px, 32vw, 560px);
-  height: auto !important;
+  width: auto !important;
+  height: 56px !important;
+  max-width: min(34vw, 320px);
   border-radius: 0 !important;
   object-fit: contain !important;
+  display: block;
 }
 
 .header-player {
@@ -159,7 +162,8 @@ a:hover {
   }
 
   .brand-wordmark {
-    width: clamp(260px, 54vw, 380px);
+    height: 48px !important;
+    max-width: min(50vw, 260px);
   }
 
   .nav-links {
@@ -1007,6 +1011,8 @@ a:hover {
 
 .brand-wordmark--footer {
   width: min(100%, 620px);
+  height: auto !important;
+  max-width: none;
 }
 
 .footer-wrap h4 {
@@ -1127,7 +1133,8 @@ a:hover {
   }
 
   .brand-wordmark {
-    width: clamp(220px, 64vw, 320px);
+    height: 42px !important;
+    max-width: min(58vw, 220px);
   }
 
   .mission {
