@@ -1010,9 +1010,9 @@ a:hover {
 }
 
 .brand-wordmark--footer {
-  width: min(100%, 620px);
+  width: min(100%, 260px);
   height: auto !important;
-  max-width: none;
+  max-width: 260px;
 }
 
 .footer-wrap h4 {
