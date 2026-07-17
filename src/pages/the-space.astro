@@ -260,10 +260,10 @@ const facts = [
       position: relative;
       z-index: 2;
       max-width: 860px;
-      margin: clamp(-72px, -8vw, -48px) auto 0;
+      margin: clamp(-72px, -8vw, -48px) auto clamp(28px, 4vw, 44px);
       background: var(--sand);
       border-radius: 24px 24px 0 0;
-      padding: clamp(36px, 5vw, 56px) clamp(22px, 5vw, 64px) 8px;
+      padding: clamp(36px, 5vw, 56px) clamp(22px, 5vw, 64px) clamp(30px, 4vw, 42px);
       text-align: center;
       box-shadow: 0 -28px 60px -42px rgba(28, 26, 23, 0.55);
     }
@@ -333,7 +333,8 @@ const facts = [
       border-block: 1px solid var(--line);
       background: var(--sand);
       overflow: hidden;
-      padding: 28px 0 22px;
+      margin-top: clamp(12px, 2vw, 20px);
+      padding: 34px 0 26px;
     }
 
     .space-verbs-track {
@@ -541,9 +542,9 @@ const facts = [
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
+      gap: 40px;
       flex-wrap: wrap;
-      padding-top: 10px;
+      padding-top: 22px;
     }
 
     .space-index-cta p {
@@ -780,10 +781,13 @@ const facts = [
       margin: 0 auto 32px;
     }
 
-    .space-final .cta-row { justify-content: center; }
+    .space-final .cta-row {
+      justify-content: center;
+      margin-top: 24px;
+    }
 
     .space-final-address {
-      margin-top: 50px;
+      margin-top: 76px;
       font-size: 11px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -847,7 +851,7 @@ const facts = [
 
     @media (max-width: 600px) {
       .space-hero-media img { height: clamp(300px, 52svh, 440px); }
-      .space-hero-card { margin-top: -36px; border-radius: 18px 18px 0 0; }
+      .space-hero-card { margin-top: -36px; margin-bottom: 20px; border-radius: 18px 18px 0 0; }
       .space-item:hover { padding-left: 0; }
       .space-equipment-list { columns: 1; }
       .space-services-cards { grid-template-columns: 1fr; }

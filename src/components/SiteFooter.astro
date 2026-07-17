@@ -7,7 +7,13 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
 <footer class="site-footer">
   <div class="footer-wrap">
     <div>
-      <div class="brand footer-brand"><img src="/assets/logo.png" alt="" /><span>{site.name}</span></div>
+      <a href="/" class="brand footer-brand" aria-label="Radio Tulum home">
+        <img
+          src="/assets/radio-tulum-wordmark.png"
+          alt="Radio Tulum Hear the Love"
+          class="brand-wordmark brand-wordmark--footer"
+        />
+      </a>
       <p style="margin-top: 16px;">
         {site.tagline}. A not-for-profit community radio and production house broadcasting from Tulum.
       </p>
