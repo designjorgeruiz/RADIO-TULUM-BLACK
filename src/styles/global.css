@@ -1000,13 +1000,6 @@ a:hover {
   align-content: start;
 }
 
-.footer-kicker {
-  font-size: 11px;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: rgba(244, 237, 226, 0.52);
-}
-
 .footer-brand,
 .footer-shell a,
 .footer-shell p,
@@ -1031,41 +1024,6 @@ a:hover {
   color: rgba(244, 237, 226, 0.72);
   font-size: 14px;
   line-height: 1.85;
-}
-
-.footer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 6px;
-}
-
-.footer-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.footer-action--solid {
-  background: var(--sand);
-  color: var(--ink) !important;
-}
-
-.footer-action--solid:hover {
-  background: var(--sand-deep);
-  color: var(--ink) !important;
-}
-
-.footer-action--ghost {
-  background: transparent;
 }
 
 .footer-links {

@@ -8,7 +8,6 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
   <div class="footer-shell">
     <div class="footer-primary">
       <div class="footer-intro">
-        <p class="footer-kicker">Radio Tulum</p>
         <a href="/" class="brand footer-brand" aria-label="Radio Tulum home">
           <img
             src="/assets/radio-tulum-wordmark-footer.png"
@@ -19,14 +18,6 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
         <p class="footer-copy">
           {site.tagline}. A not-for-profit community radio and production house broadcasting from Tulum.
         </p>
-        <div class="footer-actions">
-          <a href={site.playerUrl} target="_blank" rel="noopener" class="footer-action footer-action--solid">
-            Tune in live
-          </a>
-          <button class="footer-action footer-action--ghost footer-modal-trigger" data-open-modal="contact">
-            Get in touch
-          </button>
-        </div>
       </div>
 
       <div class="footer-links" aria-label="Footer navigation">
