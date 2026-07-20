@@ -1,8 +1,10 @@
 ---
 import GlobalPlayer from "./GlobalPlayer.astro";
 import { site } from "../data/site";
+import { stripBase, withBase } from "../utils/paths";
 
 const { currentPath } = Astro.props as { currentPath: string };
+const normalizedCurrentPath = stripBase(currentPath);
 
 const isActive = (href: string) => {
   if (href.startsWith("http")) {
@@ -10,21 +12,18 @@ const isActive = (href: string) => {
   }
 
   if (href === "/") {
-    return currentPath === "/";
+    return normalizedCurrentPath === "/";
   }
 
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  return normalizedCurrentPath === href || normalizedCurrentPath.startsWith(`${href}/`);
 };
 ---
 
 <header class="site-header">
   <div class="nav-wrap">
-    <a href="/" class="brand" aria-label="Radio Tulum home">
-      <img
-        src="/assets/radio-tulum-navbar-logo.png"
-        alt="Radio Tulum Hear the Love"
-        class="brand-wordmark"
-      />
+    <a href={withBase("/")} class="brand" aria-label="Radio Tulum home">
+      <span class="brand-wordmark brand-wordmark--header" aria-hidden="true"></span>
+      <span class="sr-only">Radio Tulum Hear the Love</span>
     </a>
     <button
       class="nav-toggle"
@@ -45,7 +44,7 @@ const isActive = (href: string) => {
           ) : (
             <li>
               <a
-                href={item.href}
+                href={withBase(item.href)}
                 class={isActive(item.href ?? "") ? "active" : undefined}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener" : undefined}

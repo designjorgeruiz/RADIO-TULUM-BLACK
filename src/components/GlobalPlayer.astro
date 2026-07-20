@@ -1,33 +1,69 @@
 ---
-import { site } from "../data/site";
-
 const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
+import { assetPath } from "../utils/paths";
 ---
 
 <aside class="global-player" data-global-player transition:persist="global-player">
   <div class="global-player__inner">
-    <div class="global-player__copy">
-      <span class="global-player__eyebrow">On air</span>
-      <p class="global-player__status" data-player-status>Ready to play.</p>
-    </div>
-
-    <div class="global-player__actions">
-      <div class="global-player__now-playing" aria-live="polite">
-        <div class="global-player__marquee" data-track-marquee>
-          <span data-track-label>Loading current track...</span>
+    <div class="global-player__artifact">
+      <img
+        class="global-player__artifact-image"
+        src={assetPath("/assets/live-player-frame.png")}
+        alt=""
+        aria-hidden="true"
+      />
+      <div class="global-player__artifact-content">
+        <div class="global-player__control-cluster">
+          <div class="global-player__signal" aria-hidden="true">
+            <span class="global-player__signal-ring"></span>
+            <span class="global-player__signal-ring"></span>
+            <span class="global-player__signal-ring"></span>
+            <span class="global-player__signal-ring"></span>
+            <span class="global-player__signal-core"></span>
+          </div>
+          <div class="global-player__control-actions">
+            <button
+              type="button"
+              class="global-player__toggle"
+              data-player-toggle
+              aria-controls="radio-player-audio"
+              aria-pressed="false"
+              aria-label="Play Radio Tulum live"
+            >
+              <span class="global-player__toggle-text" data-player-toggle-label>Play</span>
+            </button>
+            <label class="global-player__volume">
+              <span class="sr-only">Volume</span>
+              <input
+                data-player-volume
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.82"
+                aria-label="Radio Tulum volume"
+              />
+            </label>
+          </div>
+          <span class="sr-only" data-player-status aria-live="polite">Ready to play.</span>
         </div>
-      </div>
-      <div class="global-player__controls">
-        <button
-          type="button"
-          class="global-player__toggle"
-          data-player-toggle
-          aria-controls="radio-player-audio"
-          aria-pressed="false"
-        >
-          Play live
-        </button>
-        <a href="/radio-shows" class="global-player__link">Shows</a>
+
+        <div class="global-player__display">
+          <div class="global-player__now-playing">
+            <div class="global-player__marquee" data-track-marquee>
+              <span data-track-label aria-hidden="true">Loading current track...</span>
+            </div>
+          </div>
+          <div class="global-player__tagline" data-player-tagline>
+            You're listening Radio Tulum
+          </div>
+          <span class="sr-only" data-player-announcement aria-live="polite"></span>
+        </div>
+
+        <span class="global-player__eyebrow">
+          <span class="global-player__live-dot" aria-hidden="true"></span>
+          On air
+        </span>
       </div>
     </div>
   </div>
@@ -69,25 +105,45 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
 
     const audio = root.querySelector("#radio-player-audio");
     const toggle = root.querySelector("[data-player-toggle]");
+    const toggleLabel = root.querySelector("[data-player-toggle-label]");
+    const volume = root.querySelector("[data-player-volume]");
     const status = root.querySelector("[data-player-status]");
     const marquee = root.querySelector("[data-track-marquee]");
     const label = root.querySelector("[data-track-label]");
+    const tagline = root.querySelector("[data-player-tagline]");
+    const announcement = root.querySelector("[data-player-announcement]");
 
     if (
       !(audio instanceof HTMLAudioElement) ||
       !(toggle instanceof HTMLButtonElement) ||
+      !(toggleLabel instanceof HTMLElement) ||
+      !(volume instanceof HTMLInputElement) ||
       !(status instanceof HTMLElement) ||
       !(marquee instanceof HTMLElement) ||
-      !(label instanceof HTMLElement)
+      !(label instanceof HTMLElement) ||
+      !(tagline instanceof HTMLElement) ||
+      !(announcement instanceof HTMLElement)
     ) {
       return;
     }
 
     root.dataset.bound = "true";
+    audio.volume = Number(volume.value);
     const stationId = "s510dd57df";
     const liveStreamUrl = audio.currentSrc || audio.src || audio.getAttribute("src") || "";
     let trackTimer;
+    let displayTimer;
+    let typeTimer;
+    let swapTimer;
+    let displayResizeObserver;
     let currentTrackLabel = "";
+    let currentTaglineIndex = 0;
+    const taglines = [
+      "You're listening Radio Tulum",
+      "Hear the Love",
+      "Radio Tulum - Stablished 2014"
+    ];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const syncMarquee = () => {
       const overflow = Math.max(label.scrollWidth - marquee.clientWidth, 0);
@@ -96,13 +152,77 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
       marquee.classList.toggle("is-overflowing", shouldScroll);
     };
 
-    const setTrackLabel = (value) => {
-      if (value === currentTrackLabel) {
+    const finishDisplayText = (value) => {
+      label.textContent = value;
+      label.classList.remove("is-typing");
+      announcement.textContent = value;
+      window.requestAnimationFrame(syncMarquee);
+    };
+
+    const typeDisplayText = (value) => {
+      window.clearInterval(typeTimer);
+      marquee.classList.remove("is-overflowing");
+
+      if (reduceMotion) {
+        finishDisplayText(value);
         return;
       }
-      currentTrackLabel = value;
-      label.textContent = value;
-      window.requestAnimationFrame(syncMarquee);
+
+      let characterIndex = 0;
+      label.textContent = "";
+      label.classList.add("is-typing");
+      typeTimer = window.setInterval(() => {
+        characterIndex += 1;
+        label.textContent = value.slice(0, characterIndex);
+
+        if (characterIndex >= value.length) {
+          window.clearInterval(typeTimer);
+          finishDisplayText(value);
+        }
+      }, 72);
+    };
+
+    const renderTagline = ({ immediate = false } = {}) => {
+      const value = taglines[currentTaglineIndex];
+      window.clearTimeout(swapTimer);
+
+      if (reduceMotion || immediate) {
+        tagline.textContent = value;
+        return;
+      }
+
+      tagline.classList.add("is-switching");
+      swapTimer = window.setTimeout(() => {
+        tagline.textContent = value;
+        tagline.classList.remove("is-switching");
+      }, 180);
+    };
+
+    const restartDisplayCarousel = () => {
+      window.clearInterval(displayTimer);
+      displayTimer = window.setInterval(() => {
+        if (document.visibilityState === "hidden") {
+          return;
+        }
+
+        currentTaglineIndex = (currentTaglineIndex + 1) % taglines.length;
+        renderTagline();
+      }, 8000);
+    };
+
+    const setRadioDisplay = (data) => {
+      const title = data?.current_track?.title?.trim() || "Radio Tulum live stream";
+      const trackChanged = title !== currentTrackLabel;
+
+      currentTrackLabel = title;
+      if (trackChanged) {
+        typeDisplayText(title);
+      }
+
+      if (!displayTimer) {
+        renderTagline({ immediate: true });
+        restartDisplayCarousel();
+      }
     };
 
     const refreshTrack = async () => {
@@ -122,15 +242,18 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
         }
 
         const data = await response.json();
-        const title = data?.current_track?.title?.trim();
-        setTrackLabel(title || "Radio Tulum live stream");
+        setRadioDisplay(data);
       } catch (error) {
-        setTrackLabel("Radio Tulum live stream");
+        setRadioDisplay({
+          status: "online",
+          current_track: { title: "Radio Tulum live stream" }
+        });
       }
     };
 
     const playLive = async () => {
-      status.textContent = "Connecting to the live stream...";
+      status.textContent = "Connecting stream.";
+      toggleLabel.textContent = "Tuning";
 
       try {
         if (!audio.currentSrc && liveStreamUrl) {
@@ -139,17 +262,22 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
         }
         await audio.play();
       } catch (error) {
-        status.textContent = "Playback blocked until you interact with the page.";
+        status.textContent = "Tap to enable audio.";
+        toggleLabel.textContent = "Play";
       }
     };
 
     const updateUi = () => {
       const isPlaying = !audio.paused;
-      toggle.textContent = isPlaying ? "Pause live" : "Play live";
+      const controlLabel = isPlaying ? "Pause live" : "Play live";
+      toggleLabel.textContent = isPlaying ? "Pause" : "Play";
+      toggle.setAttribute("aria-label", `${controlLabel} Radio Tulum`);
       toggle.setAttribute("aria-pressed", String(isPlaying));
+      root.classList.toggle("is-playing", isPlaying);
+      root.classList.remove("is-buffering");
 
       if (audio.error) {
-        status.textContent = "Stream unavailable right now.";
+        status.textContent = "Stream unavailable.";
         return;
       }
 
@@ -176,16 +304,30 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
       updateUi();
     });
 
+    volume.addEventListener("input", () => {
+      audio.volume = Number(volume.value);
+      audio.muted = audio.volume === 0;
+    });
+
     bindLiveCtas(playLive, updateUi);
     window.__radioTulumPlayerControls = { playLive, updateUi };
 
     audio.addEventListener("playing", updateUi);
     audio.addEventListener("pause", updateUi);
     audio.addEventListener("waiting", () => {
-      status.textContent = "Buffering live stream...";
+      status.textContent = "Buffering stream.";
+      toggleLabel.textContent = "Tuning";
+      root.classList.add("is-buffering");
     });
     audio.addEventListener("error", updateUi);
-    window.addEventListener("resize", syncMarquee);
+    if ("ResizeObserver" in window) {
+      displayResizeObserver = new ResizeObserver(syncMarquee);
+      displayResizeObserver.observe(marquee);
+    } else {
+      window.addEventListener("resize", syncMarquee);
+    }
+
+    document.fonts?.ready.then(syncMarquee);
 
     updateUi();
     refreshTrack();
@@ -201,6 +343,10 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
       if (trackTimer) {
         window.clearInterval(trackTimer);
       }
+      window.clearInterval(displayTimer);
+      window.clearInterval(typeTimer);
+      window.clearTimeout(swapTimer);
+      displayResizeObserver?.disconnect();
     });
   };
 

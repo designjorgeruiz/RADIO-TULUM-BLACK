@@ -1,3 +1,5 @@
+import { assetPath } from "../utils/paths";
+
 export type NavItem = {
   href?: string;
   label: string;
@@ -155,16 +157,10 @@ export type SpaceExperience = {
 
 export const spaceExperiences: SpaceExperience[] = [
   {
-    category: "Stay",
-    title: "Hotel Rooms",
-    body: "Boutique accommodations for travellers who want more than a bed — each room shaped by artists, tuned to the rhythm of the house, minutes from the beach and the heart of Tulum Town.",
-    amenities: ["Artist-designed suites", "Sleeps 10–14 across the house", "Concierge by the station", "Breakfast in the courtyard"]
-  },
-  {
-    category: "Create",
+    category: "Stay & Create",
     title: "Artist Residency",
-    body: "Long-term rooms reserved for musicians, writers, filmmakers, and researchers. Residents live inside the station's daily practice — with time, quiet, and a frequency to answer to.",
-    amenities: ["Monthly & seasonal stays", "On-air collaborations", "Dedicated work space", "Community dinners"]
+    body: "Not a hotel for everyone — a boutique, hotel-style residency for musicians, writers, filmmakers, and researchers. Artist-shaped rooms in the heart of Tulum Town, for a night or a season, lived inside the station's daily practice.",
+    amenities: ["Hotel-style suites & service", "Nightly to seasonal stays", "On-air collaborations", "Breakfast in the courtyard"]
   },
   {
     category: "Record",
@@ -340,6 +336,9 @@ export const productionClients = [
   "Heineken"
 ];
 
+/** day: 0 = Monday … 6 = Sunday; start/end = minutes from midnight (end may exceed 1440 when a show crosses midnight) */
+export type ShowSlot = { day: number; start: number; end: number };
+
 export type RadioShow = {
   title: string;
   category: string;
@@ -347,16 +346,20 @@ export type RadioShow = {
   description: string;
   /** Placeholder schedule shown in the show modal — replace with real programming times */
   schedule: string;
+  /** Structured placeholder slots matching `schedule` — replace with the real programming grid */
+  slots?: ShowSlot[];
+  featured?: boolean;
   artists?: string;
   date?: string;
 };
 
 // Source-site image base — these images come bundled in /public/assets/source-site
-const showImgBase = "/assets/source-site/uploads/8/1/1/6/81161752";
+const showImgBase = assetPath("/assets/source-site/uploads/8/1/1/6/81161752");
 
 export const radioShows: RadioShow[] = [
   {
     title: "House Secrets",
+    slots: [{ day: 4, start: 1080, end: 1200 }],
     schedule: "Fri · 6–8 PM",
     category: "House",
     image: `${showImgBase}/house-secrets.webp`,
@@ -365,6 +368,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Bossa Nova",
+    slots: [{ day: 6, start: 600, end: 720 }],
     schedule: "Sun · 10 AM–12 PM",
     category: "World",
     image: `${showImgBase}/bossanova.webp`,
@@ -373,6 +377,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Jazz It Up",
+    slots: [{ day: 3, start: 1200, end: 1320 }],
     schedule: "Thu · 8–10 PM",
     category: "Jazz",
     image: `${showImgBase}/jazzitup.webp`,
@@ -381,6 +386,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Electroplasm",
+    slots: [{ day: 5, start: 1320, end: 1440 }],
     schedule: "Sat · 10 PM–12 AM",
     category: "Electronic",
     image: `${showImgBase}/electroplasm.webp`,
@@ -389,6 +395,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Chaos & Destruction",
+    slots: [{ day: 4, start: 1380, end: 1500 }],
     schedule: "Fri · 11 PM–1 AM",
     category: "Experimental",
     image: `${showImgBase}/chaos-destruction.webp`,
@@ -397,6 +404,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Fire",
+    slots: [{ day: 0, start: 1080, end: 1140 }],
     schedule: "Mon · 6–7 PM",
     category: "Elements",
     image: `${showImgBase}/fire.webp`,
@@ -405,6 +413,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Earth",
+    slots: [{ day: 1, start: 1080, end: 1140 }],
     schedule: "Tue · 6–7 PM",
     category: "Elements",
     image: `${showImgBase}/earth.webp`,
@@ -413,6 +422,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Air",
+    slots: [{ day: 2, start: 1080, end: 1140 }],
     schedule: "Wed · 6–7 PM",
     category: "Elements",
     image: `${showImgBase}/air.webp`,
@@ -421,6 +431,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Water",
+    slots: [{ day: 3, start: 1080, end: 1140 }],
     schedule: "Thu · 6–7 PM",
     category: "Elements",
     image: `${showImgBase}/water.webp`,
@@ -429,6 +440,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Orchestra",
+    slots: [{ day: 6, start: 480, end: 600 }],
     schedule: "Sun · 8–10 AM",
     category: "Classical",
     image: `${showImgBase}/orchestra.webp`,
@@ -437,6 +449,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Community Hour",
+    slots: [{ day: 0, start: 720, end: 780 }, { day: 2, start: 720, end: 780 }],
     schedule: "Mon & Wed · 12–1 PM",
     category: "Community",
     image: `${showImgBase}/communityhour.webp`,
@@ -445,6 +458,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Flamenco",
+    slots: [{ day: 1, start: 1200, end: 1260 }],
     schedule: "Tue · 8–9 PM",
     category: "World",
     image: `${showImgBase}/flamenco.webp`,
@@ -453,6 +467,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Gypsy Soul",
+    slots: [{ day: 2, start: 1260, end: 1320 }],
     schedule: "Wed · 9–10 PM",
     category: "World",
     image: `${showImgBase}/gypsy-soul-copy.webp`,
@@ -461,6 +476,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Heart Offering",
+    slots: [{ day: 6, start: 420, end: 480 }],
     schedule: "Sun · 7–8 AM",
     category: "Devotional",
     image: `${showImgBase}/heart-offering-copy.webp`,
@@ -469,6 +485,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Bole",
+    slots: [{ day: 5, start: 840, end: 960 }],
     schedule: "Sat · 2–4 PM",
     category: "World",
     image: `${showImgBase}/bole.webp`,
@@ -477,6 +494,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Indian",
+    slots: [{ day: 4, start: 900, end: 1020 }],
     schedule: "Fri · 3–5 PM",
     category: "World",
     image: `${showImgBase}/indian.webp`,
@@ -485,6 +503,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Prakash",
+    slots: [{ day: 0, start: 360, end: 420 }, { day: 1, start: 360, end: 420 }, { day: 2, start: 360, end: 420 }, { day: 3, start: 360, end: 420 }, { day: 4, start: 360, end: 420 }],
     schedule: "Mon–Fri · 6–7 AM",
     category: "Devotional",
     image: `${showImgBase}/prakash.webp`,
@@ -493,6 +512,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Documentaries",
+    slots: [{ day: 6, start: 1020, end: 1140 }],
     schedule: "Sun · 5–7 PM",
     category: "Long form",
     image: `${showImgBase}/documentaries-recovered.webp`,
@@ -501,6 +521,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Late Night with Javi",
+    slots: [{ day: 1, start: 0, end: 120 }, { day: 3, start: 0, end: 120 }],
     schedule: "Tue & Thu · 12–2 AM",
     category: "Late",
     image: `${showImgBase}/late-night-with-javi.webp`,
@@ -510,6 +531,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Late Show",
+    slots: [{ day: 0, start: 1380, end: 1440 }, { day: 1, start: 1380, end: 1440 }, { day: 2, start: 1380, end: 1440 }, { day: 3, start: 1380, end: 1440 }],
     schedule: "Mon–Thu · 11 PM–12 AM",
     category: "Late",
     image: `${showImgBase}/lateshow.webp`,
@@ -518,6 +540,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Erotic Lounge",
+    slots: [{ day: 5, start: 0, end: 120 }],
     schedule: "Sat · 12–2 AM",
     category: "Lounge",
     image: `${showImgBase}/eroticlounge.webp`,
@@ -526,6 +549,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Organic Monster",
+    slots: [{ day: 5, start: 1200, end: 1320 }],
     schedule: "Sat · 8–10 PM",
     category: "Electronic",
     image: `${showImgBase}/organic-monster-copy.webp`,
@@ -536,6 +560,8 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Whitney Fierce",
+    slots: [{ day: 4, start: 1260, end: 1380 }],
+    featured: true,
     schedule: "Fri · 9–11 PM",
     category: "Resident",
     image: `${showImgBase}/whitney-fierce_orig.webp`,
@@ -546,6 +572,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Paris",
+    slots: [{ day: 6, start: 960, end: 1080 }],
     schedule: "Sun · 4–6 PM",
     category: "Geographic",
     image: `${showImgBase}/paris-recovered.webp`,
@@ -555,6 +582,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "All As One",
+    slots: [{ day: 5, start: 720, end: 840 }],
     schedule: "Sat · 12–2 PM",
     category: "Compilation",
     image: `${showImgBase}/all-as-one-show-radio.webp`,
@@ -563,6 +591,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Controlla",
+    slots: [{ day: 3, start: 1380, end: 1440 }],
     schedule: "Thu · 11 PM–12 AM",
     category: "Electronic",
     image: `${showImgBase}/controlla-copy.webp`,
@@ -571,6 +600,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Lookback",
+    slots: [{ day: 2, start: 1140, end: 1260 }],
     schedule: "Wed · 7–9 PM",
     category: "Archive",
     image: `${showImgBase}/lookback.webp`,
@@ -579,6 +609,8 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Awake",
+    slots: [{ day: 1, start: 960, end: 1080 }, { day: 4, start: 960, end: 1080 }],
+    featured: true,
     schedule: "Tue & Fri · 4–6 PM",
     category: "Talk",
     image: `${showImgBase}/awake.webp`,
@@ -587,6 +619,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Spirit",
+    slots: [{ day: 6, start: 360, end: 420 }],
     schedule: "Sun · 6–7 AM",
     category: "Devotional",
     image: `${showImgBase}/spirit_orig.webp`,
@@ -595,6 +628,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "A Tribe Called Sweat",
+    slots: [{ day: 5, start: 1380, end: 1500 }],
     schedule: "Sat · 11 PM–1 AM",
     category: "Electronic",
     image: `${showImgBase}/tribecalledsweat.webp`,
@@ -604,6 +638,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Cheap Thrills",
+    slots: [{ day: 3, start: 1320, end: 1380 }],
     schedule: "Thu · 10–11 PM",
     category: "Disco",
     image: `${showImgBase}/cheapthrills.webp`,
@@ -612,6 +647,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Disco Inferno",
+    slots: [{ day: 4, start: 1200, end: 1260 }],
     schedule: "Fri · 8–9 PM",
     category: "Disco",
     image: `${showImgBase}/discoinferno.webp`,
@@ -620,6 +656,8 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "EWM — Crate-Full of Records",
+    slots: [{ day: 6, start: 840, end: 960 }],
+    featured: true,
     schedule: "Sun · 2–4 PM",
     category: "Vinyl",
     image: `${showImgBase}/ewm.webp`,
@@ -628,6 +666,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "House Music",
+    slots: [{ day: 2, start: 1320, end: 1440 }],
     schedule: "Wed · 10 PM–12 AM",
     category: "House",
     image: `${showImgBase}/housemusic.webp`,
@@ -636,6 +675,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "Pop Shop",
+    slots: [{ day: 0, start: 960, end: 1020 }],
     schedule: "Mon · 4–5 PM",
     category: "Pop",
     image: `${showImgBase}/popshop.webp`,
@@ -644,6 +684,7 @@ export const radioShows: RadioShow[] = [
   },
   {
     title: "The Grand Maharishi",
+    slots: [{ day: 6, start: 1260, end: 1320 }],
     schedule: "Sun · 9–10 PM",
     category: "Devotional",
     image: `${showImgBase}/thegrandmaharishi.webp`,

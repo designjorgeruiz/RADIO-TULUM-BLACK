@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site, spaceEquipment, spaceEventTypes, spaceExperiences, spaceProServices } from "../data/site";
+import { assetPath } from "../utils/paths";
 
 const verbs = ["Stay", "Create", "Work", "Record", "Eat", "Drink", "Relax", "Host", "Connect"];
 
@@ -15,13 +16,13 @@ const facts = [
 <BaseLayout
   title="The Space"
   description="The Space is Radio Tulum's creative campus in Tulum Town — a boutique hotel, artist residency, restaurant and bar, coworking, pool, boutique, and private event venue built around an independent radio station."
-  image="/assets/the-space-hero.webp"
+  image={assetPath("/assets/the-space-hero-collage.png")}
 >
   <!-- ─── HERO ─────────────────────────────────────────── -->
   <section class="space-hero">
     <div class="space-hero-media">
       <img
-        src="/assets/the-space-hero.webp"
+        src={assetPath("/assets/the-space-hero-collage.png")}
         alt="Venue for everything — collage of The Space: the pool and courtyard, the bar, palms, and a poolside studio with mixers, keys and decks"
         fetchpriority="high"
         decoding="async"
@@ -96,7 +97,7 @@ const facts = [
   <section class="space-index-band">
     <div class="section space-index sr">
       <span class="section-eyebrow">The experiences</span>
-      <h2 class="section-title">Seven ways to move through the house.</h2>
+      <h2 class="section-title">Six ways to move through the house.</h2>
       <p class="section-lead">
         Every space is an instrument in the same composition — stay in one, or let the whole
         property play for you.
@@ -238,34 +239,37 @@ const facts = [
     .space-hero-media {
       position: relative;
       overflow: hidden;
-      background: var(--sand-deep);
+      display: grid;
+      place-items: center;
+      background: var(--sand-muted);
       border-bottom: 1px solid var(--line);
     }
 
     .space-hero-media img {
       display: block;
       width: 100%;
-      height: clamp(420px, 74svh, 720px);
+      height: clamp(420px, 42vw, 680px);
+      min-height: 420px;
       object-fit: cover;
-      object-position: center 40%;
-      transform: scale(1.045);
+      object-position: center;
+      transform: translateY(10px);
       animation: heroSettle 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     }
 
     @keyframes heroSettle {
-      to { transform: scale(1); }
+      to { transform: translateY(0); }
     }
 
     .space-hero-card {
       position: relative;
       z-index: 2;
       max-width: 860px;
-      margin: clamp(-72px, -8vw, -48px) auto clamp(28px, 4vw, 44px);
+      margin: clamp(-48px, -5vw, -30px) auto clamp(28px, 4vw, 44px);
       background: var(--sand);
       border-radius: 24px 24px 0 0;
       padding: clamp(36px, 5vw, 56px) clamp(22px, 5vw, 64px) clamp(30px, 4vw, 42px);
       text-align: center;
-      box-shadow: 0 -28px 60px -42px rgba(28, 26, 23, 0.55);
+      box-shadow: 0 -28px 60px -42px rgba(33, 27, 22, 0.55);
     }
 
     .space-hero-card .section-eyebrow {
@@ -428,7 +432,7 @@ const facts = [
 
     /* ═══ Experiences index ═══ */
     .space-index-band {
-      background: #f8f3eb;
+      background: var(--sand-light);
       border-block: 1px solid var(--line);
     }
 
@@ -457,7 +461,7 @@ const facts = [
       font-weight: 500;
       line-height: 0.9;
       color: var(--sand-deep);
-      -webkit-text-stroke: 1px rgba(28, 26, 23, 0.35);
+      -webkit-text-stroke: 1px rgba(33, 27, 22, 0.35);
       transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
     }
 
@@ -504,7 +508,7 @@ const facts = [
       letter-spacing: 0.08em;
       color: var(--ink-soft);
       padding: 9px 0;
-      border-bottom: 1px solid rgba(28, 26, 23, 0.08);
+      border-bottom: 1px solid rgba(33, 27, 22, 0.08);
       display: flex;
       align-items: baseline;
       gap: 10px;
@@ -526,7 +530,7 @@ const facts = [
     .soon-pill {
       display: inline-block;
       background: var(--terracotta);
-      color: #fff;
+      color: var(--sand-light);
       font-size: 9px;
       letter-spacing: 0.24em;
       padding: 5px 11px 4px;
@@ -567,8 +571,8 @@ const facts = [
       position: absolute;
       inset: -20%;
       background:
-        radial-gradient(ellipse 44% 34% at 50% 8%, rgba(182, 85, 58, 0.28) 0%, transparent 70%),
-        radial-gradient(ellipse 32% 26% at 12% 92%, rgba(182, 85, 58, 0.12) 0%, transparent 70%);
+        radial-gradient(ellipse 44% 34% at 50% 8%, rgba(118, 81, 62, 0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 32% 26% at 12% 92%, rgba(118, 81, 62, 0.12) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -591,7 +595,7 @@ const facts = [
     }
 
     .space-events-lead {
-      color: rgba(244, 237, 226, 0.78);
+      color: rgba(241, 231, 217, 0.78);
       max-width: 640px;
       margin: 0 auto 44px;
       font-size: clamp(15px, 1.4vw, 17px);
@@ -615,7 +619,7 @@ const facts = [
       font-weight: 500;
       font-size: clamp(20px, 2.6vw, 30px);
       line-height: 1.2;
-      color: rgba(244, 237, 226, 0.92);
+      color: rgba(241, 231, 217, 0.92);
       white-space: nowrap;
       transition: color 0.25s ease;
     }
@@ -635,8 +639,8 @@ const facts = [
       margin: 0 auto 44px;
       padding: 22px 28px 22px 34px;
       text-align: left;
-      background: rgba(244, 237, 226, 0.06);
-      border: 1px solid rgba(244, 237, 226, 0.14);
+      background: rgba(241, 231, 217, 0.06);
+      border: 1px solid rgba(241, 231, 217, 0.14);
       border-radius: 14px;
     }
 
@@ -651,7 +655,7 @@ const facts = [
     }
 
     .space-buyout p {
-      color: rgba(244, 237, 226, 0.78);
+      color: rgba(241, 231, 217, 0.78);
       font-size: 14.5px;
     }
 
@@ -661,7 +665,7 @@ const facts = [
       border: 0;
       cursor: pointer;
       background: var(--terracotta);
-      color: #fff;
+      color: var(--sand-light);
     }
 
     .space-events-cta:hover { background: var(--sand); color: var(--ink); }
@@ -669,7 +673,7 @@ const facts = [
     .space-events-secondary {
       background: transparent;
       color: var(--sand);
-      border: 1px solid rgba(244, 237, 226, 0.32);
+      border: 1px solid rgba(241, 231, 217, 0.32);
       cursor: pointer;
     }
 
@@ -714,7 +718,7 @@ const facts = [
       align-items: baseline;
       gap: 12px;
       padding: 11px 0;
-      border-bottom: 1px solid rgba(28, 26, 23, 0.14);
+      border-bottom: 1px solid rgba(33, 27, 22, 0.14);
       font-size: 14px;
       color: var(--ink-soft);
     }
@@ -733,7 +737,7 @@ const facts = [
     }
 
     .space-service-card {
-      background: #fff;
+      background: var(--sand-light);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 24px 22px;
@@ -742,7 +746,7 @@ const facts = [
 
     .space-service-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 24px 44px -30px rgba(28, 26, 23, 0.45);
+      box-shadow: 0 24px 44px -30px rgba(33, 27, 22, 0.45);
     }
 
     .space-service-card h4 {
@@ -837,7 +841,7 @@ const facts = [
         margin-top: 14px;
       }
       .space-amenities li {
-        border: 1px solid rgba(28, 26, 23, 0.16);
+        border: 1px solid rgba(33, 27, 22, 0.16);
         border-radius: 999px;
         padding: 6px 13px;
         font-size: 11px;
@@ -850,7 +854,10 @@ const facts = [
     }
 
     @media (max-width: 600px) {
-      .space-hero-media img { height: clamp(300px, 52svh, 440px); }
+      .space-hero-media img {
+        height: clamp(360px, 68svh, 520px);
+        min-height: 360px;
+      }
       .space-hero-card { margin-top: -36px; margin-bottom: 20px; border-radius: 18px 18px 0 0; }
       .space-item:hover { padding-left: 0; }
       .space-equipment-list { columns: 1; }

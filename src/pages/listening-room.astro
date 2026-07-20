@@ -1,18 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { assetPath } from "../utils/paths";
 ---
 
 <BaseLayout
   title="The Listening Room"
   description="A new way of listening is coming soon from Radio Tulum."
   robots="noindex,nofollow"
-  image="/assets/listening-room-hero.png"
+  image={assetPath("/assets/listening-room-hero.png")}
   footerVariant="none"
 >
   <section class="listening-room-hero">
     <div class="listening-room-hero__media">
       <img
-        src="/assets/listening-room-hero.png"
+        src={assetPath("/assets/listening-room-hero.png")}
         alt="Dark listening room with vinyl records, warm lamps, and an intimate analog atmosphere"
         fetchpriority="high"
         decoding="async"
@@ -60,7 +61,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .listening-room-hero__overlay {
     background:
       linear-gradient(180deg, rgba(5, 4, 4, 0.54) 0%, rgba(5, 4, 4, 0.22) 24%, rgba(5, 4, 4, 0.7) 100%),
-      radial-gradient(circle at 50% 45%, rgba(120, 46, 26, 0.16) 0%, rgba(12, 9, 8, 0) 38%);
+      radial-gradient(circle at 50% 45%, rgba(118, 81, 62, 0.16) 0%, rgba(12, 9, 8, 0) 38%);
   }
 
   .listening-room-hero__content {
@@ -68,7 +69,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     z-index: 1;
     width: min(100% - 40px, 760px);
     text-align: center;
-    color: #f4ede2;
+    color: var(--sand);
     padding: clamp(54px, 8vw, 84px) 0 clamp(42px, 7vw, 64px);
   }
 
@@ -79,7 +80,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     letter-spacing: 0.34em;
     text-transform: uppercase;
     font-weight: 700;
-    color: rgba(244, 237, 226, 0.72);
+    color: rgba(241, 231, 217, 0.72);
   }
 
   .listening-room-hero h1 {
@@ -89,7 +90,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     font-size: clamp(52px, 9vw, 112px);
     line-height: 0.92;
     margin: 0 0 16px;
-    color: #fff7ef;
+    color: var(--sand-light);
   }
 
   .listening-room-hero__lead {
@@ -97,7 +98,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     font-size: clamp(28px, 4vw, 42px);
     line-height: 1.05;
     margin: 0 0 18px;
-    color: #f2d9c4;
+    color: var(--sand-muted);
   }
 
   .listening-room-hero__body {
@@ -105,7 +106,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     margin: 0 auto;
     font-size: clamp(15px, 1.6vw, 18px);
     line-height: 1.7;
-    color: rgba(244, 237, 226, 0.82);
+    color: rgba(241, 231, 217, 0.82);
   }
 
   @media (max-width: 640px) {

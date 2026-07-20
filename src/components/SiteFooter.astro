@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { withBase } from "../utils/paths";
 
 const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
 ---
@@ -8,12 +9,9 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
   <div class="footer-shell">
     <div class="footer-primary">
       <div class="footer-intro">
-        <a href="/" class="brand footer-brand" aria-label="Radio Tulum home">
-          <img
-            src="/assets/radio-tulum-wordmark-footer.png"
-            alt="Radio Tulum Hear the Love"
-            class="brand-wordmark brand-wordmark--footer"
-          />
+        <a href={withBase("/")} class="brand footer-brand" aria-label="Radio Tulum home">
+          <span class="brand-wordmark brand-wordmark--footer" aria-hidden="true"></span>
+          <span class="sr-only">Radio Tulum Hear the Love</span>
         </a>
         <p class="footer-copy">
           {site.tagline}. A not-for-profit community radio and production house broadcasting from Tulum.
@@ -24,8 +22,8 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
         <section class="footer-column">
           <h4>Listen</h4>
           <ul>
-            <li><a href="/radio-shows">Radio Shows</a></li>
-            <li><a href="/magazine">Magazine</a></li>
+            <li><a href={withBase("/radio-shows")}>Radio Shows</a></li>
+            <li><a href={withBase("/magazine")}>Magazine</a></li>
             <li><a href={site.apps.android} target="_blank" rel="noopener">Android app</a></li>
             <li><a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a></li>
           </ul>
@@ -34,9 +32,9 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
         <section class="footer-column">
           <h4>Explore</h4>
           <ul>
-            <li><a href="/the-space">The Space</a></li>
-            <li><a href="/listening-room">The Listening Room</a></li>
-            <li><a href="/shop">Shop</a></li>
+            <li><a href={withBase("/the-space")}>The Space</a></li>
+            <li><a href={withBase("/listening-room")}>The Listening Room</a></li>
+            <li><a href={withBase("/shop")}>Shop</a></li>
           </ul>
         </section>
 
@@ -44,7 +42,7 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
           <h4>Contact</h4>
           <ul>
             <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
-            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href={withBase("/privacy-policy")}>Privacy Policy</a></li>
             <li><span>{site.location}</span></li>
           </ul>
         </section>
@@ -88,7 +86,7 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
 <style>
   .footer-modal-trigger {
     background: none;
-    border: 1px solid rgba(244, 237, 226, 0.26);
+    border: 1px solid rgba(241, 231, 217, 0.26);
     cursor: pointer;
     font-size: inherit;
     font-family: inherit;
@@ -101,8 +99,8 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
   }
 
   .footer-modal-trigger:hover {
-    color: var(--sand, #f4ede2);
-    border-color: rgba(244, 237, 226, 0.46);
-    background: rgba(244, 237, 226, 0.06);
+    color: var(--sand, #f1e7d9);
+    border-color: rgba(241, 231, 217, 0.46);
+    background: rgba(241, 231, 217, 0.06);
   }
 </style>

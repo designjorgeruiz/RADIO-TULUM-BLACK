@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { assetPath } from "../utils/paths";
 
 // ── Bohème 2017 — all files in sequence (JPG + GIF) ─────────────
 const bohemeFiles: { name: string; ext: string }[] = [
@@ -28,14 +29,14 @@ const bohemeFiles: { name: string; ext: string }[] = [
 ]);
 
 const bohemeImages = bohemeFiles.map((f, i) => ({
-  src: `/assets/archive/boheme-2017/${f.name}.${f.ext}`,
+  src: assetPath(`/assets/archive/boheme-2017/${f.name}.${f.ext}`),
   title: `Bohème 2017 — ${String(i + 1).padStart(2, "0")}`,
   category: "Bohème 2017",
   isGif: f.ext === "gif",
 }));
 
 // ── Show artwork ────────────────────────────────────────────────
-const BASE = "/assets/source-site/uploads/8/1/1/6/81161752";
+const BASE = assetPath("/assets/source-site/uploads/8/1/1/6/81161752");
 const showArtwork = [
   { file: "main-poster.webp",              title: "Main Poster" },
   // — Elemental Evolution series —
@@ -96,7 +97,7 @@ const totalCount = allImages.length;
 >
   <section
     class="page-hero"
-    style="background-image: url('/assets/archive/boheme-2017/boheme-01.jpg'); background-position: center 40%;"
+    style={`background-image: url('${assetPath("/assets/archive/boheme-2017/boheme-01.jpg")}'); background-position: center 40%;`}
   ></section>
 
   <section class="page-intro">
@@ -293,7 +294,7 @@ const totalCount = allImages.length;
       font-family: "Cormorant Garamond", serif;
       font-size: clamp(13px, 1.1vw, 17px);
       font-weight: 600;
-      color: #fff;
+      color: var(--sand-light);
       line-height: 1.2;
     }
 
@@ -303,7 +304,7 @@ const totalCount = allImages.length;
       top: 10px;
       right: 10px;
       background: var(--terracotta);
-      color: #fff;
+      color: var(--sand-light);
       font-size: 8px;
       font-weight: 700;
       letter-spacing: 0.18em;
@@ -364,7 +365,7 @@ const totalCount = allImages.length;
       font-family: "Cormorant Garamond", serif;
       font-size: 18px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(248, 241, 231, 0.65);
     }
 
     .lightbox-close {
@@ -373,13 +374,13 @@ const totalCount = allImages.length;
       right: 28px;
       background: none;
       border: none;
-      color: rgba(255, 255, 255, 0.5);
+      color: rgba(248, 241, 231, 0.5);
       font-size: 22px;
       cursor: pointer;
       transition: color 0.2s;
       padding: 4px;
     }
-    .lightbox-close:hover { color: #fff; }
+    .lightbox-close:hover { color: var(--sand-light); }
 
     .lightbox-prev,
     .lightbox-next {
@@ -388,7 +389,7 @@ const totalCount = allImages.length;
       transform: translateY(-50%);
       background: none;
       border: none;
-      color: rgba(255, 255, 255, 0.4);
+      color: rgba(248, 241, 231, 0.4);
       font-size: 64px;
       cursor: pointer;
       padding: 0 20px;
@@ -397,7 +398,7 @@ const totalCount = allImages.length;
       user-select: none;
     }
     .lightbox-prev:hover,
-    .lightbox-next:hover { color: #fff; }
+    .lightbox-next:hover { color: var(--sand-light); }
     .lightbox-prev { left: 4px; }
     .lightbox-next { right: 4px; }
 
