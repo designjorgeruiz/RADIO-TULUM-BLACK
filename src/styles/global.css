@@ -610,9 +610,11 @@ a:hover {
 }
 
 .global-player__inner {
+  --player-gutter: clamp(7px, 3vw, 28px);
+  position: relative;
   max-width: 740px;
   margin: 0 auto;
-  padding: 4px clamp(7px, 3vw, 28px) 5px;
+  padding: 4px var(--player-gutter) 5px;
   width: 100%;
 }
 
@@ -727,7 +729,7 @@ a:hover {
   width: 100%;
   min-width: 0;
   font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  font-size: clamp(8.5px, 1.65cqw, 12px);
+  font-size: clamp(10px, 1.9cqw, 14px);
   line-height: 1.2;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -858,6 +860,25 @@ a:hover {
   transform: translateY(-50%);
 }
 
+.global-player__controls-layer {
+  --player-controls-start: 10.4%;
+  --player-controls-width: 19%;
+  --player-brass: var(--brass);
+  --player-brass-deep: var(--brown-deep);
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  right: var(--player-gutter);
+  left: var(--player-gutter);
+  aspect-ratio: 8.85 / 1;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.global-player__controls-layer .global-player__control-actions {
+  pointer-events: auto;
+}
+
 .global-player__toggle {
   position: absolute;
   top: 50%;
@@ -927,6 +948,10 @@ a:hover {
   width: clamp(12px, 4.6cqw, 32px);
   min-width: 0;
   transform: translateY(-50%);
+}
+
+.global-player__volume-label {
+  display: none;
 }
 
 .global-player__volume input {
@@ -1198,6 +1223,94 @@ a:hover {
 }
 
 @media (max-width: 560px) {
+  .global-player__eyebrow {
+    display: none;
+  }
+
+  .global-player__display {
+    width: 68%;
+  }
+
+  .global-player__controls-layer {
+    position: relative;
+    inset: auto;
+    width: calc(100% + (var(--player-gutter) * 2));
+    min-height: 48px;
+    margin: 4px calc(var(--player-gutter) * -1) -5px;
+    aspect-ratio: auto;
+    border-top: 1px solid var(--line);
+    background: rgba(241, 231, 217, 0.62);
+    container-type: normal;
+    pointer-events: auto;
+  }
+
+  .global-player__control-actions {
+    position: static;
+    display: grid;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 18px;
+    grid-template-columns: minmax(96px, 112px) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    transform: none;
+  }
+
+  .global-player__toggle {
+    position: static;
+    width: 100%;
+    min-height: 34px;
+    padding: 0 14px;
+    border-color: rgba(127, 45, 41, 0.78);
+    background: rgba(163, 58, 50, 0.035);
+    color: var(--editorial-red-deep);
+    font-size: 8px;
+    transform: none;
+  }
+
+  .global-player__toggle:hover {
+    border-color: var(--editorial-red-deep);
+    background: rgba(163, 58, 50, 0.1);
+    color: var(--editorial-red-deep);
+    transform: translateY(-1px);
+  }
+
+  .global-player__toggle:focus-visible {
+    outline-color: rgba(127, 45, 41, 0.72);
+  }
+
+  .global-player__toggle[aria-pressed="true"] {
+    border-color: var(--editorial-red-deep);
+    background: rgba(163, 58, 50, 0.08);
+    color: var(--editorial-red-deep);
+  }
+
+  .global-player__toggle[aria-pressed="true"]:hover {
+    border-color: var(--editorial-red-deep);
+    background: rgba(163, 58, 50, 0.14);
+  }
+
+  .global-player__volume {
+    position: static;
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    transform: none;
+  }
+
+  .global-player__volume-label {
+    display: inline;
+    color: rgba(53, 39, 24, 0.58);
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    font-size: 7px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
   .global-player__tagline {
     letter-spacing: 0.04em;
     margin-top: 1px;
@@ -1208,29 +1321,26 @@ a:hover {
   }
 
   .global-player__volume input {
-    height: 12px;
+    height: 28px;
+  }
+
+  .global-player__volume input::-webkit-slider-runnable-track {
+    height: 2px;
   }
 
   .global-player__volume input::-webkit-slider-thumb {
-    width: 6px;
-    height: 6px;
-    margin-top: -2.5px;
+    width: 12px;
+    height: 12px;
+    margin-top: -5px;
+  }
+
+  .global-player__volume input::-moz-range-track {
+    height: 2px;
   }
 
   .global-player__volume input::-moz-range-thumb {
-    width: 6px;
-    height: 6px;
-  }
-
-  .global-player__eyebrow {
-    gap: 3px;
-    letter-spacing: 0.06em;
-  }
-
-  .global-player__live-dot {
-    width: 4px;
-    height: 4px;
-    box-shadow: 0 0 0 2px var(--editorial-red-wash);
+    width: 12px;
+    height: 12px;
   }
 }
 
@@ -1271,28 +1381,28 @@ a:hover {
 
 .site-footer {
   position: relative;
-  background: linear-gradient(180deg, #211a16 0%, var(--ink-deep) 100%);
+  background: linear-gradient(180deg, #7f2d29 0%, #581f1d 100%);
   color: var(--sand);
-  padding: 0 28px;
-  border-top: 1px solid rgba(241, 231, 217, 0.08);
+  padding: 0 24px;
+  border-top: 1px solid rgba(207, 103, 91, 0.28);
 }
 
 .footer-shell {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 52px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+  padding: 30px 0 calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-primary {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr);
-  gap: clamp(32px, 5vw, 84px);
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.8fr);
+  gap: clamp(24px, 4vw, 56px);
   align-items: start;
 }
 
 .footer-intro {
   display: grid;
-  gap: 18px;
+  gap: 10px;
   align-content: start;
 }
 
@@ -1310,51 +1420,55 @@ a:hover {
 }
 
 .brand-wordmark--footer {
-  width: 100px;
-  height: 34px !important;
+  width: 84px;
+  height: 28px !important;
   max-width: min(58vw, 240px);
-  background: var(--sand-muted);
+  background: var(--sand-light);
   -webkit-mask-image: url("../assets/radio-tulum-wordmark-footer.png");
   mask-image: url("../assets/radio-tulum-wordmark-footer.png");
 }
 
 .footer-copy {
-  max-width: 35ch;
-  color: rgba(241, 231, 217, 0.72);
-  font-size: 14px;
-  line-height: 1.85;
+  max-width: 34ch;
+  color: rgba(241, 231, 217, 0.68);
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .footer-links {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 40px);
+  gap: clamp(18px, 3vw, 36px);
 }
 
 .footer-column h4 {
-  font-size: 11px;
-  letter-spacing: 0.3em;
+  font-size: 9px;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  margin-bottom: 16px;
-  color: rgba(241, 231, 217, 0.56);
+  margin-bottom: 8px;
+  color: rgba(241, 231, 217, 0.6);
   font-weight: 600;
 }
 
 .footer-column ul {
   list-style: none;
   display: grid;
-  gap: 10px;
+  gap: 4px;
 }
 
 .footer-column a,
 .footer-column span,
 .footer-modal-trigger {
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .footer-column span {
   color: rgba(241, 231, 217, 0.58);
+}
+
+.footer-email-short {
+  display: none;
 }
 
 .footer-shell a:hover {
@@ -1362,28 +1476,28 @@ a:hover {
 }
 
 .footer-bottom {
-  margin-top: 36px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(241, 231, 217, 0.14);
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(241, 231, 217, 0.18);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 .socials a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
   border: 1px solid rgba(241, 231, 217, 0.24);
   color: rgba(241, 231, 217, 0.9);
@@ -1392,6 +1506,8 @@ a:hover {
 
 .socials svg {
   display: block;
+  width: 15px;
+  height: 15px;
   overflow: visible;
 }
 
@@ -1405,9 +1521,9 @@ a:hover {
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  gap: 8px 18px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(241, 231, 217, 0.5);
 }
@@ -1415,7 +1531,7 @@ a:hover {
 @media (max-width: 920px) {
   .footer-primary {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 24px;
   }
 
   .footer-links {
@@ -1429,24 +1545,109 @@ a:hover {
 
 @media (max-width: 560px) {
   .site-footer {
-    padding: 0 20px;
+    padding: 0 18px;
   }
 
   .footer-shell {
-    padding-top: 44px;
+    padding: 22px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-primary {
+    gap: 18px;
+  }
+
+  .footer-intro {
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-wordmark--footer {
+    width: 78px;
+    height: 26px !important;
+  }
+
+  .footer-copy {
+    max-width: none;
+    font-size: 10.5px;
+    line-height: 1.45;
   }
 
   .footer-links {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .footer-column {
+    min-width: 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(241, 231, 217, 0.18);
+  }
+
+  .footer-column h4 {
+    margin-bottom: 7px;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+  }
+
+  .footer-column ul {
+    gap: 5px;
+  }
+
+  .footer-column a,
+  .footer-column span,
+  .footer-modal-trigger {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 10.5px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-column .footer-email-full {
+    display: none;
+  }
+
+  .footer-column .footer-email-short {
+    display: inline;
+    color: inherit;
+  }
+
+  .footer-location {
+    display: none;
   }
 
   .footer-bottom {
-    align-items: flex-start;
+    margin-top: 18px;
+    padding-top: 12px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .socials {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .socials a {
+    width: 36px;
+    height: 36px;
+  }
+
+  .socials svg {
+    width: 14px;
+    height: 14px;
   }
 
   .footer-meta {
-    gap: 10px;
-    font-size: 10px;
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+    justify-items: end;
+    text-align: right;
+    font-size: 7.5px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -1555,13 +1756,12 @@ a:hover {
   }
 
   .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: center;
+    flex-direction: row;
   }
 
   .footer-meta {
-    justify-content: flex-start;
-    gap: 10px;
+    justify-content: flex-end;
   }
 }
 
