@@ -1,148 +1,712 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { assetPath } from "../utils/paths";
+import { assetPath, withBase } from "../utils/paths";
 
-const shopItems = [
+const staffPicks = [
   {
-    title: "Radio Tulum T-shirt",
-    note: "Coming soon",
-    body: "Core apparel inspired by the station's visual identity, designed for everyday wear.",
-    image: assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p4_i1_w1000__q184436124.webp")
+    number: "01",
+    title: "Vinyls",
+    note: "Needle-down essentials",
+    image: assetPath("/assets/shop/radio-tulum-vinyls-card-2026-07.jpg"),
+    href: withBase("/vinyls")
   },
   {
-    title: "Eco tote bag",
-    note: "Coming soon",
-    body: "Practical objects and soft goods shaped by the archive, the station, and the rhythm of Tulum.",
-    image: assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp")
+    number: "02",
+    title: "Books",
+    note: "Ideas worth returning to",
+    image: assetPath("/assets/shop/radio-tulum-books-card-2026-07.jpg"),
+    href: withBase("/library")
   },
   {
-    title: "Racerback tank",
-    note: "Coming soon",
-    body: "Selected pieces created to reflect the community, the climate, and the world around Radio Tulum.",
-    image: assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p5_i1_w1000__q184436124.webp")
+    number: "03",
+    title: "Art editions",
+    note: "Images from the archive",
+    image: assetPath("/assets/shop/radio-tulum-art-editions-card-2026-07.jpg"),
+    href: withBase("/magazine")
+  },
+  {
+    number: "04",
+    title: "Collectibles",
+    note: "Small objects, lasting signals",
+    image: assetPath("/assets/shop/radio-tulum-collectibles-card-2026-07.jpg")
+  },
+  {
+    number: "05",
+    title: "Stickers",
+    note: "Broadcast marks in miniature",
+    image: assetPath("/assets/shop/radio-tulum-stickers-card-2026-07.jpg")
   }
 ];
 ---
 
 <BaseLayout
-  title="Shop"
-  description="Soon you'll find Radio Tulum pieces, apparel, and selected objects inspired by our world."
+  title="The Objects Department"
+  description="Radio Tulum station uniforms, objects, records, books, art editions, and collectible pieces."
+  image={assetPath("/assets/shop/radio-tulum-shop-hero-2026-07.jpg")}
 >
-  <section class="page-hero" style={`background-image: url('${assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp")}'); background-position: center 35%;`}></section>
+  <main class="shop-page">
+    <section class="shop-hero" aria-labelledby="shop-title">
+      <div class="shop-hero__masthead">
+        <div class="shop-hero__meta">
+          <span>Collection · 01</span>
+          <span>Material Archive</span>
+          <span>Tulum · Mexico</span>
+        </div>
 
-  <section class="page-intro">
-    <div class="page-intro-inner">
-      <span class="section-eyebrow">Station Objects</span>
-      <h1>Shop</h1>
-      <p>
-        Soon you'll find Radio Tulum pieces, apparel, and selected objects inspired by our
-        world.
-      </p>
-    </div>
-  </section>
+        <h1 id="shop-title">The Objects Department</h1>
 
-  <section class="section">
-    <span class="section-eyebrow">Coming soon</span>
-    <h2 class="section-title">A small boutique shaped by the station, the community, and Tulum.</h2>
-    <p class="section-lead">
-      We're preparing a small boutique with items connected to the station, the community, and
-      the spirit of Tulum.
-    </p>
+        <div class="shop-hero__intro">
+          <p>
+            A material archive of records, books, art editions, and resonant objects, selected for
+            the ideas they carry, the memories they preserve, and the frequencies they release
+            back into the world.
+          </p>
+          <div class="shop-hero__actions">
+            <a class="shop-button shop-button--primary" href="#staff-picks">
+              View staff picks <span aria-hidden="true">↓</span>
+            </a>
+            <button class="shop-button shop-button--quiet" type="button" data-open-modal="contact">
+              Receive release notes
+            </button>
+          </div>
+        </div>
+      </div>
 
-    <div class="shop-grid">
-      {
-        shopItems.map((item) => (
-          <article class="shop-card">
-            <figure class="shop-card-media">
-              <img src={item.image} alt={item.title} loading="lazy" />
-            </figure>
-            <div class="shop-card-copy">
-              <span class="shop-card-note">{item.note}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-              <a href="#" class="button-link secondary shop-card-button">Coming soon</a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+      <figure class="shop-hero__image">
+        <img
+          src={assetPath("/assets/shop/radio-tulum-shop-hero-2026-07.jpg")}
+          alt="Radio Tulum vinyl, books, art edition, collectible sculpture, and stickers displayed as a curated collection"
+        />
+        <figcaption>
+          <span>Objects Department · Collection 01</span>
+          <span>Sound · print · image · matter</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="staff-picks" id="staff-picks" aria-labelledby="staff-picks-title">
+      <div class="staff-picks__inner">
+        <header class="staff-picks__head">
+          <div>
+            <span class="shop-eyebrow">Selected by the station</span>
+            <h2 id="staff-picks-title">Staff Picks</h2>
+          </div>
+          <p>
+            Records we return to, books covered in notes, and editions chosen by the people behind
+            the Radio Tulum frequency.
+          </p>
+        </header>
+
+        <nav class="staff-picks__index" aria-label="Staff picks categories">
+          {
+            staffPicks.map((pick) => (
+              <a href={`#staff-${pick.number}`}>
+                <span>{pick.number}</span>
+                <strong>{pick.title}</strong>
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="staff-picks__grid">
+          {
+            staffPicks.map((pick) => (
+              <article id={`staff-${pick.number}`} class="staff-card">
+                {
+                  pick.href ? (
+                    <a class="staff-card__link" href={pick.href} aria-label={`Explore ${pick.title}`}>
+                      <figure class="staff-card__media">
+                        <img src={pick.image} alt="" loading="lazy" />
+                      </figure>
+                      <div class="staff-card__copy">
+                        <span class="staff-card__number">{pick.number}</span>
+                        <h3>{pick.title}</h3>
+                        <p>{pick.note}</p>
+                        <span class="staff-card__action">View selection <b aria-hidden="true">↗</b></span>
+                      </div>
+                    </a>
+                  ) : (
+                    <button class="staff-card__link" type="button" data-open-modal="contact" aria-label={`Ask about ${pick.title}`}>
+                      <span class="staff-card__media">
+                        <img src={pick.image} alt="" loading="lazy" />
+                      </span>
+                      <span class="staff-card__copy">
+                        <span class="staff-card__number">{pick.number}</span>
+                        <strong>{pick.title}</strong>
+                        <small>{pick.note}</small>
+                        <span class="staff-card__action">Request selection <b aria-hidden="true">↗</b></span>
+                      </span>
+                    </button>
+                  )
+                }
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-release" aria-labelledby="release-title">
+      <div class="shop-release__number" aria-hidden="true">RT / 01</div>
+      <div class="shop-release__copy">
+        <span class="shop-eyebrow shop-eyebrow--light">Release correspondence</span>
+        <h2 id="release-title">Notes from the Objects Department.</h2>
+        <p>Receive new editions, availability, and staff selections directly from the station.</p>
+      </div>
+      <button class="shop-button shop-button--release" type="button" data-open-modal="contact">
+        Join the release list <span aria-hidden="true">↗</span>
+      </button>
+    </section>
+  </main>
 </BaseLayout>
 
 <style>
-  .shop-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .shop-card {
-    background: var(--sand-light);
-    border: 1px solid var(--line);
-    border-radius: 18px;
+  .shop-page {
+    --shop-paper: #f2eadf;
+    --shop-cream: #fbf7f0;
+    --shop-brown: #3b2c23;
+    --shop-brown-soft: #745f50;
+    --shop-red: #9b332c;
+    --shop-line: rgba(59, 44, 35, 0.22);
     overflow: hidden;
-    box-shadow: 0 18px 38px -34px rgba(33, 27, 22, 0.24);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    background: var(--shop-paper);
+    color: var(--shop-brown);
   }
 
-  .shop-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(118, 81, 62, 0.22);
-    box-shadow: 0 26px 52px -36px rgba(33, 27, 22, 0.32);
+  .shop-hero {
+    border-bottom: 1px solid var(--shop-line);
   }
 
-  .shop-card-media {
-    aspect-ratio: 1 / 1;
-    background: var(--sand);
+  .shop-hero__masthead {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 62px 28px 54px;
   }
 
-  .shop-card-media img {
+  .shop-hero__meta {
+    padding-bottom: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    border-bottom: 1px solid var(--shop-line);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .shop-hero__meta span:nth-child(2) {
+    text-align: center;
+  }
+
+  .shop-hero__meta span:last-child {
+    text-align: right;
+  }
+
+  .shop-hero__intro {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .shop-hero h1 {
+    margin-top: 42px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 54px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .shop-hero__intro > p {
+    max-width: 680px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    line-height: 1.25;
+    color: var(--shop-brown-soft);
+  }
+
+  .shop-hero__actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .shop-button {
+    min-height: 38px;
+    padding: 0 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border: 1px solid var(--shop-brown);
+    border-radius: 1px;
+    background: transparent;
+    color: var(--shop-brown);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .shop-button--primary {
+    background: var(--shop-brown);
+    color: var(--shop-cream);
+  }
+
+  .shop-button--primary:hover {
+    background: var(--shop-red);
+    border-color: var(--shop-red);
+    color: var(--shop-cream);
+  }
+
+  .shop-button--quiet:hover {
+    border-color: var(--shop-red);
+    color: var(--shop-red);
+  }
+
+  .shop-hero__image {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--shop-line);
+    background: var(--shop-brown);
+  }
+
+  .shop-hero__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .shop-hero__image figcaption {
+    position: absolute;
+    right: 28px;
+    bottom: 24px;
+    padding: 11px 14px;
+    display: flex;
+    gap: 26px;
+    background: rgba(242, 234, 223, 0.94);
+    border: 1px solid rgba(59, 44, 35, 0.32);
+    color: var(--shop-brown);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .staff-picks__inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .staff-picks__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+    gap: 70px;
+    align-items: end;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--shop-line);
+  }
+
+  .shop-eyebrow {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--shop-red);
+  }
+
+  .staff-picks__head h2,
+  .shop-release h2 {
+    margin-top: 12px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 58px;
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: 0;
+  }
+
+  .staff-picks__head > p {
+    margin-top: 8px;
+    color: var(--shop-brown-soft);
+    font-size: 12px;
+    line-height: 1.72;
+  }
+
+  .staff-picks {
+    padding: 112px 28px 124px;
+    background: #e7dccb;
+    border-top: 1px solid var(--shop-line);
+    border-bottom: 1px solid var(--shop-line);
+    scroll-margin-top: 154px;
+  }
+
+  .staff-picks__index {
+    margin: 38px 0 50px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--shop-line);
+    border-bottom: 1px solid var(--shop-line);
+  }
+
+  .staff-picks__index a {
+    min-height: 66px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    border-right: 1px solid var(--shop-line);
+    color: var(--shop-brown);
+  }
+
+  .staff-picks__index a:last-child {
+    border-right: 0;
+  }
+
+  .staff-picks__index span,
+  .staff-card__number {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    color: var(--shop-red);
+  }
+
+  .staff-picks__index strong {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .staff-picks__index a:hover {
+    background: rgba(251, 247, 240, 0.5);
+    color: var(--shop-red);
+  }
+
+  .staff-picks__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .staff-card {
+    min-width: 0;
+    scroll-margin-top: 154px;
+  }
+
+  .staff-card__link {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--shop-brown);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .staff-card__media {
+    aspect-ratio: 4 / 5;
+    display: block;
+    overflow: hidden;
+    background: var(--shop-cream);
+    border: 1px solid var(--shop-line);
+  }
+
+  .staff-card__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: saturate(0.55) sepia(0.08) contrast(1.04);
+    transition: filter 220ms ease, transform 280ms ease;
   }
 
-  .shop-card-copy {
-    padding: 24px;
+  .staff-card:hover .staff-card__media img {
+    filter: saturate(0.82) sepia(0.04) contrast(1.04);
+    transform: scale(1.02);
   }
 
-  .shop-card-note {
-    display: inline-block;
-    margin-bottom: 10px;
-    font-size: 10px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: var(--terracotta);
+  .staff-card__copy {
+    min-height: 178px;
+    padding: 16px 0 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--shop-brown);
   }
 
-  .shop-card h3 {
+  .staff-card h3,
+  .staff-card__copy > strong {
+    margin: 9px 0 5px;
     font-family: "Cormorant Garamond", serif;
-    font-size: 34px;
-    line-height: 1;
+    font-size: 28px;
     font-weight: 500;
-    margin-bottom: 10px;
+    line-height: 1;
+    letter-spacing: 0;
   }
 
-  .shop-card p {
-    color: var(--ink-soft);
-    margin-bottom: 18px;
+  .staff-card p,
+  .staff-card__copy > small {
+    font-family: "Montserrat", sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--shop-brown-soft);
   }
 
-  .shop-card-button {
-    min-height: 44px;
-    padding-inline: 20px;
+  .staff-card__action {
+    margin-top: auto;
+    padding-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--shop-line);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 28px;
+    text-transform: uppercase;
   }
 
-  @media (max-width: 920px) {
-    .shop-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  .staff-card__action b {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--shop-red);
+  }
+
+  .staff-card:hover .staff-card__action {
+    border-color: var(--shop-red);
+    color: var(--shop-red);
+  }
+
+  .shop-release {
+    min-height: 330px;
+    padding: 70px max(28px, calc((100vw - 1184px) / 2));
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+    gap: 48px;
+    align-items: center;
+    background: var(--shop-brown);
+    color: var(--shop-cream);
+  }
+
+  .shop-release__number {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid rgba(251, 247, 240, 0.24);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: #c9b6a5;
+  }
+
+  .shop-eyebrow--light {
+    color: #d66b61;
+  }
+
+  .shop-release h2 {
+    max-width: 680px;
+    font-size: 50px;
+  }
+
+  .shop-release p {
+    max-width: 600px;
+    margin-top: 13px;
+    color: #d8cabc;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .shop-button--release {
+    min-width: 196px;
+    border-color: #c9b6a5;
+    color: var(--shop-cream);
+  }
+
+  .shop-button--release:hover {
+    background: var(--shop-red);
+    border-color: var(--shop-red);
+  }
+
+  @media (max-width: 980px) {
+    .shop-hero__intro {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .shop-hero__actions {
+      justify-content: flex-start;
+    }
+
+    .staff-picks__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px 20px;
+    }
+
+    .shop-release {
+      grid-template-columns: 100px minmax(0, 1fr);
+    }
+
+    .shop-release .shop-button {
+      grid-column: 2;
+      justify-self: start;
     }
   }
 
-  @media (max-width: 640px) {
-    .shop-grid {
+  @media (max-width: 760px) {
+    .shop-hero__masthead {
+      padding: 50px 20px 44px;
+    }
+
+    .shop-hero__intro > p {
+      font-size: 23px;
+    }
+
+    .shop-hero h1 {
+      font-size: 44px;
+    }
+
+    .staff-picks__head {
       grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .staff-picks {
+      padding: 82px 20px 92px;
+    }
+
+    .staff-picks__head h2 {
+      font-size: 48px;
+    }
+
+    .staff-picks__index {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: visible;
+    }
+
+    .staff-picks__index a {
+      min-width: 0;
+      border-bottom: 1px solid var(--shop-line);
+    }
+
+    .staff-picks__index a:nth-child(3n) {
+      border-right: 0;
+    }
+
+    .staff-picks__index a:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .staff-picks__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .shop-release {
+      padding: 64px 20px;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .shop-release__number {
+      min-height: 38px;
+      border-right: 0;
+      border-bottom: 1px solid rgba(251, 247, 240, 0.24);
+    }
+
+    .shop-release .shop-button {
+      grid-column: 1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .shop-hero__meta {
+      grid-template-columns: 1fr auto;
+    }
+
+    .shop-hero__meta span:nth-child(2) {
+      display: none;
+    }
+
+    .shop-hero__actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .shop-hero h1 {
+      font-size: 36px;
+    }
+
+    .shop-button {
+      width: 100%;
+    }
+
+    .shop-hero__image figcaption {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .staff-picks__grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    .staff-picks__index {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .staff-picks__index a:nth-child(3n) {
+      border-right: 1px solid var(--shop-line);
+    }
+
+    .staff-picks__index a:nth-child(2n),
+    .staff-picks__index a:last-child {
+      border-right: 0;
+    }
+
+    .staff-picks__index a:nth-last-child(-n + 2) {
+      border-bottom: 1px solid var(--shop-line);
+    }
+
+    .staff-picks__index a:last-child {
+      border-bottom: 0;
+    }
+
+    .staff-card__media {
+      aspect-ratio: 1 / 1;
+    }
+
+    .shop-release h2 {
+      font-size: 42px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shop-button,
+    .staff-card__media img {
+      transition: none;
     }
   }
 </style>

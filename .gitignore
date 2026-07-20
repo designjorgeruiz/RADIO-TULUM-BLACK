@@ -4,6 +4,7 @@ Thumbs.db
 node_modules/
 dist/
 .astro/
+.npm-cache/
 ARCHIVES PHOTOS/
 
 # Agent workspace files
