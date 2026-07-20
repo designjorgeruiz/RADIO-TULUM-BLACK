@@ -1,18 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { assetPath } from "../utils/paths";
 ---
 
 <BaseLayout
   title="The Listening Room"
   description="A new way of listening is coming soon from Radio Tulum."
   robots="noindex,nofollow"
-  image="/assets/listening-room-hero.png"
+  image={assetPath("/assets/listening-room-hero.png")}
   footerVariant="none"
 >
   <section class="listening-room-hero">
     <div class="listening-room-hero__media">
       <img
-        src="/assets/listening-room-hero.png"
+        src={assetPath("/assets/listening-room-hero.png")}
         alt="Dark listening room with vinyl records, warm lamps, and an intimate analog atmosphere"
         fetchpriority="high"
         decoding="async"

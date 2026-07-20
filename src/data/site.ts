@@ -1,3 +1,5 @@
+import { assetPath } from "../utils/paths";
+
 export type NavItem = {
   href?: string;
   label: string;
@@ -352,7 +354,7 @@ export type RadioShow = {
 };
 
 // Source-site image base — these images come bundled in /public/assets/source-site
-const showImgBase = "/assets/source-site/uploads/8/1/1/6/81161752";
+const showImgBase = assetPath("/assets/source-site/uploads/8/1/1/6/81161752");
 
 export const radioShows: RadioShow[] = [
   {

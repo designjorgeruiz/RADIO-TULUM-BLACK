@@ -1,24 +1,25 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { assetPath } from "../utils/paths";
 
 const shopItems = [
   {
     title: "Radio Tulum T-shirt",
     note: "Coming soon",
     body: "Core apparel inspired by the station's visual identity, designed for everyday wear.",
-    image: "/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p4_i1_w1000__q184436124.webp"
+    image: assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p4_i1_w1000__q184436124.webp")
   },
   {
     title: "Eco tote bag",
     note: "Coming soon",
     body: "Practical objects and soft goods shaped by the archive, the station, and the rhythm of Tulum.",
-    image: "/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp"
+    image: assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp")
   },
   {
     title: "Racerback tank",
     note: "Coming soon",
     body: "Selected pieces created to reflect the community, the climate, and the world around Radio Tulum.",
-    image: "/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p5_i1_w1000__q184436124.webp"
+    image: assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p5_i1_w1000__q184436124.webp")
   }
 ];
 ---
@@ -27,7 +28,7 @@ const shopItems = [
   title="Shop"
   description="Soon you'll find Radio Tulum pieces, apparel, and selected objects inspired by our world."
 >
-  <section class="page-hero" style="background-image: url('/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp'); background-position: center 35%;"></section>
+  <section class="page-hero" style={`background-image: url('${assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp")}'); background-position: center 35%;`}></section>
 
   <section class="page-intro">
     <div class="page-intro-inner">

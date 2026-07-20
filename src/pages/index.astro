@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
+import { assetPath, withBase } from "../utils/paths";
 
-const heroImage = "/assets/About Section Photos/radio-tulum-about-hero.webp";
-const founderImage = "/assets/About Section Photos/mandeep-collage.webp";
+const heroImage = assetPath("/assets/About Section Photos/radio-tulum-about-hero.webp");
+const founderImage = assetPath("/assets/About Section Photos/mandeep-collage.webp");
 
 const investigations = [
   {
@@ -129,19 +130,19 @@ const investigations = [
 
     <div class="info-grid info-grid--explore">
       <article class="info-card info-card--feature">
-        <a href="/shop" class="feature-card-link" aria-label="Open Shop">
+        <a href={withBase("/shop")} class="feature-card-link" aria-label="Open Shop">
           <figure class="feature-art">
             <div class="feature-art__shop" aria-hidden="true">
               <div class="feature-art__shop-frame feature-art__shop-frame--tote">
                 <img
-                  src="/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp"
+                  src={assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p6_i1_w1000__q184436124.webp")}
                   alt=""
                   loading="lazy"
                 />
               </div>
               <div class="feature-art__shop-frame feature-art__shop-frame--shirt">
                 <img
-                  src="/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p4_i1_w1000__q184436124.webp"
+                  src={assetPath("/assets/source-site/uploads/8/1/1/6/81161752/s173072642752435549_p4_i1_w1000__q184436124.webp")}
                   alt=""
                   loading="lazy"
                 />
@@ -156,7 +157,7 @@ const investigations = [
             Identity-led pieces that feel closer to station memorabilia than generic merch.
           </p>
           <div class="feature-actions">
-            <a class="button-link secondary feature-button" href="/shop">Open Shop</a>
+            <a class="button-link secondary feature-button" href={withBase("/shop")}>Open Shop</a>
           </div>
           <span class="feature-status">Shop coming soon</span>
         </div>
@@ -169,7 +170,7 @@ const investigations = [
               <div class="phone-preview__notch"></div>
               <div class="phone-preview__screen">
                 <img
-                  src="/assets/source-site/uploads/8/1/1/6/81161752/lookback.webp"
+                  src={assetPath("/assets/source-site/uploads/8/1/1/6/81161752/lookback.webp")}
                   alt=""
                   loading="lazy"
                   class="phone-preview__cover"
@@ -223,13 +224,13 @@ const investigations = [
         <figure class="feature-art">
           <div class="feature-art__magazine" aria-hidden="true">
             <img
-              src="/assets/archive/boheme-2017/boheme-01.jpg"
+              src={assetPath("/assets/archive/boheme-2017/boheme-01.jpg")}
               alt=""
               loading="lazy"
               class="feature-art__magazine-photo"
             />
             <img
-              src="/assets/source-site/uploads/8/1/1/6/81161752/main-poster.webp"
+              src={assetPath("/assets/source-site/uploads/8/1/1/6/81161752/main-poster.webp")}
               alt=""
               loading="lazy"
               class="feature-art__magazine-poster"
@@ -243,7 +244,7 @@ const investigations = [
             Posters, photography, memories, and visual notes arranged as a living publication.
           </p>
           <div class="feature-actions">
-            <a class="button-link secondary feature-button" href="/magazine">Open Magazine</a>
+            <a class="button-link secondary feature-button" href={withBase("/magazine")}>Open Magazine</a>
           </div>
         </div>
       </article>

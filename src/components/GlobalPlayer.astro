@@ -1,5 +1,6 @@
 ---
 const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
+import { assetPath } from "../utils/paths";
 ---
 
 <aside class="global-player" data-global-player transition:persist="global-player">
@@ -7,7 +8,7 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
     <div class="global-player__artifact">
       <img
         class="global-player__artifact-image"
-        src="/assets/live-player-frame.png"
+        src={assetPath("/assets/live-player-frame.png")}
         alt=""
         aria-hidden="true"
       />

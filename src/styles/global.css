@@ -130,8 +130,8 @@ a:hover {
 }
 
 .brand-wordmark--header {
-  -webkit-mask-image: url("/assets/radio-tulum-navbar-logo.png");
-  mask-image: url("/assets/radio-tulum-navbar-logo.png");
+  -webkit-mask-image: url("../assets/radio-tulum-navbar-logo.png");
+  mask-image: url("../assets/radio-tulum-navbar-logo.png");
 }
 
 .header-player {
@@ -1314,8 +1314,8 @@ a:hover {
   height: 34px !important;
   max-width: min(58vw, 240px);
   background: var(--sand-muted);
-  -webkit-mask-image: url("/assets/radio-tulum-wordmark-footer.png");
-  mask-image: url("/assets/radio-tulum-wordmark-footer.png");
+  -webkit-mask-image: url("../assets/radio-tulum-wordmark-footer.png");
+  mask-image: url("../assets/radio-tulum-wordmark-footer.png");
 }
 
 .footer-copy {

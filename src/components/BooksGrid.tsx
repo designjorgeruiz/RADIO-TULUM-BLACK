@@ -7,6 +7,7 @@ import {
   useInView,
 } from 'framer-motion'
 import { libraryBooks } from '../data/site'
+import { withBase } from '../utils/paths'
 
 // ─── Category palette ──────────────────────────────────────────────────────────
 
@@ -585,7 +586,7 @@ export default function BooksGrid() {
             >
               Suggest a book
             </button>
-            <a href="/engage" className="button-link secondary">Join the community</a>
+            <a href={withBase('/engage')} className="button-link secondary">Join the community</a>
           </motion.div>
         </div>
       </section>

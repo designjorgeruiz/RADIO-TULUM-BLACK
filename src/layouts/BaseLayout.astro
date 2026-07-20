@@ -5,6 +5,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import "../styles/global.css";
 import { site } from "../data/site";
+import { assetPath } from "../utils/paths";
 
 const {
   title,
@@ -24,7 +25,7 @@ const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site
 const pageDescription = description ?? site.description;
 const siteUrl = Astro.site ? new URL(Astro.site.toString()) : new URL("https://radio-tulum.athaleo.dev");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
-const socialImage = new URL(image ?? "/assets/hero.jpg", siteUrl).toString();
+const socialImage = new URL(image ?? assetPath("/assets/hero.jpg"), siteUrl).toString();
 const robotsContent =
   robots ?? (siteUrl.hostname.endsWith("athaleo.dev") ? "noindex, nofollow" : "index, follow");
 ---
@@ -40,7 +41,7 @@ const robotsContent =
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={robotsContent} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" href="/assets/logo.png" />
+    <link rel="icon" href={assetPath("/assets/logo.png")} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
