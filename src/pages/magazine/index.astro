@@ -1,0 +1,384 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MagLangToggle from "../../components/MagLangToggle.astro";
+import { articles, featuredArticle, otherArticles, sections } from "../../data/magazine";
+import { withBase } from "../../utils/paths";
+
+const grouped = sections
+  .map((section) => ({
+    ...section,
+    items: otherArticles.filter((article) => article.section === section.key),
+  }))
+  .filter((section) => section.items.length > 0);
+---
+
+<BaseLayout
+  title="Magazine"
+  description="Radio Tulum Magazine — an editorial journal of past events, flyers, photography and film from the independent frequency of Tulum."
+  image={featuredArticle.hero}
+>
+  <section class="page-intro">
+    <div class="page-intro-inner">
+      <span class="section-eyebrow">Archive journal</span>
+      <h1>Magazine</h1>
+      <p>
+        Flyers, photography, event memories and show artwork from the Radio Tulum archive,
+        organized as stories but styled like the rest of the station.
+      </p>
+      <div class="mag-controls">
+        <span class="mag-controls-copy">
+          <span class="t-en">{articles.length} stories in the current archive</span>
+          <span class="t-es">{articles.length} historias en el archivo actual</span>
+        </span>
+        <MagLangToggle />
+      </div>
+    </div>
+  </section>
+
+  <section class="mag-feature-section">
+    <div class="collection-head">
+      <span class="section-eyebrow">Featured story</span>
+      <h2 class="collection-title">
+        <span class="t-en">Start with the latest signal.</span>
+        <span class="t-es">Empezá por la señal más reciente.</span>
+      </h2>
+    </div>
+
+    <a class="mag-feature" href={withBase(`/magazine/${featuredArticle.slug}`)}>
+      <figure class="mag-feature-img">
+        <img
+          src={featuredArticle.hero}
+          alt={featuredArticle.title.en}
+          loading="eager"
+          decoding="async"
+          style={featuredArticle.heroPosition ? `object-position:${featuredArticle.heroPosition}` : undefined}
+        />
+      </figure>
+      <div class="mag-feature-body">
+        <span class="mag-index">Nº {featuredArticle.number}</span>
+        <span class="mag-cat">
+          <span class="t-en">{featuredArticle.category.en}</span>
+          <span class="t-es">{featuredArticle.category.es}</span>
+          <i>·</i> {featuredArticle.date}
+        </span>
+        <h3>
+          <span class="t-en">{featuredArticle.title.en}</span>
+          <span class="t-es">{featuredArticle.title.es}</span>
+        </h3>
+        <p>
+          <span class="t-en">{featuredArticle.dek.en}</span>
+          <span class="t-es">{featuredArticle.dek.es}</span>
+        </p>
+        <span class="mag-readmore">
+          <span class="t-en">Read the story</span>
+          <span class="t-es">Leer la historia</span>
+          <span class="mag-arrow">→</span>
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <section class="mag-list">
+    <div class="collection-head">
+      <span class="section-eyebrow">The collection</span>
+      <h2 class="collection-title">
+        <span class="t-en">Every story in the archive.</span>
+        <span class="t-es">Todas las historias del archivo.</span>
+      </h2>
+    </div>
+
+    {grouped.map((section) => (
+      <div class="mag-section">
+        <div class="mag-section-head">
+          <h3 class="mag-section-title">
+            <span class="t-en">{section.label.en}</span>
+            <span class="t-es">{section.label.es}</span>
+          </h3>
+          <span class="mag-section-count">{section.items.length}</span>
+        </div>
+
+        <div class="mag-grid">
+          {section.items.map((article) => (
+            <a class="mag-card" href={withBase(`/magazine/${article.slug}`)}>
+              <figure class="mag-card-media">
+                <img
+                  src={article.hero}
+                  alt={article.title.en}
+                  loading="lazy"
+                  decoding="async"
+                  style={article.heroPosition ? `object-position:${article.heroPosition}` : undefined}
+                />
+              </figure>
+              <div class="mag-card-body">
+                <span class="mag-index">Nº {article.number}</span>
+                <span class="mag-cat">
+                  <span class="t-en">{article.category.en}</span>
+                  <span class="t-es">{article.category.es}</span>
+                  <i>·</i> {article.date}
+                </span>
+                <h4>
+                  <span class="t-en">{article.title.en}</span>
+                  <span class="t-es">{article.title.es}</span>
+                </h4>
+                <p>
+                  <span class="t-en">{article.dek.en}</span>
+                  <span class="t-es">{article.dek.es}</span>
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro :global(.t-es),
+  .mag-feature-section :global(.t-es),
+  .mag-list :global(.t-es) {
+    display: none;
+  }
+  :global(html[data-mag-lang="es"]) .page-intro :global(.t-en),
+  :global(html[data-mag-lang="es"]) .mag-feature-section :global(.t-en),
+  :global(html[data-mag-lang="es"]) .mag-list :global(.t-en) {
+    display: none;
+  }
+  :global(html[data-mag-lang="es"]) .page-intro :global(.t-es),
+  :global(html[data-mag-lang="es"]) .mag-feature-section :global(.t-es),
+  :global(html[data-mag-lang="es"]) .mag-list :global(.t-es) {
+    display: inline;
+  }
+
+  .mag-controls {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mag-controls-copy {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .mag-feature-section,
+  .mag-list {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 clamp(18px, 3vw, 32px) 48px;
+  }
+
+  .mag-list {
+    padding-bottom: 88px;
+  }
+
+  .mag-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+    gap: clamp(22px, 3.2vw, 38px);
+    align-items: stretch;
+  }
+
+  .mag-feature-img {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--sand-muted);
+    min-height: 100%;
+  }
+
+  .mag-feature-img img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+  }
+
+  .mag-feature-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid var(--line);
+    background: rgba(248, 241, 231, 0.72);
+  }
+
+  .mag-index {
+    display: block;
+    margin-bottom: 8px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .mag-cat {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .mag-cat i {
+    font-style: normal;
+    opacity: 0.45;
+    margin: 0 6px;
+  }
+
+  .mag-feature-body h3 {
+    margin-bottom: 14px;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 0.98;
+  }
+
+  .mag-feature-body p {
+    max-width: 46ch;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .mag-readmore {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .mag-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .mag-feature:hover .mag-arrow,
+  .mag-card:hover .mag-arrow {
+    transform: translateX(4px);
+  }
+
+  .mag-section + .mag-section {
+    margin-top: 40px;
+  }
+
+  .mag-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mag-section-title {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+
+  .mag-section-count {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .mag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.6vw, 28px);
+    align-items: stretch;
+  }
+
+  .mag-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    border: 1px solid var(--line);
+    background: rgba(248, 241, 231, 0.72);
+    overflow: hidden;
+  }
+
+  .mag-card-media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--sand-muted);
+  }
+
+  .mag-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .mag-card:hover .mag-card-media img {
+    transform: scale(1.03);
+  }
+
+  .mag-card-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding: 18px 18px 20px;
+  }
+
+  .mag-card-body h4 {
+    margin-bottom: 10px;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: clamp(28px, 2.8vw, 36px);
+    line-height: 1.02;
+  }
+
+  .mag-card-body p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .mag-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .mag-feature-img img {
+      min-height: 280px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mag-controls {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .mag-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .mag-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mag-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
