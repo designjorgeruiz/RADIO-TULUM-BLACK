@@ -1,0 +1,68 @@
+---
+// EN/ES language toggle for the Magazine section.
+// Sets data-mag-lang on <html>; CSS shows/hides .t-en / .t-es.
+---
+
+<div class="mag-lang" role="group" aria-label="Language / Idioma">
+  <button class="mag-lang-btn" data-lang="en" aria-pressed="true">EN</button>
+  <span class="mag-lang-sep">/</span>
+  <button class="mag-lang-btn" data-lang="es" aria-pressed="false">ES</button>
+</div>
+
+<style>
+  .mag-lang {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+  }
+  .mag-lang-btn {
+    background: none;
+    border: none;
+    padding: 4px 2px;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--ink-soft);
+    opacity: 0.45;
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .mag-lang-btn:hover { color: var(--terracotta); opacity: 1; }
+  .mag-lang-sep { opacity: 0.3; }
+
+  :global(html[data-mag-lang="en"]) .mag-lang-btn[data-lang="en"],
+  :global(html[data-mag-lang="es"]) .mag-lang-btn[data-lang="es"] {
+    opacity: 1;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 2px solid var(--terracotta);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    function applyMagLang(lang) {
+      document.documentElement.setAttribute("data-mag-lang", lang);
+      try { localStorage.setItem("rt-mag-lang", lang); } catch (e) {}
+      document.querySelectorAll(".mag-lang-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+      });
+    }
+
+    function initMagLang() {
+      let saved = "en";
+      try { saved = localStorage.getItem("rt-mag-lang") || "en"; } catch (e) {}
+      applyMagLang(saved);
+      document.querySelectorAll(".mag-lang-btn").forEach((b) => {
+        if (b.dataset.magBound) return;
+        b.dataset.magBound = "1";
+        b.addEventListener("click", () => applyMagLang(b.dataset.lang));
+      });
+    }
+
+    initMagLang();
+    document.addEventListener("astro:page-load", initMagLang);
+  })();
+</script>

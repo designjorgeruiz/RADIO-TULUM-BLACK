@@ -1,3 +1,5 @@
+import { articles } from "../data/magazine";
+
 const routes = [
   "/",
   "/shop",
@@ -6,7 +8,8 @@ const routes = [
   "/listening-room",
   "/magazine",
   "/production",
-  "/privacy-policy"
+  "/privacy-policy",
+  ...articles.map((article) => `/magazine/${article.slug}`)
 ];
 
 export function GET({ site }: { site: URL | undefined }) {

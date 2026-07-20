@@ -1,0 +1,493 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MagLangToggle from "../../components/MagLangToggle.astro";
+import { articles, type Article } from "../../data/magazine";
+import { withBase } from "../../utils/paths";
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props as { article: Article };
+
+const idx = articles.findIndex((a) => a.slug === article.slug);
+const prev = articles[(idx - 1 + articles.length) % articles.length];
+const next = articles[(idx + 1) % articles.length];
+---
+
+<BaseLayout
+  title={`${article.title.en} — Magazine`}
+  description={article.dek.en}
+  image={article.hero}
+>
+  <section
+    class="page-hero"
+    style={`background-image: url('${article.hero}'); background-position: ${article.heroPosition ?? "center 35%"};`}
+  ></section>
+
+  <article class="mag-article">
+    <header class="ma-head">
+      <div class="ma-head-top">
+        <a class="ma-back" href={withBase("/magazine")}>
+          <span class="ma-arrow">←</span>
+          <span class="t-en">Magazine</span>
+          <span class="t-es">Magazine</span>
+        </a>
+        <MagLangToggle />
+      </div>
+
+      <span class="section-eyebrow">
+        <span class="t-en">{article.category.en}</span>
+        <span class="t-es">{article.category.es}</span>
+      </span>
+      <span class="mag-index">Nº {article.number}</span>
+      <span class="ma-cat">
+        {article.date}
+      </span>
+      <h1>
+        <span class="t-en">{article.title.en}</span>
+        <span class="t-es">{article.title.es}</span>
+      </h1>
+      <p class="ma-dek">
+        <span class="t-en">{article.dek.en}</span>
+        <span class="t-es">{article.dek.es}</span>
+      </p>
+    </header>
+
+    <div class="ma-body">
+      {article.blocks.map((block) => {
+        if (block.type === "text") {
+          return (
+            <p class="ma-text">
+              <span class="t-en">{block.en}</span>
+              <span class="t-es">{block.es}</span>
+            </p>
+          );
+        }
+        if (block.type === "quote") {
+          return (
+            <blockquote class="ma-quote">
+              <p>
+                <span class="t-en">“{block.en}”</span>
+                <span class="t-es">“{block.es}”</span>
+              </p>
+              {block.credit && <cite>— {block.credit}</cite>}
+            </blockquote>
+          );
+        }
+        if (block.type === "image") {
+          return (
+            <figure class={`ma-image${block.wide ? " wide" : ""}`}>
+              <img src={block.src} alt={block.caption?.en ?? ""} loading="lazy" decoding="async" data-lightbox />
+              {block.caption && (
+                <figcaption>
+                  <span class="t-en">{block.caption.en}</span>
+                  <span class="t-es">{block.caption.es}</span>
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+        if (block.type === "gallery") {
+          return (
+            <figure class="ma-gallery">
+              <div class="ma-gallery-grid">
+                {block.images.map((img, i) => (
+                  <img
+                    src={img.src}
+                    alt={img.alt ?? `${article.title.en} — ${i + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    data-lightbox
+                  />
+                ))}
+              </div>
+              {block.caption && (
+                <figcaption>
+                  <span class="t-en">{block.caption.en}</span>
+                  <span class="t-es">{block.caption.es}</span>
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+        if (block.type === "video") {
+          return (
+            <figure class="ma-video">
+              <video controls preload="metadata" poster={block.poster} src={block.src} />
+              {block.caption && (
+                <figcaption>
+                  <span class="t-en">{block.caption.en}</span>
+                  <span class="t-es">{block.caption.es}</span>
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+        if (block.type === "youtube") {
+          return (
+            <figure class="ma-video">
+              <div class="ma-embed">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${block.id}`}
+                  title="Video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                />
+              </div>
+              {block.caption && (
+                <figcaption>
+                  <span class="t-en">{block.caption.en}</span>
+                  <span class="t-es">{block.caption.es}</span>
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+        return null;
+      })}
+    </div>
+
+    <!-- ── Prev / Next ──────────────────────────── -->
+    <nav class="ma-nav">
+      <a href={withBase(`/magazine/${prev.slug}`)} class="ma-nav-link">
+        <span class="ma-nav-label"><span class="t-en">Previous</span><span class="t-es">Anterior</span></span>
+        <span class="ma-nav-title">
+          <span class="t-en">{prev.title.en}</span>
+          <span class="t-es">{prev.title.es}</span>
+        </span>
+      </a>
+      <a href={withBase(`/magazine/${next.slug}`)} class="ma-nav-link ma-nav-next">
+        <span class="ma-nav-label"><span class="t-en">Next</span><span class="t-es">Siguiente</span></span>
+        <span class="ma-nav-title">
+          <span class="t-en">{next.title.en}</span>
+          <span class="t-es">{next.title.es}</span>
+        </span>
+      </a>
+    </nav>
+
+  </article>
+
+  <!-- ── Lightbox ───────────────────────────────── -->
+  <div class="ma-lightbox" id="ma-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="ma-lb-close" id="ma-lb-close" aria-label="Close">✕</button>
+    <button class="ma-lb-prev" id="ma-lb-prev" aria-label="Previous">‹</button>
+    <button class="ma-lb-next" id="ma-lb-next" aria-label="Next">›</button>
+    <div class="ma-lb-img-wrap"><img src="" alt="" id="ma-lb-img" /></div>
+    <span class="ma-lb-counter" id="ma-lb-counter"></span>
+  </div>
+</BaseLayout>
+
+<style>
+  /* ── Language switching ─────────────────────── */
+  .mag-article :global(.t-es),
+  .ma-lightbox :global(.t-es) { display: none; }
+  :global(html[data-mag-lang="es"]) .mag-article :global(.t-en) { display: none; }
+  :global(html[data-mag-lang="es"]) .mag-article :global(.t-es) { display: inline; }
+
+  .mag-article {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 clamp(18px, 3vw, 32px) 90px;
+  }
+
+  .ma-head {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 42px) 0 clamp(12px, 2vw, 22px);
+    text-align: left;
+  }
+  .ma-head-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .ma-back {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .ma-back:hover { color: var(--terracotta); }
+  .ma-arrow { margin-right: 8px; }
+
+  .ma-head .section-eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .mag-index {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--terracotta);
+    margin-bottom: 8px;
+  }
+  .ma-cat {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+
+  .ma-head h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: clamp(40px, 5.6vw, 64px);
+    line-height: 0.98;
+    margin-bottom: 16px;
+  }
+  .ma-dek {
+    max-width: 58ch;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .ma-body {
+    padding-top: clamp(28px, 4vw, 42px);
+  }
+
+  .ma-text {
+    max-width: 68ch;
+    margin: 0 auto clamp(32px, 4vw, 52px);
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+  .ma-text:first-child::first-letter {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 4.2em;
+    line-height: 0.8;
+    float: left;
+    padding: 6px 12px 0 0;
+    color: var(--terracotta);
+  }
+
+  .ma-quote {
+    max-width: 56ch;
+    margin: clamp(44px, 6vw, 72px) auto;
+    text-align: center;
+  }
+  .ma-quote p {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .ma-quote cite {
+    display: block;
+    margin-top: 14px;
+    font-family: "Montserrat", sans-serif;
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .ma-image { margin: 0 auto clamp(36px, 5vw, 60px); max-width: 760px; }
+  .ma-image.wide { max-width: none; }
+  .ma-image img { width: 100%; cursor: zoom-in; }
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  /* ── Gallery — editorial masonry ────────────── */
+  .ma-gallery {
+    max-width: 1100px;
+    margin: 0 auto clamp(40px, 5vw, 64px);
+  }
+  .ma-gallery-grid {
+    columns: 3;
+    column-gap: 12px;
+  }
+  .ma-gallery-grid img {
+    width: 100%;
+    margin-bottom: 12px;
+    break-inside: avoid;
+    cursor: zoom-in;
+    filter: saturate(0.94);
+    transition: filter 0.4s ease, opacity 0.4s ease;
+  }
+  .ma-gallery-grid img:hover { filter: saturate(1.08); }
+
+  /* ── Video ──────────────────────────────────── */
+  .ma-video { margin: 0 auto clamp(40px, 5vw, 64px); max-width: 900px; }
+  .ma-video video { width: 100%; display: block; background: #000; }
+  .ma-embed { position: relative; padding-top: 56.25%; background: #000; }
+  .ma-embed iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; border: 0;
+  }
+
+  /* ── Prev / Next ────────────────────────────── */
+  .ma-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid var(--ink);
+    gap: 18px;
+    margin-top: clamp(50px, 7vw, 90px);
+  }
+  .ma-nav-link { padding: 26px 6px 0; }
+  .ma-nav-next { text-align: right; }
+  .ma-nav-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .ma-nav-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.1;
+    transition: color 0.3s ease;
+  }
+  .ma-nav-link:hover .ma-nav-title { color: var(--terracotta); }
+
+  /* ── Lightbox ───────────────────────────────── */
+  .ma-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(20, 18, 15, 0.96);
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .ma-lightbox.open { display: flex; }
+  .ma-lb-img-wrap {
+    max-width: 92vw;
+    max-height: 86vh;
+  }
+  .ma-lb-img-wrap img {
+    max-width: 92vw;
+    max-height: 86vh;
+    object-fit: contain;
+  }
+  .ma-lightbox button {
+    position: absolute;
+    background: none;
+    border: none;
+    color: var(--sand);
+    cursor: pointer;
+    font-size: 30px;
+    padding: 16px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    z-index: 2;
+  }
+  .ma-lightbox button:hover { opacity: 1; }
+  .ma-lb-close { top: 12px; right: 16px; font-size: 22px; }
+  .ma-lb-prev { left: 8px; top: 50%; transform: translateY(-50%); font-size: 44px; }
+  .ma-lb-next { right: 8px; top: 50%; transform: translateY(-50%); font-size: 44px; }
+  .ma-lb-counter {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--sand);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+  }
+
+  /* ── Responsive ─────────────────────────────── */
+  @media (max-width: 900px) {
+    .ma-gallery-grid { columns: 2; }
+  }
+  @media (max-width: 560px) {
+    .ma-head-top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .ma-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .ma-nav-next {
+      text-align: left;
+    }
+
+    .ma-gallery-grid { columns: 1; }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    function initMagLightbox() {
+      const lb = document.getElementById("ma-lightbox");
+      if (!lb || lb.dataset.bound) return;
+      lb.dataset.bound = "1";
+
+      const imgEl = document.getElementById("ma-lb-img");
+      const counter = document.getElementById("ma-lb-counter");
+      let items = [];
+      let current = 0;
+
+      function collect() {
+        items = Array.from(document.querySelectorAll("[data-lightbox]"));
+      }
+
+      function show(i) {
+        collect();
+        if (!items.length) return;
+        current = (i + items.length) % items.length;
+        imgEl.src = items[current].src;
+        imgEl.alt = items[current].alt || "";
+        counter.textContent = `${current + 1} / ${items.length}`;
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function close() {
+        lb.classList.remove("open");
+        imgEl.src = "";
+        document.body.style.overflow = "";
+      }
+
+      document.addEventListener("click", (e) => {
+        const t = e.target;
+        if (t && t.hasAttribute && t.hasAttribute("data-lightbox")) {
+          collect();
+          show(items.indexOf(t));
+        }
+      });
+
+      document.getElementById("ma-lb-close").addEventListener("click", close);
+      document.getElementById("ma-lb-prev").addEventListener("click", () => show(current - 1));
+      document.getElementById("ma-lb-next").addEventListener("click", () => show(current + 1));
+      lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowLeft") show(current - 1);
+        if (e.key === "ArrowRight") show(current + 1);
+      });
+    }
+
+    initMagLightbox();
+    document.addEventListener("astro:page-load", initMagLightbox);
+  })();
+</script>
