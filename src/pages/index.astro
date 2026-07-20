@@ -323,9 +323,9 @@ const investigations = [
           <svg viewBox="0 0 200 200" class="portal-svg">
             <defs>
               <radialGradient id="portalGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#b6553a" stop-opacity="0.55" />
-                <stop offset="60%" stop-color="#b6553a" stop-opacity="0.08" />
-                <stop offset="100%" stop-color="#b6553a" stop-opacity="0" />
+                <stop offset="0%" stop-color="#76513e" stop-opacity="0.55" />
+                <stop offset="60%" stop-color="#76513e" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#76513e" stop-opacity="0" />
               </radialGradient>
             </defs>
             <circle cx="100" cy="100" r="92" fill="url(#portalGrad)" />
@@ -333,7 +333,7 @@ const investigations = [
             <circle class="portal-ring" cx="100" cy="100" r="60" />
             <circle class="portal-ring" cx="100" cy="100" r="40" />
             <circle class="portal-ring" cx="100" cy="100" r="20" />
-            <circle cx="100" cy="100" r="6" fill="#b6553a" />
+            <circle cx="100" cy="100" r="6" fill="#76513e" />
           </svg>
           <span class="portal-label">Portal · Tulum</span>
         </div>
@@ -444,9 +444,9 @@ const investigations = [
       display: grid;
       grid-template-rows: auto minmax(0, 1fr);
       gap: 18px;
-      background: #fff;
+      background: var(--sand-light);
       border: 1px solid var(--line);
-      box-shadow: 0 18px 40px -34px rgba(28, 26, 23, 0.24);
+      box-shadow: 0 18px 40px -34px rgba(33, 27, 22, 0.24);
       transition:
         transform 0.22s ease,
         box-shadow 0.22s ease,
@@ -455,8 +455,8 @@ const investigations = [
 
     .info-card--feature:hover {
       transform: translateY(-3px);
-      border-color: rgba(182, 85, 58, 0.22);
-      box-shadow: 0 26px 52px -36px rgba(28, 26, 23, 0.34);
+      border-color: rgba(118, 81, 62, 0.22);
+      box-shadow: 0 26px 52px -36px rgba(33, 27, 22, 0.34);
     }
 
     .feature-art {
@@ -464,7 +464,7 @@ const investigations = [
       border-radius: 18px;
       aspect-ratio: 1.35 / 1;
       overflow: hidden;
-      background: #ece2d2;
+      background: var(--sand);
     }
 
     .feature-card-link {
@@ -495,21 +495,21 @@ const investigations = [
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at top left, rgba(255, 255, 255, 0.75), transparent 32%),
-        linear-gradient(180deg, #efe6d8 0%, #e6dac3 100%);
+        radial-gradient(circle at top left, rgba(248, 241, 231, 0.75), transparent 32%),
+        linear-gradient(180deg, var(--sand) 0%, var(--sand-deep) 100%);
     }
 
     .feature-art__shop-frame {
       position: absolute;
       overflow: hidden;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.66);
-      box-shadow: 0 24px 50px -34px rgba(28, 26, 23, 0.34);
+      background: rgba(248, 241, 231, 0.66);
+      box-shadow: 0 24px 50px -34px rgba(33, 27, 22, 0.34);
     }
 
     .feature-art__shop-frame img {
       object-fit: contain;
-      background: #f6f1e9;
+      background: var(--sand-light);
       padding: 10px;
     }
 
@@ -532,7 +532,7 @@ const investigations = [
     .feature-art__magazine {
       position: absolute;
       inset: 0;
-      background: #ded0ba;
+      background: var(--sand-deep);
     }
 
     .feature-art__magazine-photo {
@@ -548,8 +548,8 @@ const investigations = [
       width: 34%;
       height: auto;
       border-radius: 8px;
-      box-shadow: 0 26px 40px -26px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 26px 40px -26px rgba(23, 19, 15, 0.55);
+      border: 1px solid rgba(248, 241, 231, 0.42);
       transform: rotate(5deg);
     }
 
@@ -559,7 +559,7 @@ const investigations = [
       display: grid;
       place-items: center;
       background:
-        radial-gradient(circle at top, rgba(255, 255, 255, 0.28), transparent 40%),
+        radial-gradient(circle at top, rgba(248, 241, 231, 0.28), transparent 40%),
         linear-gradient(180deg, #2d241e 0%, #15110e 100%);
       padding: 18px;
     }
@@ -568,9 +568,9 @@ const investigations = [
       width: min(100%, 210px);
       aspect-ratio: 0.58;
       border-radius: 30px;
-      background: linear-gradient(180deg, #111 0%, #2a241f 100%);
+      background: linear-gradient(180deg, #1b1612 0%, #2a241f 100%);
       padding: 12px;
-      box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 30px 60px -34px rgba(23, 19, 15, 0.75);
     }
 
     .phone-preview__notch {
@@ -578,7 +578,7 @@ const investigations = [
       height: 16px;
       margin: 0 auto 10px;
       border-radius: 0 0 14px 14px;
-      background: #090909;
+      background: var(--ink-deep);
     }
 
     .phone-preview__screen {
@@ -610,7 +610,7 @@ const investigations = [
       font-size: 9px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(244, 237, 226, 0.68);
+      color: rgba(241, 231, 217, 0.68);
     }
 
     .phone-preview__player strong {
@@ -623,7 +623,7 @@ const investigations = [
     .phone-preview__progress {
       height: 4px;
       border-radius: 999px;
-      background: rgba(244, 237, 226, 0.18);
+      background: rgba(241, 231, 217, 0.18);
       overflow: hidden;
       margin-top: 2px;
     }
@@ -647,7 +647,7 @@ const investigations = [
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      border: 1px solid rgba(244, 237, 226, 0.4);
+      border: 1px solid rgba(241, 231, 217, 0.4);
       opacity: 0.72;
     }
 
@@ -772,7 +772,7 @@ const investigations = [
 
     /* ===== Founder spotlight ===== */
     .founder {
-      background: #f8f3eb;
+      background: var(--sand-light);
       padding: clamp(72px, 9vw, 120px) 28px;
       position: relative;
       overflow: hidden;
@@ -782,7 +782,7 @@ const investigations = [
       position: absolute;
       top: -120px; right: -120px;
       width: 380px; height: 380px;
-      background: radial-gradient(circle, rgba(182, 85, 58, 0.08) 0%, rgba(182, 85, 58, 0) 70%);
+      background: radial-gradient(circle, rgba(118, 81, 62, 0.08) 0%, rgba(118, 81, 62, 0) 70%);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -805,7 +805,7 @@ const investigations = [
     .portrait-frame {
       position: relative;
       aspect-ratio: 1122/1402;
-      background: #f8f3eb;
+      background: var(--sand-light);
       overflow: hidden;
       transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -821,7 +821,7 @@ const investigations = [
     .portrait-glow {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(248, 243, 235, 0.08), rgba(248, 243, 235, 0.1) 52%, rgba(248, 243, 235, 0.04) 100%);
+      background: linear-gradient(180deg, rgba(248, 241, 231, 0.08), rgba(248, 241, 231, 0.1) 52%, rgba(248, 241, 231, 0.04) 100%);
     }
     .portrait-meta {
       position: absolute;
@@ -889,7 +889,7 @@ const investigations = [
       height: 6px;
       border-radius: 50%;
       background: var(--terracotta);
-      box-shadow: 0 0 0 4px rgba(182, 85, 58, 0.18);
+      box-shadow: 0 0 0 4px rgba(118, 81, 62, 0.18);
     }
     .founder-content p {
       color: var(--ink-soft);
@@ -908,14 +908,14 @@ const investigations = [
       margin: 40px 0 0;
       padding: 30px 36px 30px 44px;
       max-width: 640px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.32));
+      background: linear-gradient(180deg, rgba(248, 241, 231, 0.55), rgba(248, 241, 231, 0.32));
       border-radius: 10px;
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
       font-size: clamp(20px, 2vw, 26px);
       line-height: 1.42;
       color: var(--ink);
-      box-shadow: 0 18px 40px -28px rgba(28, 26, 23, 0.35);
+      box-shadow: 0 18px 40px -28px rgba(33, 27, 22, 0.35);
       overflow: hidden;
     }
     .manifesto-rule {
@@ -1033,7 +1033,7 @@ const investigations = [
       margin-bottom: 22px;
       color: var(--sand);
     }
-    .vortex p { color: rgba(244, 237, 226, 0.78); font-size: clamp(15px, 1.4vw, 17px); }
+    .vortex p { color: rgba(241, 231, 217, 0.78); font-size: clamp(15px, 1.4vw, 17px); }
     .vortex-rings {
       position: absolute;
       inset: 0;
@@ -1048,15 +1048,15 @@ const investigations = [
       top: 50%;
       left: 50%;
       border-radius: 50%;
-      border: 1px solid rgba(182, 85, 58, 0.35);
+      border: 1px solid rgba(118, 81, 62, 0.35);
       transform: translate(-50%, -50%);
       animation: pulse 6s ease-in-out infinite;
     }
     .ring.r1 { width: 200px; height: 200px; animation-delay: 0s; }
     .ring.r2 { width: 360px; height: 360px; animation-delay: 0.8s; }
     .ring.r3 { width: 540px; height: 540px; animation-delay: 1.6s; }
-    .ring.r4 { width: 760px; height: 760px; animation-delay: 2.4s; border-color: rgba(244, 237, 226, 0.07); }
-    .ring.r5 { width: 1020px; height: 1020px; animation-delay: 3.2s; border-color: rgba(244, 237, 226, 0.04); }
+    .ring.r4 { width: 760px; height: 760px; animation-delay: 2.4s; border-color: rgba(241, 231, 217, 0.07); }
+    .ring.r5 { width: 1020px; height: 1020px; animation-delay: 3.2s; border-color: rgba(241, 231, 217, 0.04); }
     @keyframes pulse {
       0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(1); }
       50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.05); }

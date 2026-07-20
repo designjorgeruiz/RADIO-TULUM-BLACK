@@ -13,6 +13,21 @@ const showsJson = JSON.stringify(
     date: s.date ?? null
   }))
 );
+
+// ── The Programme — weekly schedule built from show slots ──
+const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const dayAbbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const fmt = (m: number) => {
+  const mm = ((m % 1440) + 1440) % 1440;
+  return `${String(Math.floor(mm / 60)).padStart(2, "0")}:${String(mm % 60).padStart(2, "0")}`;
+};
+type ProgEntry = { day: number; start: number; end: number; show: (typeof radioShows)[number]; index: number };
+const week: ProgEntry[][] = dayNames.map(() => []);
+radioShows.forEach((show, index) => {
+  (show.slots ?? []).forEach((s) => week[s.day].push({ ...s, show, index }));
+});
+week.forEach((d) => d.sort((a, b) => a.start - b.start));
+const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
 ---
 
 <BaseLayout
@@ -33,7 +48,109 @@ const showsJson = JSON.stringify(
     </div>
   </section>
 
+  <!-- ─── THE PROGRAMME ────────────────────────────────── -->
+  <section class="programme" id="programme">
+    <div class="programme-inner">
+      <header class="programme-head">
+        <div>
+          <span class="section-eyebrow">The programme</span>
+          <h2 class="programme-title">This week on air.</h2>
+        </div>
+        <p class="programme-note">
+          All times Tulum
+          <span data-prog-nowline hidden> · On air now — <strong data-prog-nowtitle></strong></span>
+        </p>
+      </header>
+
+      <nav class="programme-days" role="tablist" aria-label="Choose a day">
+        {dayAbbr.map((d, i) => (
+          <button class="prog-day" data-prog-day={i} role="tab" aria-selected="false" type="button">
+            <span class="prog-today-tag" hidden>Today</span>{d}
+          </button>
+        ))}
+        <button class="prog-day prog-day--week" data-prog-day="week" role="tab" aria-selected="false" type="button">Full week</button>
+      </nav>
+
+      <div class="programme-console">
+        <label class="prog-search">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" data-prog-search placeholder="Search shows, hosts, genres" aria-label="Search the programme" />
+        </label>
+        <div class="prog-filters">
+          <select class="prog-genre-select" data-prog-genre aria-label="Filter by genre">
+            <option value="">All genres</option>
+            {progGenres.map((g) => <option value={g}>{g}</option>)}
+          </select>
+          <div class="prog-times" role="group" aria-label="Time of day">
+            {["Morning", "Afternoon", "Evening", "Late"].map((t) => (
+              <button class="prog-time" data-prog-time={t.toLowerCase()} type="button">{t}</button>
+            ))}
+          </div>
+          <button class="prog-live-toggle" data-prog-live type="button"><span class="dot" aria-hidden="true"></span>Live now</button>
+        </div>
+      </div>
+
+      <div class="programme-week">
+        {week.map((entries, di) => (
+          <section class="prog-daygroup" data-prog-group={di} hidden>
+            <h3 class="prog-dayname">{dayNames[di]}</h3>
+            <ol class="prog-list">
+              {entries.map((e) => (
+                <li
+                  class:list={["prog-row", { "is-featured": e.show.featured }]}
+                  data-show-open
+                  data-index={e.index}
+                  data-day={e.day}
+                  data-start={e.start}
+                  data-end={e.end}
+                  data-genre={e.show.category}
+                  data-search={`${e.show.title} ${e.show.artists ?? "Radio Tulum residents"} ${e.show.category}`.toLowerCase()}
+                  tabindex="0"
+                  role="button"
+                  aria-haspopup="dialog"
+                  aria-label={`${e.show.title}, ${dayNames[e.day]} ${fmt(e.start)}–${fmt(e.end)} — open show notes`}
+                >
+                  <div class="prog-time-col">
+                    <span class="prog-start">{fmt(e.start)}</span>
+                    <span class="prog-end">{fmt(e.end)}</span>
+                  </div>
+                  <div class="prog-art" aria-hidden="true">
+                    <img src={e.show.image} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="prog-main">
+                    <p class="prog-flags">
+                      {e.show.featured && <span class="prog-flag">Featured</span>}
+                      <span class="prog-live-chip"><span class="dot"></span>On air</span>
+                    </p>
+                    <h4 class="prog-show">{e.show.title}</h4>
+                    <p class="prog-meta">
+                      <span>{e.show.artists ?? "Radio Tulum residents"}</span>
+                      <span class="prog-sep" aria-hidden="true">·</span>
+                      <span class="prog-genre">{e.show.category}</span>
+                    </p>
+                    <p class="prog-desc">{e.show.description}</p>
+                  </div>
+                  <div class="prog-actions">
+                    <button class="prog-listen" data-prog-listen type="button" aria-label={`Listen live to ${e.show.title}`}>Listen</button>
+                    <span class="prog-notes">Notes</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+        <p class="prog-empty" data-prog-empty hidden>
+          Nothing here at this hour — the frequency is resting. Clear a filter to see more.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="shows-section">
+    <div class="collection-head">
+      <span class="section-eyebrow">The collection</span>
+      <h2 class="collection-title">Every show in the archive.</h2>
+    </div>
     <!-- Grid -->
     <div class="shows-grid" id="shows-grid">
       {radioShows.map((show, i) => (
@@ -134,7 +251,7 @@ const showsJson = JSON.stringify(
       aspect-ratio: 1;
       overflow: hidden;
       cursor: pointer;
-      background: var(--ink);
+      background: var(--sand-deep);
     }
 
     .show-tile:focus-visible {
@@ -153,13 +270,21 @@ const showsJson = JSON.stringify(
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: grayscale(1) sepia(0.42) saturate(0.46) brightness(0.92) contrast(1.08);
+      mix-blend-mode: multiply;
+      opacity: 0.92;
       transition:
-        transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
-        filter 0.35s ease;
+        transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+        filter 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 0.45s ease;
     }
 
-    .show-tile:hover .show-tile-img img {
-      transform: scale(1.07);
+    .show-tile:hover .show-tile-img img,
+    .show-tile:focus-visible .show-tile-img img {
+      transform: scale(1.03);
+      filter: none;
+      mix-blend-mode: normal;
+      opacity: 1;
     }
 
     /* ── Overlay ── */
@@ -189,11 +314,11 @@ const showsJson = JSON.stringify(
       right: 14px;
       width: 30px;
       height: 30px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(248, 241, 231, 0.55);
       border-radius: 50%;
       display: grid;
       place-items: center;
-      color: #fff;
+      color: var(--sand-light);
       font-size: 16px;
       font-weight: 400;
       line-height: 1;
@@ -203,7 +328,7 @@ const showsJson = JSON.stringify(
 
     .show-tile:hover .show-tile-plus {
       transform: rotate(0deg);
-      background: rgba(182, 85, 58, 0.85);
+      background: rgba(118, 81, 62, 0.85);
       border-color: transparent;
     }
 
@@ -232,7 +357,7 @@ const showsJson = JSON.stringify(
       font-family: "Cormorant Garamond", serif;
       font-weight: 600;
       line-height: 1.1;
-      color: #fff;
+      color: var(--sand-light);
       font-size: clamp(14px, 1.2vw, 18px);
     }
 
@@ -262,19 +387,18 @@ const showsJson = JSON.stringify(
 
     .show-modal[hidden] { display: none; }
 
+    /* Soft, light dimming — a veil of blur rather than a dark overlay */
     .show-modal-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(17, 16, 14, 0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      animation: showFade 0.35s ease both;
+      background: rgba(241, 231, 217, 0.4);
+      backdrop-filter: blur(16px) saturate(1.05);
+      -webkit-backdrop-filter: blur(16px) saturate(1.05);
+      opacity: 0;
+      transition: opacity 0.4s ease;
     }
 
-    @keyframes showFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .show-modal.is-open .show-modal-backdrop { opacity: 1; }
 
     /* Fixed-size module: square art column + constant panel height,
        so every show presents identically and prev/next feels like flipping covers */
@@ -283,17 +407,21 @@ const showsJson = JSON.stringify(
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       width: min(920px, 100%);
-      height: min(500px, 88svh);
+      height: min(500px, 88svh, 52vw);
       background: var(--sand);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.7);
-      animation: showRise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      box-shadow: 0 44px 110px -46px rgba(33, 27, 22, 0.5);
+      opacity: 0;
+      transform: scale(0.98) translateY(8px);
+      transition:
+        opacity 0.28s ease,
+        transform 0.36s cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
-    @keyframes showRise {
-      from { opacity: 0; transform: translateY(26px) scale(0.975); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .show-modal.is-open .show-modal-panel {
+      opacity: 1;
+      transform: none;
     }
 
     .show-modal-close {
@@ -305,7 +433,7 @@ const showsJson = JSON.stringify(
       height: 36px;
       border: 1px solid var(--line);
       border-radius: 50%;
-      background: rgba(244, 237, 226, 0.92);
+      background: rgba(241, 231, 217, 0.92);
       color: var(--ink);
       font-size: 14px;
       cursor: pointer;
@@ -334,12 +462,6 @@ const showsJson = JSON.stringify(
       height: 100%;
       object-fit: cover;
       display: block;
-      animation: artSettle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    @keyframes artSettle {
-      from { transform: scale(1.06); }
-      to { transform: scale(1); }
     }
 
     .show-modal-onair {
@@ -350,9 +472,9 @@ const showsJson = JSON.stringify(
       letter-spacing: 0.34em;
       text-transform: uppercase;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(248, 241, 231, 0.85);
       padding: 6px 12px 5px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(248, 241, 231, 0.3);
       border-radius: 999px;
       background: rgba(8, 6, 4, 0.35);
       backdrop-filter: blur(4px);
@@ -434,8 +556,8 @@ const showsJson = JSON.stringify(
       align-self: flex-start;
       margin-bottom: 16px;
       padding: 8px 16px 7px;
-      border: 1px solid rgba(182, 85, 58, 0.4);
-      background: rgba(182, 85, 58, 0.07);
+      border: 1px solid rgba(118, 81, 62, 0.4);
+      background: rgba(118, 81, 62, 0.07);
       border-radius: 999px;
       font-size: 10px;
       letter-spacing: 0.24em;
@@ -457,7 +579,7 @@ const showsJson = JSON.stringify(
     .show-modal-onairline .onair-label {
       color: var(--terracotta);
       padding-right: 10px;
-      border-right: 1px solid rgba(182, 85, 58, 0.35);
+      border-right: 1px solid rgba(118, 81, 62, 0.35);
     }
 
     /* ── Prev / next ── */
@@ -548,8 +670,7 @@ const showsJson = JSON.stringify(
 
     @media (prefers-reduced-motion: reduce) {
       .show-modal-backdrop,
-      .show-modal-panel,
-      .show-modal-art img { animation: none; }
+      .show-modal-panel { transition: none; }
 
       .show-tile-img img,
       .show-tile-plus,
@@ -566,6 +687,542 @@ const showsJson = JSON.stringify(
         opacity: 1;
         transform: none;
       }
+    }
+    /* ════════════════════════════════════
+       THE PROGRAMME
+    ════════════════════════════════════ */
+    .programme {
+      background: var(--sand);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .programme-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(48px, 6vw, 80px) 28px clamp(64px, 8vw, 96px);
+    }
+
+    .programme-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .programme-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(34px, 4.5vw, 54px);
+      line-height: 1.02;
+    }
+
+    .programme-note {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding-bottom: 8px;
+    }
+
+    .programme-note strong {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* ── Day tabs ── */
+    .programme-days {
+      display: flex;
+      align-items: stretch;
+      border-block: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .programme-days::-webkit-scrollbar { display: none; }
+
+    .prog-day {
+      position: relative;
+      flex: 0 0 auto;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      padding: 18px 16px 13px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.25s ease;
+    }
+
+    .prog-day:hover { color: var(--ink); }
+
+    .prog-day.active {
+      color: var(--ink);
+      border-bottom-color: var(--brass);
+    }
+
+    .prog-day--week { margin-left: auto; }
+
+    .prog-today-tag {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 7.5px;
+      letter-spacing: 0.26em;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* ── Console: search + filters ── */
+    .programme-console {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 28px;
+      flex-wrap: wrap;
+      padding: 20px 0 6px;
+    }
+
+    .prog-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 240px;
+      max-width: 330px;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 2px;
+      color: var(--ink-soft);
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .prog-search:focus-within { border-color: var(--ink); color: var(--ink); }
+
+    .prog-search input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      outline: 0;
+      font-family: "Montserrat", sans-serif;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .prog-search input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+
+    .prog-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px 22px;
+      flex-wrap: wrap;
+    }
+
+    .prog-genre-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      padding: 8px 18px 8px 2px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%2344403a'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 2px center;
+    }
+
+    .prog-times { display: flex; gap: 14px; }
+
+    .prog-time {
+      background: none;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      padding: 8px 1px 7px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.25s ease;
+    }
+
+    .prog-time:hover { color: var(--ink); }
+    .prog-time.active { color: var(--ink); border-bottom-color: var(--brass); }
+
+    .prog-live-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      padding: 8px 16px 7px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.25s ease;
+    }
+
+    .prog-live-toggle .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      animation: pulse 1.6s infinite;
+    }
+
+    .prog-live-toggle:hover,
+    .prog-live-toggle.active {
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    /* ── Day groups & rows ── */
+    .prog-dayname {
+      display: none;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(22px, 2.6vw, 30px);
+      margin: 40px 0 4px;
+      color: var(--ink);
+    }
+
+    .programme.is-week .prog-dayname { display: block; }
+
+    .prog-list { list-style: none; margin: 0; padding: 0; }
+
+    .prog-row {
+      display: grid;
+      grid-template-columns: 84px 88px minmax(0, 1fr) auto;
+      gap: clamp(14px, 2vw, 26px);
+      align-items: center;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+      transition:
+        transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+        background 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+    }
+
+    .prog-row[hidden] { display: none; }
+
+    .prog-row:hover {
+      transform: translateY(-6px);
+      background: var(--sand-light);
+      border-color: transparent;
+      box-shadow: 0 26px 50px -30px rgba(33, 27, 22, 0.42);
+    }
+
+    .prog-row:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: -2px;
+    }
+
+    .prog-row.is-live {
+      background: rgba(248, 241, 231, 0.75);
+      box-shadow: inset 3px 0 0 var(--terracotta);
+    }
+
+    .prog-row.is-live:hover {
+      box-shadow:
+        inset 3px 0 0 var(--terracotta),
+        0 26px 50px -30px rgba(33, 27, 22, 0.42);
+    }
+
+    .prog-time-col { display: flex; flex-direction: column; min-width: 0; }
+
+    .prog-start {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: clamp(20px, 2vw, 25px);
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prog-end {
+      margin-top: 4px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prog-end::before { content: "— "; }
+
+    .prog-art {
+      position: relative;
+      width: 88px;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--sand-deep);
+      box-shadow: 0 12px 26px -16px rgba(33, 27, 22, 0.55);
+    }
+
+    .prog-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) sepia(0.42) saturate(0.46) brightness(0.92) contrast(1.08);
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+      transition:
+        transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+        filter 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 0.45s ease;
+    }
+
+    /* Soft lighting sweep over the artwork on hover */
+    .prog-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(150deg, rgba(248, 241, 231, 0.24) 0%, rgba(248, 241, 231, 0) 52%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .prog-row:hover .prog-art img,
+    .prog-row:focus-visible .prog-art img {
+      transform: scale(1.035);
+      filter: none;
+      mix-blend-mode: normal;
+      opacity: 1;
+    }
+
+    .prog-row:hover .prog-art::after,
+    .prog-row:focus-visible .prog-art::after { opacity: 1; }
+
+    .prog-flags { display: flex; gap: 12px; align-items: center; }
+    .prog-flags:not(:has(> :not([hidden]))) { display: none; }
+
+    .prog-flag {
+      display: inline-block;
+      font-size: 8.5px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--brass);
+      border: 1px solid rgba(154, 123, 79, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px 3px;
+      margin-bottom: 8px;
+    }
+
+    .prog-live-chip { display: none; }
+
+    .prog-row.is-live .prog-live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 8.5px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }
+
+    .prog-live-chip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      animation: pulse 1.6s infinite;
+    }
+
+    .prog-show {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: clamp(21px, 2.4vw, 29px);
+      line-height: 1.05;
+      color: rgba(33, 27, 22, 0.84);
+      transition: color 0.4s ease;
+    }
+
+    .prog-row:hover .prog-show,
+    .prog-row:focus-visible .prog-show { color: var(--ink); }
+
+    .prog-meta {
+      margin-top: 6px;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink-soft);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prog-sep { color: var(--terracotta); }
+    .prog-genre { color: var(--brass); }
+
+    .prog-desc {
+      margin-top: 8px;
+      max-width: 56ch;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .prog-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-self: end;
+    }
+
+    .prog-notes {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(4px);
+      transition:
+        opacity 0.4s ease,
+        transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+        color 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .prog-row:hover .prog-notes,
+    .prog-row:focus-visible .prog-notes {
+      opacity: 1;
+      transform: none;
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    @media (hover: none) {
+      .prog-notes { opacity: 1; transform: none; }
+    }
+
+    .prog-listen { display: none; }
+
+    .prog-row.is-live .prog-listen {
+      display: inline-flex;
+      align-items: center;
+      border: 0;
+      cursor: pointer;
+      background: var(--ink);
+      color: var(--sand);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .prog-listen:hover { background: var(--terracotta); transform: translateY(-1px); }
+
+    /* Featured rows breathe more */
+    .prog-row.is-featured {
+      grid-template-columns: 84px 112px minmax(0, 1fr) auto;
+      padding-block: 18px;
+      background: rgba(248, 241, 231, 0.4);
+    }
+
+    .prog-row.is-featured .prog-art { width: 112px; }
+    .prog-row.is-featured .prog-show { font-size: clamp(26px, 3vw, 36px); }
+    .prog-row.is-featured .prog-desc { -webkit-line-clamp: 3; }
+    .prog-row.is-featured.is-live { background: rgba(248, 241, 231, 0.8); }
+
+    .prog-empty {
+      padding: 56px 0 32px;
+      text-align: center;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--ink-soft);
+    }
+
+    /* ── Collection header above the grid ── */
+    .collection-head {
+      padding: clamp(48px, 6vw, 72px) 28px 28px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .collection-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.05;
+    }
+
+    /* ── Programme responsive ── */
+    @media (max-width: 860px) {
+      .prog-row,
+      .prog-row.is-featured {
+        grid-template-columns: 54px 68px minmax(0, 1fr);
+        gap: 11px;
+        align-items: start;
+        padding: 12px 8px;
+      }
+
+      .prog-art, .prog-row.is-featured .prog-art { width: 68px; }
+
+      .prog-desc { display: none; }
+
+      .prog-actions {
+        grid-column: 3;
+        justify-self: start;
+        margin-top: 10px;
+      }
+
+      .prog-start { font-size: 18px; }
+      .prog-day { padding: 16px 12px 12px; }
+      .programme-console { flex-direction: column; align-items: stretch; }
+      .prog-search { max-width: none; flex: 0 0 auto; }
+      .prog-filters { justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .prog-live-toggle .dot,
+      .prog-live-chip .dot { animation: none; }
+      .prog-row, .prog-day, .prog-time, .prog-listen,
+      .prog-art img, .prog-art::after, .prog-notes, .prog-show { transition: none; }
+      .prog-row:hover { transform: none; }
+      .prog-row:hover .prog-art img { transform: none; }
+      .prog-notes { opacity: 1; transform: none; }
     }
   </style>
 
@@ -631,16 +1288,18 @@ const showsJson = JSON.stringify(
           render(index);
           modal.removeAttribute("hidden");
           document.body.style.overflow = "hidden";
+          requestAnimationFrame(() => modal.classList.add("is-open"));
           closeBtn.focus();
         }
 
         function close() {
-          modal.setAttribute("hidden", "");
+          modal.classList.remove("is-open");
           document.body.style.overflow = "";
+          setTimeout(() => modal.setAttribute("hidden", ""), 280);
           if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
         }
 
-        grid.querySelectorAll(".show-tile").forEach((tile) => {
+        document.querySelectorAll(".show-tile, .prog-row").forEach((tile) => {
           const idx = Number(tile.dataset.index);
           tile.addEventListener("click", () => open(idx));
           tile.addEventListener("keydown", (e) => {
@@ -698,6 +1357,140 @@ const showsJson = JSON.stringify(
         initShowModal();
       }
       document.addEventListener("astro:page-load", initShowModal);
+    })();
+  </script>
+  <script is:inline>
+    (() => {
+      function initProgramme() {
+        const root = document.getElementById("programme");
+        if (!root || root.dataset.bound === "true") return;
+        root.dataset.bound = "true";
+
+        const groups = Array.from(root.querySelectorAll("[data-prog-group]"));
+        const rows = Array.from(root.querySelectorAll(".prog-row"));
+        const dayBtns = Array.from(root.querySelectorAll("[data-prog-day]"));
+        const search = root.querySelector("[data-prog-search]");
+        const genreSel = root.querySelector("[data-prog-genre]");
+        const timeBtns = Array.from(root.querySelectorAll("[data-prog-time]"));
+        const liveBtn = root.querySelector("[data-prog-live]");
+        const empty = root.querySelector("[data-prog-empty]");
+        const nowline = root.querySelector("[data-prog-nowline]");
+        const nowtitle = root.querySelector("[data-prog-nowtitle]");
+
+        // Station time: America/Cancun. day: 0 = Monday … 6 = Sunday
+        function stationNow() {
+          const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "America/Cancun",
+            weekday: "short",
+            hour: "numeric",
+            minute: "numeric",
+            hour12: false
+          }).formatToParts(new Date());
+          const map = {};
+          parts.forEach((p) => (map[p.type] = p.value));
+          const day = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(map.weekday);
+          return { day, min: (parseInt(map.hour, 10) % 24) * 60 + parseInt(map.minute, 10) };
+        }
+
+        const state = { view: "day", day: 0, q: "", genre: "", time: "", live: false };
+
+        function rowIsLive(row, now) {
+          const d = +row.dataset.day, s = +row.dataset.start, e = +row.dataset.end;
+          if (d === now.day && now.min >= s && now.min < e) return true;
+          if (e > 1440 && (d + 1) % 7 === now.day && now.min < e - 1440) return true;
+          return false;
+        }
+
+        function band(start) {
+          if (start >= 300 && start < 720) return "morning";
+          if (start >= 720 && start < 1080) return "afternoon";
+          if (start >= 1080 && start < 1380) return "evening";
+          return "late";
+        }
+
+        function apply() {
+          const now = stationNow();
+          let liveTitle = "";
+          rows.forEach((row) => {
+            const live = rowIsLive(row, now);
+            row.classList.toggle("is-live", live);
+            if (live && !liveTitle) liveTitle = row.querySelector(".prog-show").textContent;
+            const ok =
+              (!state.q || row.dataset.search.includes(state.q)) &&
+              (!state.genre || row.dataset.genre === state.genre) &&
+              (!state.time || band(+row.dataset.start) === state.time) &&
+              (!state.live || live);
+            row.hidden = !ok;
+          });
+          groups.forEach((g) => {
+            const di = +g.dataset.progGroup;
+            const any = g.querySelector(".prog-row:not([hidden])");
+            g.hidden = !(state.view === "week" || di === state.day) || !any;
+          });
+          empty.hidden = groups.some((g) => !g.hidden);
+          root.classList.toggle("is-week", state.view === "week");
+          dayBtns.forEach((b) => {
+            const active = state.view === "week" ? b.dataset.progDay === "week" : b.dataset.progDay === String(state.day);
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          if (liveTitle) {
+            nowtitle.textContent = liveTitle;
+            nowline.hidden = false;
+          } else {
+            nowline.hidden = true;
+          }
+        }
+
+        const today = stationNow().day;
+        state.day = today >= 0 ? today : 0;
+        const todayBtn = dayBtns.find((b) => b.dataset.progDay === String(state.day));
+        if (todayBtn) todayBtn.querySelector(".prog-today-tag").hidden = false;
+
+        dayBtns.forEach((b) =>
+          b.addEventListener("click", () => {
+            const v = b.dataset.progDay;
+            if (v === "week") state.view = "week";
+            else { state.view = "day"; state.day = +v; }
+            apply();
+          })
+        );
+        search.addEventListener("input", () => { state.q = search.value.trim().toLowerCase(); apply(); });
+        genreSel.addEventListener("change", () => { state.genre = genreSel.value; apply(); });
+        timeBtns.forEach((b) =>
+          b.addEventListener("click", () => {
+            state.time = state.time === b.dataset.progTime ? "" : b.dataset.progTime;
+            timeBtns.forEach((x) => x.classList.toggle("active", x.dataset.progTime === state.time));
+            apply();
+          })
+        );
+        liveBtn.addEventListener("click", () => {
+          state.live = !state.live;
+          liveBtn.classList.toggle("active", state.live);
+          apply();
+        });
+
+        root.querySelectorAll("[data-prog-listen]").forEach((btn) =>
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const c = window.__radioTulumPlayerControls;
+            if (c && typeof c.playLive === "function") {
+              Promise.resolve(c.playLive()).then(() => c.updateUi && c.updateUi());
+            }
+          })
+        );
+
+        apply();
+        if (window.__rtProgTimer) clearInterval(window.__rtProgTimer);
+        window.__rtProgTimer = setInterval(apply, 60000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initProgramme);
+      } else {
+        initProgramme();
+      }
+      document.addEventListener("astro:page-load", initProgramme);
     })();
   </script>
 </BaseLayout>
