@@ -890,12 +890,12 @@ a:hover {
   width: clamp(42px, 12cqw, 82px);
   min-height: clamp(19px, 3.5cqw, 24px);
   padding: 0 clamp(6px, 1.4cqw, 10px);
-  border: 1px solid rgb(128 99 68 / 0.68);
+  border: 1px solid rgba(127, 45, 41, 0.78);
   border-radius: 999px;
   cursor: pointer;
-  background: rgb(128 99 68 / 0.09);
+  background: rgba(163, 58, 50, 0.035);
   box-shadow: none;
-  color: var(--player-brass-deep);
+  color: var(--editorial-red-deep);
   font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   font-size: clamp(6px, 1.05cqw, 7.5px);
   line-height: 1;
@@ -917,25 +917,25 @@ a:hover {
 }
 
 .global-player__toggle:focus-visible {
-  outline: 1px solid rgb(128 99 68 / 0.72);
+  outline: 1px solid rgba(127, 45, 41, 0.72);
   outline-offset: 3px;
 }
 
 .global-player__toggle[aria-pressed="true"] {
-  border-color: rgb(128 99 68 / 0.42);
-  color: var(--player-brass);
-  background: rgb(128 99 68 / 0.035);
+  border-color: var(--editorial-red-deep);
+  color: var(--editorial-red-deep);
+  background: rgba(163, 58, 50, 0.08);
 }
 
 .global-player__toggle:hover {
   transform: translate(-50%, calc(-50% - 1px));
-  background: rgb(128 99 68 / 0.15);
-  border-color: rgb(128 99 68 / 0.88);
+  background: rgba(163, 58, 50, 0.1);
+  border-color: var(--editorial-red-deep);
 }
 
 .global-player__toggle[aria-pressed="true"]:hover {
-  background: rgb(128 99 68 / 0.07);
-  border-color: rgb(128 99 68 / 0.64);
+  background: rgba(163, 58, 50, 0.14);
+  border-color: var(--editorial-red-deep);
 }
 
 .global-player__volume {
@@ -1224,11 +1224,20 @@ a:hover {
 
 @media (max-width: 560px) {
   .global-player__eyebrow {
-    display: none;
+    right: var(--player-status-end);
+    width: var(--player-status-width);
+    gap: 3px;
+    font-size: 5px;
+    letter-spacing: 0.06em;
+  }
+
+  .global-player__live-dot {
+    width: 4px;
+    height: 4px;
   }
 
   .global-player__display {
-    width: 68%;
+    width: 64%;
   }
 
   .global-player__controls-layer {
@@ -1261,33 +1270,12 @@ a:hover {
     width: 100%;
     min-height: 34px;
     padding: 0 14px;
-    border-color: rgba(127, 45, 41, 0.78);
-    background: rgba(163, 58, 50, 0.035);
-    color: var(--editorial-red-deep);
     font-size: 8px;
     transform: none;
   }
 
   .global-player__toggle:hover {
-    border-color: var(--editorial-red-deep);
-    background: rgba(163, 58, 50, 0.1);
-    color: var(--editorial-red-deep);
     transform: translateY(-1px);
-  }
-
-  .global-player__toggle:focus-visible {
-    outline-color: rgba(127, 45, 41, 0.72);
-  }
-
-  .global-player__toggle[aria-pressed="true"] {
-    border-color: var(--editorial-red-deep);
-    background: rgba(163, 58, 50, 0.08);
-    color: var(--editorial-red-deep);
-  }
-
-  .global-player__toggle[aria-pressed="true"]:hover {
-    border-color: var(--editorial-red-deep);
-    background: rgba(163, 58, 50, 0.14);
   }
 
   .global-player__volume {
