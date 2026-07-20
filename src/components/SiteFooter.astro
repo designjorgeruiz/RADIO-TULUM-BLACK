@@ -9,11 +9,8 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
     <div class="footer-primary">
       <div class="footer-intro">
         <a href="/" class="brand footer-brand" aria-label="Radio Tulum home">
-          <img
-            src="/assets/radio-tulum-wordmark-footer.png"
-            alt="Radio Tulum Hear the Love"
-            class="brand-wordmark brand-wordmark--footer"
-          />
+          <span class="brand-wordmark brand-wordmark--footer" aria-hidden="true"></span>
+          <span class="sr-only">Radio Tulum Hear the Love</span>
         </a>
         <p class="footer-copy">
           {site.tagline}. A not-for-profit community radio and production house broadcasting from Tulum.
@@ -88,7 +85,7 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
 <style>
   .footer-modal-trigger {
     background: none;
-    border: 1px solid rgba(244, 237, 226, 0.26);
+    border: 1px solid rgba(241, 231, 217, 0.26);
     cursor: pointer;
     font-size: inherit;
     font-family: inherit;
@@ -101,8 +98,8 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
   }
 
   .footer-modal-trigger:hover {
-    color: var(--sand, #f4ede2);
-    border-color: rgba(244, 237, 226, 0.46);
-    background: rgba(244, 237, 226, 0.06);
+    color: var(--sand, #f1e7d9);
+    border-color: rgba(241, 231, 217, 0.46);
+    background: rgba(241, 231, 217, 0.06);
   }
 </style>

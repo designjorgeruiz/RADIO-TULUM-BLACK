@@ -11,23 +11,23 @@ import { libraryBooks } from '../data/site'
 // ─── Category palette ──────────────────────────────────────────────────────────
 
 const CAT_ACCENT: Record<string, string> = {
-  Philosophy:      '#7a8ccc',
-  Music:           '#c97b5a',
-  Ecology:         '#4e9460',
-  Literature:      '#c8813a',
-  Anthropology:    '#a87820',
-  'Art & Culture': '#c89818',
-  Consciousness:   '#8866cc',
+  Philosophy:      '#8b735b',
+  Music:           '#76513e',
+  Ecology:         '#6f6650',
+  Literature:      '#866448',
+  Anthropology:    '#806344',
+  'Art & Culture': '#967950',
+  Consciousness:   '#69564a',
 }
 
 const CAT_SPINE: Record<string, [string, string]> = {
-  Philosophy:      ['#16213e', '#1e2d5a'],
-  Music:           ['#2d0c1e', '#4a1530'],
-  Ecology:         ['#0d2b1a', '#194028'],
-  Literature:      ['#3a2010', '#5a3018'],
-  Anthropology:    ['#221408', '#342010'],
-  'Art & Culture': ['#0a0a0a', '#181818'],
-  Consciousness:   ['#12082e', '#1e0a42'],
+  Philosophy:      ['#211b16', '#3a3028'],
+  Music:           ['#261914', '#4e3529'],
+  Ecology:         ['#201e18', '#3f3a2f'],
+  Literature:      ['#271c14', '#4c3728'],
+  Anthropology:    ['#21170f', '#3d2c1d'],
+  'Art & Culture': ['#17130f', '#2b241e'],
+  Consciousness:   ['#211a17', '#3d302b'],
 }
 
 const ALL_CATS = [
@@ -65,8 +65,8 @@ function BookCard({
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
   const [hovered, setHovered] = useState(false)
-  const accent = CAT_ACCENT[book.category] ?? '#b8862a'
-  const [base, alt] = CAT_SPINE[book.category] ?? ['#1a1208', '#2a1810']
+  const accent = CAT_ACCENT[book.category] ?? '#806344'
+  const [base, alt] = CAT_SPINE[book.category] ?? ['#21170f', '#3d2c1d']
 
   return (
     <motion.article
@@ -99,8 +99,8 @@ function BookCard({
         animate={{
           y: hovered ? -7 : 0,
           boxShadow: hovered
-            ? `0 22px 52px rgba(28,26,23,0.2), 0 6px 14px rgba(28,26,23,0.1)`
-            : `0 5px 18px rgba(28,26,23,0.11), 0 2px 5px rgba(28,26,23,0.07)`,
+            ? `0 22px 52px rgba(33, 27, 22,0.2), 0 6px 14px rgba(33, 27, 22,0.1)`
+            : `0 5px 18px rgba(33, 27, 22,0.11), 0 2px 5px rgba(33, 27, 22,0.07)`,
         }}
         transition={{ type: 'spring', stiffness: 330, damping: 26 }}
         style={{
@@ -200,7 +200,7 @@ function BookCard({
           fontWeight: 600, lineHeight: 1.2, color: 'var(--ink)',
           margin: 0, letterSpacing: '0.01em',
           transition: 'color 0.18s',
-          ...(hovered ? { color: '#3a2010' } : {}),
+          ...(hovered ? { color: 'var(--brown-deep)' } : {}),
         }}>
           {book.title}
         </h3>
@@ -220,8 +220,8 @@ function BookCard({
 
 function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
   const [failed, setFailed] = useState(false)
-  const accent = CAT_ACCENT[book.category] ?? '#b8862a'
-  const [base] = CAT_SPINE[book.category] ?? ['#1a1208']
+  const accent = CAT_ACCENT[book.category] ?? '#806344'
+  const [base] = CAT_SPINE[book.category] ?? ['#21170f']
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -262,7 +262,7 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
           padding: '44px 36px 40px',
           maxWidth: 560, width: '100%',
           display: 'flex', gap: 32, alignItems: 'flex-start',
-          boxShadow: '0 40px 80px rgba(0,0,0,0.22), 0 8px 20px rgba(0,0,0,0.1)',
+          boxShadow: '0 40px 80px rgba(23, 19, 15,0.22), 0 8px 20px rgba(23, 19, 15,0.1)',
         }}
       >
         {/* Accent top strip */}
@@ -300,7 +300,7 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
           borderRadius: 2, overflow: 'hidden',
           background: `linear-gradient(155deg, ${base}, ${base}cc)`,
           borderTop: `3px solid ${accent}`,
-          boxShadow: '-4px 10px 30px rgba(28,26,23,0.2)',
+          boxShadow: '-4px 10px 30px rgba(33, 27, 22,0.2)',
         }}>
           {!failed ? (
             <img
