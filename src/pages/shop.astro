@@ -6,35 +6,50 @@ const staffPicks = [
   {
     number: "01",
     title: "Vinyls",
-    note: "Needle-down essentials",
+    type: "Records",
+    scope: "Curated selections",
+    status: "Catalog pending",
     image: assetPath("/assets/shop/radio-tulum-vinyls-card-2026-07.jpg"),
-    href: withBase("/vinyls")
+    href: withBase("/vinyls"),
+    action: "View catalog"
   },
   {
     number: "02",
     title: "Books",
-    note: "Ideas worth returning to",
+    type: "Library",
+    scope: "Editorial reads",
+    status: "Online",
     image: assetPath("/assets/shop/radio-tulum-books-card-2026-07.jpg"),
-    href: withBase("/library")
+    href: withBase("/library"),
+    action: "View library"
   },
   {
     number: "03",
     title: "Art editions",
-    note: "Images from the archive",
+    type: "Prints",
+    scope: "Archive-led",
+    status: "Limited runs",
     image: assetPath("/assets/shop/radio-tulum-art-editions-card-2026-07.jpg"),
-    href: withBase("/magazine")
+    href: withBase("/magazine"),
+    action: "View archive"
   },
   {
     number: "04",
     title: "Collectibles",
-    note: "Small objects, lasting signals",
-    image: assetPath("/assets/shop/radio-tulum-collectibles-card-2026-07.jpg")
+    type: "Objects",
+    scope: "Station pieces",
+    status: "By request",
+    image: assetPath("/assets/shop/radio-tulum-collectibles-card-2026-07.jpg"),
+    action: "Request"
   },
   {
     number: "05",
     title: "Stickers",
-    note: "Broadcast marks in miniature",
-    image: assetPath("/assets/shop/radio-tulum-stickers-card-2026-07.jpg")
+    type: "Station marks",
+    scope: "Small format",
+    status: "By request",
+    image: assetPath("/assets/shop/radio-tulum-stickers-card-2026-07.jpg"),
+    action: "Request"
   }
 ];
 ---
@@ -92,21 +107,9 @@ const staffPicks = [
             <h2 id="staff-picks-title">Staff Picks</h2>
           </div>
           <p>
-            Records we return to, books covered in notes, and editions chosen by the people behind
-            the Radio Tulum frequency.
+            Five object families in the Radio Tulum archive, kept simple for quick browsing.
           </p>
         </header>
-
-        <nav class="staff-picks__index" aria-label="Staff picks categories">
-          {
-            staffPicks.map((pick) => (
-              <a href={`#staff-${pick.number}`}>
-                <span>{pick.number}</span>
-                <strong>{pick.title}</strong>
-              </a>
-            ))
-          }
-        </nav>
 
         <div class="staff-picks__grid">
           {
@@ -119,10 +122,25 @@ const staffPicks = [
                         <img src={pick.image} alt="" loading="lazy" />
                       </figure>
                       <div class="staff-card__copy">
-                        <span class="staff-card__number">{pick.number}</span>
-                        <h3>{pick.title}</h3>
-                        <p>{pick.note}</p>
-                        <span class="staff-card__action">View selection <b aria-hidden="true">↗</b></span>
+                        <div class="staff-card__id">
+                          <span>{pick.number}</span>
+                          <strong>{pick.title}</strong>
+                        </div>
+                        <dl class="staff-card__specs">
+                          <div>
+                            <dt>Type</dt>
+                            <dd>{pick.type}</dd>
+                          </div>
+                          <div>
+                            <dt>Scope</dt>
+                            <dd>{pick.scope}</dd>
+                          </div>
+                          <div>
+                            <dt>Status</dt>
+                            <dd>{pick.status}</dd>
+                          </div>
+                        </dl>
+                        <span class="staff-card__action">{pick.action} <b aria-hidden="true">↗</b></span>
                       </div>
                     </a>
                   ) : (
@@ -131,10 +149,25 @@ const staffPicks = [
                         <img src={pick.image} alt="" loading="lazy" />
                       </span>
                       <span class="staff-card__copy">
-                        <span class="staff-card__number">{pick.number}</span>
-                        <strong>{pick.title}</strong>
-                        <small>{pick.note}</small>
-                        <span class="staff-card__action">Request selection <b aria-hidden="true">↗</b></span>
+                        <span class="staff-card__id">
+                          <span>{pick.number}</span>
+                          <strong>{pick.title}</strong>
+                        </span>
+                        <span class="staff-card__specs">
+                          <span>
+                            <small>Type</small>
+                            <b>{pick.type}</b>
+                          </span>
+                          <span>
+                            <small>Scope</small>
+                            <b>{pick.scope}</b>
+                          </span>
+                          <span>
+                            <small>Status</small>
+                            <b>{pick.status}</b>
+                          </span>
+                        </span>
+                        <span class="staff-card__action">{pick.action} <b aria-hidden="true">↗</b></span>
                       </span>
                     </button>
                   )
@@ -347,62 +380,18 @@ const staffPicks = [
   }
 
   .staff-picks {
-    padding: 112px 28px 124px;
+    padding: 96px 28px 112px;
     background: #e7dccb;
     border-top: 1px solid var(--shop-line);
     border-bottom: 1px solid var(--shop-line);
     scroll-margin-top: 154px;
   }
 
-  .staff-picks__index {
-    margin: 38px 0 50px;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-top: 1px solid var(--shop-line);
-    border-bottom: 1px solid var(--shop-line);
-  }
-
-  .staff-picks__index a {
-    min-height: 66px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-    border-right: 1px solid var(--shop-line);
-    color: var(--shop-brown);
-  }
-
-  .staff-picks__index a:last-child {
-    border-right: 0;
-  }
-
-  .staff-picks__index span,
-  .staff-card__number {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.13em;
-    color: var(--shop-red);
-  }
-
-  .staff-picks__index strong {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .staff-picks__index a:hover {
-    background: rgba(251, 247, 240, 0.5);
-    color: var(--shop-red);
-  }
-
   .staff-picks__grid {
+    margin-top: 44px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
   }
 
   .staff-card {
@@ -425,7 +414,7 @@ const staffPicks = [
   }
 
   .staff-card__media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1.08;
     display: block;
     overflow: hidden;
     background: var(--shop-cream);
@@ -446,34 +435,78 @@ const staffPicks = [
   }
 
   .staff-card__copy {
-    min-height: 178px;
-    padding: 16px 0 0;
+    padding: 13px 0 0;
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--shop-brown);
+    gap: 12px;
   }
 
-  .staff-card h3,
-  .staff-card__copy > strong {
-    margin: 9px 0 5px;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 28px;
-    font-weight: 500;
+  .staff-card__id {
+    min-height: 28px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--shop-line);
+    font-family: "IBM Plex Mono", monospace;
     line-height: 1;
-    letter-spacing: 0;
   }
 
-  .staff-card p,
-  .staff-card__copy > small {
+  .staff-card__id span {
+    color: var(--shop-red);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+  }
+
+  .staff-card__id strong {
+    color: var(--shop-brown);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .staff-card__specs {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+  }
+
+  .staff-card__specs div,
+  .staff-card__specs > span {
+    min-height: 22px;
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .staff-card__specs dt,
+  .staff-card__specs small {
+    color: var(--shop-brown-soft);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .staff-card__specs dd,
+  .staff-card__specs b {
+    margin: 0;
+    color: var(--shop-brown);
     font-family: "Montserrat", sans-serif;
     font-size: 10px;
-    line-height: 1.5;
-    color: var(--shop-brown-soft);
+    font-weight: 500;
+    line-height: 1.35;
   }
 
   .staff-card__action {
     margin-top: auto;
-    padding-top: 18px;
+    padding-top: 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -598,25 +631,6 @@ const staffPicks = [
       font-size: 48px;
     }
 
-    .staff-picks__index {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      overflow: visible;
-    }
-
-    .staff-picks__index a {
-      min-width: 0;
-      border-bottom: 1px solid var(--shop-line);
-    }
-
-    .staff-picks__index a:nth-child(3n) {
-      border-right: 0;
-    }
-
-    .staff-picks__index a:nth-last-child(-n + 2) {
-      border-bottom: 0;
-    }
-
     .staff-picks__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -671,27 +685,6 @@ const staffPicks = [
     .staff-picks__grid {
       grid-template-columns: 1fr;
       gap: 44px;
-    }
-
-    .staff-picks__index {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .staff-picks__index a:nth-child(3n) {
-      border-right: 1px solid var(--shop-line);
-    }
-
-    .staff-picks__index a:nth-child(2n),
-    .staff-picks__index a:last-child {
-      border-right: 0;
-    }
-
-    .staff-picks__index a:nth-last-child(-n + 2) {
-      border-bottom: 1px solid var(--shop-line);
-    }
-
-    .staff-picks__index a:last-child {
-      border-bottom: 0;
     }
 
     .staff-card__media {
