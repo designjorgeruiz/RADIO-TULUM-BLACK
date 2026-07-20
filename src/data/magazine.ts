@@ -50,14 +50,14 @@ const bohemeJpgs = [
   "21","22","23","25","26","27","28","29","30","31",
   "32","33","34","35","37","38","39","41","42","43",
   "44","45","47","48","49","50","51",
-].map((n) => ({ src: `${BOHEME}/boheme-${n}.jpg` }));
+].map((n) => ({ src: `${BOHEME}/boheme-${n}.webp` }));
 
 const bohemeMotion = ["52", "53", "54", "55", "57", "59", "61"].map((n) => ({
-  src: `${BOHEME}/boheme-${n}.gif`,
+  src: `${BOHEME}/boheme-${n}.webp`,
 }));
 
 const bohemeLate = ["56", "58", "60", "62", "64", "65", "66", "68", "69"].map(
-  (n) => ({ src: `${BOHEME}/boheme-${n}.jpg` })
+  (n) => ({ src: `${BOHEME}/boheme-${n}.webp` })
 );
 
 // ── Show artwork ─────────────────────────────────────────────
@@ -296,7 +296,7 @@ export const articles: Article[] = [
       es: "Una noche de 2017, la frecuencia salió del estudio y tomó la selva. Un registro visual de Bohème — el encuentro que definió el espíritu temprano de Radio Tulum.",
     },
     date: "2017",
-    hero: `${BOHEME}/boheme-01.jpg`,
+    hero: `${BOHEME}/boheme-01.webp`,
     blocks: [
       {
         type: "text",
@@ -338,7 +338,7 @@ export const articles: Article[] = [
       es: "El guitarrista de Porno for Pyros en una fiesta de pre-apertura, house de Brooklyn en Bohème y la mejor fiesta callejera del año — el primer diciembre de la estación, contado con sus propias notas de eventos.",
     },
     date: "December 2016",
-    hero: `${BOHEME}/boheme-03.jpg`,
+    hero: `${BOHEME}/boheme-03.webp`,
     blocks: [
       {
         type: "text",
