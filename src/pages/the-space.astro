@@ -557,6 +557,10 @@ const facts = [
       font-size: 15px;
     }
 
+    .space-index-cta .cta-row {
+      justify-content: center;
+    }
+
     /* ═══ Private events ═══ */
     .space-events {
       position: relative;
@@ -850,7 +854,12 @@ const facts = [
       .space-num { font-size: 34px; }
       .space-addons-grid { grid-template-columns: 1fr; }
       .space-services-cards { grid-template-columns: repeat(2, 1fr); }
-      .space-index-cta { flex-direction: column; align-items: flex-start; }
+      .space-index-cta {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .space-index-cta p { margin-inline: auto; }
     }
 
     @media (max-width: 600px) {
