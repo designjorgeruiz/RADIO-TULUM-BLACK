@@ -5,69 +5,72 @@ import { assetPath } from "../utils/paths";
 
 <aside class="global-player" data-global-player transition:persist="global-player">
   <div class="global-player__inner">
-    <div class="global-player__artifact">
-      <img
-        class="global-player__artifact-image"
-        src={assetPath("/assets/live-player-frame.png")}
-        alt=""
-        aria-hidden="true"
-      />
-      <div class="global-player__artifact-content">
-        <div class="global-player__control-cluster">
-          <div class="global-player__signal" aria-hidden="true">
-            <span class="global-player__signal-ring"></span>
-            <span class="global-player__signal-ring"></span>
-            <span class="global-player__signal-ring"></span>
-            <span class="global-player__signal-ring"></span>
-            <span class="global-player__signal-core"></span>
-          </div>
-          <span class="sr-only" data-player-status aria-live="polite">Ready to play.</span>
-        </div>
-
-        <div class="global-player__display">
-          <div class="global-player__now-playing">
-            <div class="global-player__marquee" data-track-marquee>
-              <span data-track-label aria-hidden="true">Loading current track...</span>
+    <div class="global-player__shell">
+      <div class="global-player__glass" aria-hidden="true"></div>
+      <div class="global-player__artifact">
+        <img
+          class="global-player__artifact-image"
+          src={assetPath("/assets/live-player-frame.png")}
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="global-player__artifact-content">
+          <div class="global-player__control-cluster">
+            <div class="global-player__signal" aria-hidden="true">
+              <span class="global-player__signal-ring"></span>
+              <span class="global-player__signal-ring"></span>
+              <span class="global-player__signal-ring"></span>
+              <span class="global-player__signal-ring"></span>
+              <span class="global-player__signal-core"></span>
             </div>
+            <span class="sr-only" data-player-status aria-live="polite">Ready to play.</span>
           </div>
-          <div class="global-player__tagline" data-player-tagline>
-            You're listening Radio Tulum
+
+          <div class="global-player__display">
+            <div class="global-player__now-playing">
+              <div class="global-player__marquee" data-track-marquee>
+                <span data-track-label aria-hidden="true">Loading current track...</span>
+              </div>
+            </div>
+            <div class="global-player__tagline" data-player-tagline>
+              You're listening Radio Tulum
+            </div>
+            <span class="sr-only" data-player-announcement aria-live="polite"></span>
           </div>
-          <span class="sr-only" data-player-announcement aria-live="polite"></span>
+
+          <span class="global-player__eyebrow">
+            <span class="global-player__live-dot" aria-hidden="true"></span>
+            <span class="global-player__eyebrow-label">On air</span>
+          </span>
         </div>
-
-        <span class="global-player__eyebrow">
-          <span class="global-player__live-dot" aria-hidden="true"></span>
-          <span class="global-player__eyebrow-label">On air</span>
-        </span>
       </div>
-    </div>
 
-    <div class="global-player__controls-layer" role="group" aria-label="Live player controls">
-      <div class="global-player__control-actions">
-        <button
-          type="button"
-          class="global-player__toggle"
-          data-player-toggle
-          aria-controls="radio-player-audio"
-          aria-pressed="false"
-          aria-label="Play Radio Tulum live"
-        >
-          <span class="global-player__toggle-text" data-player-toggle-label>Play</span>
-        </button>
-        <label class="global-player__volume">
-          <span class="global-player__volume-label" aria-hidden="true">Volume</span>
-          <span class="sr-only">Volume</span>
-          <input
-            data-player-volume
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value="0.82"
-            aria-label="Radio Tulum volume"
-          />
-        </label>
+      <div class="global-player__controls-layer" role="group" aria-label="Live player controls">
+        <div class="global-player__control-actions">
+          <button
+            type="button"
+            class="global-player__toggle"
+            data-player-toggle
+            aria-controls="radio-player-audio"
+            aria-pressed="false"
+            aria-label="Play Radio Tulum live"
+          >
+            <span class="global-player__toggle-text" data-player-toggle-label>Play</span>
+          </button>
+          <label class="global-player__volume">
+            <span class="global-player__volume-label" aria-hidden="true">Volume</span>
+            <span class="sr-only">Volume</span>
+            <input
+              data-player-volume
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.82"
+              aria-label="Radio Tulum volume"
+            />
+          </label>
+        </div>
       </div>
     </div>
   </div>

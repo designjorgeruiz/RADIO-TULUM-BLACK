@@ -8,6 +8,7 @@
   --sand: #f1e7d9;
   --sand-muted: #e9dcc9;
   --sand-deep: #ddcbb2;
+  --nav-surface: rgba(241, 231, 217, 0.96);
   --brown: #76513e;
   --brown-deep: #4e3529;
   --brass: #806344;
@@ -77,8 +78,15 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(241, 231, 217, 0.94);
-  backdrop-filter: blur(10px);
+  border-bottom: 0;
+  overflow: visible;
+}
+
+.nav-bar {
+  width: 100%;
+  background: var(--nav-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -135,12 +143,23 @@ a:hover {
 }
 
 .header-player {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 0;
+  right: 0;
   width: 100%;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding-top: 4px;
+  background: linear-gradient(180deg, var(--nav-surface) 0%, rgba(241, 231, 217, 0.74) 42%, rgba(241, 231, 217, 0) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 0;
+  border-bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.header-player :global(.global-player) {
+  pointer-events: auto;
 }
 
 .nav-links {
@@ -614,8 +633,16 @@ a:hover {
   position: relative;
   max-width: 740px;
   margin: 0 auto;
-  padding: 4px var(--player-gutter) 5px;
+  padding: 1px var(--player-gutter) 5px;
   width: 100%;
+}
+
+.global-player__shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8.85 / 1;
+  container-type: inline-size;
+  isolation: isolate;
 }
 
 .global-player__artifact {
@@ -631,17 +658,45 @@ a:hover {
   --player-brass-deep: var(--brown-deep);
   --player-on-air-red: var(--editorial-red);
   position: relative;
+  z-index: 1;
   width: 100%;
-  aspect-ratio: 8.85 / 1;
+  height: 100%;
   overflow: hidden;
-  isolation: isolate;
-  container-type: inline-size;
-  filter: drop-shadow(0 5px 8px rgba(23, 19, 15, 0.3));
+}
+
+.global-player__glass {
+  position: absolute;
+  z-index: 0;
+  inset: 5.25% 1.35%;
+  border-radius: 999px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06) 42%, rgba(118, 81, 62, 0.05) 100%),
+    var(--nav-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    0 10px 24px rgba(23, 19, 15, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 10px 18px rgba(255, 255, 255, 0.12),
+    inset 0 -8px 14px rgba(74, 52, 36, 0.08);
+  pointer-events: none;
+}
+
+.global-player__glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.18), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0));
+  pointer-events: none;
 }
 
 .global-player__artifact-image {
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   top: 50%;
   left: 50%;
   width: auto;
@@ -655,6 +710,7 @@ a:hover {
 .global-player__artifact-content {
   position: absolute;
   inset: 0;
+  z-index: 2;
 }
 
 .global-player__control-cluster {
@@ -674,9 +730,12 @@ a:hover {
   font-size: clamp(5px, 0.95cqw, 7px);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--editorial-red-deep);
+  color: #7d2621;
   font-weight: 800;
   white-space: nowrap;
+  text-shadow:
+    0 1px 0 rgba(255, 250, 244, 0.82),
+    0 0 8px rgba(255, 250, 244, 0.22);
 }
 
 .global-player__live-dot {
@@ -694,13 +753,16 @@ a:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: rgba(53, 39, 24, 0.52);
+  color: rgba(34, 23, 14, 0.92);
   font-size: clamp(4.5px, 0.8cqw, 6px);
   line-height: 1;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
   text-align: center;
+  text-shadow:
+    0 1px 0 rgba(255, 251, 246, 0.9),
+    0 0 8px rgba(255, 251, 246, 0.18);
   transition:
     opacity 0.18s ease,
     transform 0.18s ease;
@@ -733,10 +795,12 @@ a:hover {
   line-height: 1.2;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #30261b;
-  font-weight: 500;
+  color: #1a120b;
+  font-weight: 700;
   text-align: center;
-  text-shadow: 0 1px 0 rgba(248, 241, 231, 0.3);
+  text-shadow:
+    0 1px 0 rgba(255, 250, 244, 0.92),
+    0 0 10px rgba(255, 250, 244, 0.28);
 }
 
 .global-player__marquee {
@@ -867,10 +931,7 @@ a:hover {
   --player-brass-deep: var(--brown-deep);
   position: absolute;
   z-index: 2;
-  top: 4px;
-  right: var(--player-gutter);
-  left: var(--player-gutter);
-  aspect-ratio: 8.85 / 1;
+  inset: 0;
   container-type: inline-size;
   pointer-events: none;
 }
@@ -1247,8 +1308,8 @@ a:hover {
     min-height: 48px;
     margin: 4px calc(var(--player-gutter) * -1) -5px;
     aspect-ratio: auto;
-    border-top: 1px solid var(--line);
-    background: rgba(241, 231, 217, 0.62);
+    border-top: 0;
+    background: transparent;
     container-type: normal;
     pointer-events: auto;
   }

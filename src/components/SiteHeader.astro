@@ -20,44 +20,46 @@ const isActive = (href: string) => {
 ---
 
 <header class="site-header">
-  <div class="nav-wrap">
-    <a href={withBase("/")} class="brand" aria-label="Radio Tulum home">
-      <span class="brand-wordmark brand-wordmark--header" aria-hidden="true"></span>
-      <span class="sr-only">Radio Tulum Hear the Love</span>
-    </a>
-    <button
-      class="nav-toggle"
-      aria-label="Toggle menu"
-      onclick="document.getElementById('navlinks')?.classList.toggle('open')"
-    >
-      ☰
-    </button>
-    <ul class="nav-links" id="navlinks">
-      {
-        site.nav.map((item) =>
-          item.modal ? (
-            <li>
-              <button class="nav-modal-trigger" data-open-modal={item.modal}>
-                {item.label}
-              </button>
-            </li>
-          ) : (
-            <li>
-              <a
-                href={withBase(item.href)}
-                class={isActive(item.href ?? "") ? "active" : undefined}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noopener" : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
+  <div class="nav-bar">
+    <div class="nav-wrap">
+      <a href={withBase("/")} class="brand" aria-label="Radio Tulum home">
+        <span class="brand-wordmark brand-wordmark--header" aria-hidden="true"></span>
+        <span class="sr-only">Radio Tulum Hear the Love</span>
+      </a>
+      <button
+        class="nav-toggle"
+        aria-label="Toggle menu"
+        onclick="document.getElementById('navlinks')?.classList.toggle('open')"
+      >
+        ☰
+      </button>
+      <ul class="nav-links" id="navlinks">
+        {
+          site.nav.map((item) =>
+            item.modal ? (
+              <li>
+                <button class="nav-modal-trigger" data-open-modal={item.modal}>
+                  {item.label}
+                </button>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={withBase(item.href)}
+                  class={isActive(item.href ?? "") ? "active" : undefined}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            )
           )
-        )
-      }
-    </ul>
+        }
+      </ul>
+    </div>
   </div>
-  <div class="header-player">
+  <div class="header-player" id="listen">
     <GlobalPlayer />
   </div>
 </header>
