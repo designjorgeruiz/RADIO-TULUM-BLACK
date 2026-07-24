@@ -33,7 +33,7 @@ export const site = {
   },
   nav: [
     { href: "/", label: "Home" },
-    { href: "/radio-shows", label: "Radio Shows" },
+    { href: "/radio-shows", label: "Shows" },
     { href: "/the-space", label: "The Space" },
     { href: "/listening-room", label: "The Listening Room" },
     { href: "/shop", label: "Shop" },

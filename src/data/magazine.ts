@@ -18,9 +18,9 @@ export type Block =
   | { type: "video"; src: string; poster?: string; caption?: Bi }
   | { type: "youtube"; id: string; caption?: Bi };
 
-export type SectionKey = "season" | "events" | "archive" | "design" | "food";
+export type SectionKey = "artists" | "season" | "events" | "archive" | "design" | "food";
 
-export type Article = {
+type ArticleBase = {
   slug: string;
   number: string; // editorial index, e.g. "01"
   section: SectionKey;
@@ -30,11 +30,90 @@ export type Article = {
   date: string; // display date, e.g. "Summer 2017"
   hero: string;
   heroPosition?: string; // css background-position override
+  cardImageNote?: Bi;
   featured?: boolean;
+};
+
+export type ArtistProfile = {
+  name: string;
+  portraitCredit: string;
+  role: Bi;
+  location: Bi;
+  introduction: Bi;
+  facts: { label: Bi; value: Bi }[];
+  origins: {
+    title: Bi;
+    body: Bi;
+    image: string;
+    imageAlt: Bi;
+  };
+  timeline: {
+    marker: string;
+    title: Bi;
+    body: Bi;
+  }[];
+  quote: Bi;
+  quoteCredit: string;
+  vocabulary: {
+    title: Bi;
+    body: Bi;
+  }[];
+  works: {
+    year: string;
+    title: string;
+    type: Bi;
+    href?: string;
+    radioTulum?: boolean;
+  }[];
+  collaborations: {
+    name: string;
+    note: Bi;
+  }[];
+  film: {
+    title: string;
+    body: Bi;
+    credits: Bi;
+    vimeoId?: string;
+    youtubeId?: string;
+  };
+  live: {
+    title: Bi;
+    date: string;
+    isoDate?: string;
+    venue: string;
+    format: Bi;
+    caption: Bi;
+    body: Bi;
+    archiveNote: Bi;
+    audioUrl: string;
+    videoUrl: string;
+    videoPosterUrl: string;
+  };
+  currentDirection: Bi;
+  links: {
+    label: string;
+    href: string;
+  }[];
+  sources: {
+    label: string;
+    href: string;
+  }[];
+};
+
+export type ArchiveArticle = ArticleBase & {
+  format?: "archive";
   blocks: Block[];
 };
 
+export type ArtistArticle = ArticleBase & {
+  format: "artist-profile";
+  profile: ArtistProfile;
+};
+
+export type Article = ArchiveArticle | ArtistArticle;
+
 export const sections: { key: SectionKey; label: Bi }[] = [
+  { key: "artists", label: { en: "Artist Features", es: "Perfiles de artistas" } },
   { key: "season", label: { en: "The Season", es: "La temporada" } },
   { key: "events", label: { en: "Events", es: "Eventos" } },
   { key: "archive", label: { en: "From the Archive", es: "Del archivo" } },
@@ -63,12 +142,587 @@ const bohemeLate = ["56", "58", "60", "62", "64", "65", "66", "68", "69"].map(
 // ── Show artwork ─────────────────────────────────────────────
 const ART = assetPath("/assets/source-site/uploads/8/1/1/6/81161752");
 const art = (name: string) => `${ART}/${name}.webp`;
+const CAMILO = assetPath("/assets/magazine/camilo-nu");
+const NACHO = assetPath("/assets/magazine/nacho-arimany");
 
 // ── Google Drive-hosted media (link-shared, served via CDN) ──
 const g = (id: string, w = 1600) =>
   `https://lh3.googleusercontent.com/d/${id}=w${w}`;
 
 export const articles: Article[] = [
+  {
+    slug: "camilo-nu",
+    number: "A01",
+    section: "artists",
+    category: { en: "Artist Feature", es: "Perfil de artista" },
+    title: { en: "Camilo Nu", es: "Camilo Nu" },
+    dek: {
+      en: "A guitar becomes a compass: flamenco, son jarocho, North African rhythm and electronic pulse meet in the work of a musician shaped by movement.",
+      es: "Una guitarra se convierte en brújula: flamenco, son jarocho, ritmo norteafricano y pulso electrónico convergen en la obra de un músico formado por el movimiento.",
+    },
+    date: "Radio Tulum Archive",
+    hero: `${CAMILO}/camilo-nu-portrait.jpg`,
+    heroPosition: "center 38%",
+    format: "artist-profile",
+    profile: {
+      name: "Camilo Nu",
+      portraitCredit: "Image via Scorpios artist profile",
+      role: {
+        en: "Guitarist, multi-instrumentalist and producer",
+        es: "Guitarrista, multiinstrumentista y productor",
+      },
+      location: {
+        en: "Afro-Mexican artist · Mexico City born · Tulum frequency",
+        es: "Artista afromexicano · Nacido en Ciudad de México · Frecuencia Tulum",
+      },
+      introduction: {
+        en: "Camilo Nu makes music as a form of passage. Flamenco guitar sits at the centre, but the borders remain open: cello, oud, percussion, son jarocho and electronic production enter the same conversation. The result is less a fusion than a personal geography.",
+        es: "Camilo Nu hace música como una forma de tránsito. La guitarra flamenca ocupa el centro, pero las fronteras permanecen abiertas: violonchelo, oud, percusión, son jarocho y producción electrónica entran en una misma conversación. El resultado es menos una fusión que una geografía personal.",
+      },
+      facts: [
+        {
+          label: { en: "Practice", es: "Práctica" },
+          value: { en: "Live looping · acoustic and electronic composition", es: "Live looping · composición acústica y electrónica" },
+        },
+        {
+          label: { en: "Instruments", es: "Instrumentos" },
+          value: { en: "Flamenco guitar · cello · oud · percussion", es: "Guitarra flamenca · violonchelo · oud · percusión" },
+        },
+        {
+          label: { en: "Sound", es: "Sonido" },
+          value: { en: "Flamenco · son jarocho · gnawa · deep electronics", es: "Flamenco · son jarocho · gnawa · electrónica profunda" },
+        },
+      ],
+      origins: {
+        title: { en: "Before the guitar became a compass", es: "Antes de que la guitarra fuera una brújula" },
+        body: {
+          en: "Camilo studied cello at the Escuela Autónoma de Música and joined the cultural youth symphony led through Ollin Yoliztli. At fourteen he was already developing the orchestral ear that would remain beneath his later work. Discovering a Paco de Lucía record began a twelve-year dedication to flamenco; travel through Spain and Morocco then expanded the vocabulary through percussion and the oud. Those encounters established a method that still defines his work: listening first, then allowing traditions to speak to one another.",
+          es: "Camilo estudió violonchelo en la Escuela Autónoma de Música y se integró a la sinfónica juvenil cultural vinculada con Ollin Yoliztli. A los catorce años ya desarrollaba el oído orquestal que permanecería debajo de su obra posterior. El descubrimiento de un disco de Paco de Lucía inició una dedicación de doce años al flamenco; los viajes por España y Marruecos ampliaron después el vocabulario mediante la percusión y el oud. Esos encuentros establecieron un método que aún define su trabajo: escuchar primero y permitir después que las tradiciones dialoguen.",
+        },
+        image: `${CAMILO}/camilo-nu-avatar.jpg`,
+        imageAlt: { en: "Portrait of Camilo Nu", es: "Retrato de Camilo Nu" },
+      },
+      timeline: [
+        {
+          marker: "14",
+          title: { en: "The orchestral ear", es: "El oído orquestal" },
+          body: {
+            en: "Cello in the Youth Symphony Orchestra of Mexico City introduces arrangement, tension and collective listening.",
+            es: "El violonchelo en la Orquesta Sinfónica Juvenil de la Ciudad de México introduce el arreglo, la tensión y la escucha colectiva.",
+          },
+        },
+        {
+          marker: "Journey",
+          title: { en: "South and east", es: "Hacia el sur y el este" },
+          body: {
+            en: "Twelve years of flamenco study lead into Southern Spain and North Africa, opening a path through Andalusian, Berber, gnawa and Sufi traditions.",
+            es: "Doce años de estudio del flamenco conducen al sur de España y el norte de África, abriendo un recorrido por tradiciones andalusíes, bereberes, gnawa y sufíes.",
+          },
+        },
+        {
+          marker: "2016 / 22",
+          title: { en: "The Third Root", es: "La Tercera Raíz" },
+          body: {
+            en: "A documentary journey traces the Spanish and African roots present in son jarocho and in Camilo's own musical identity.",
+            es: "Un viaje documental rastrea las raíces españolas y africanas presentes en el son jarocho y en la propia identidad musical de Camilo.",
+          },
+        },
+        {
+          marker: "2018 / 21",
+          title: { en: "The live instrument expands", es: "El instrumento en vivo se expande" },
+          body: {
+            en: "Live recordings move between concert electronics and the oud, preserving improvisation as the centre of the work.",
+            es: "Las grabaciones en vivo transitan entre electrónica de concierto y oud, conservando la improvisación como centro de la obra.",
+          },
+        },
+        {
+          marker: "2023",
+          title: { en: "Inner Circle", es: "Inner Circle" },
+          body: {
+            en: "Camilo Nu returns live to the Radio Tulum space for an Inner Circle session with Adi Dassler.",
+            es: "Camilo Nu regresa en vivo al espacio de Radio Tulum para una sesión Inner Circle junto a Adi Dassler.",
+          },
+        },
+        {
+          marker: "2024 / 25",
+          title: { en: "The catalog opens outward", es: "El catálogo se abre" },
+          body: {
+            en: "Recordings with Jorge Pardo, Donnie Clark, Mamselle Ruiz and Lara Wong move from flamenco and world music toward jazz and electronic territory.",
+            es: "Grabaciones con Jorge Pardo, Donnie Clark, Mamselle Ruiz y Lara Wong transitan del flamenco y la música del mundo hacia territorios de jazz y electrónica.",
+          },
+        },
+      ],
+      quote: {
+        en: "I don't define myself as a jazz musician or as a flamenco guitarist, but rather as an expresser.",
+        es: "No me defino como músico de jazz ni como guitarrista flamenco, sino como alguien que expresa.",
+      },
+      quoteCredit: "Camilo Nu",
+      vocabulary: [
+        {
+          title: { en: "Flamenco as structure", es: "Flamenco como estructura" },
+          body: {
+            en: "The guitar supplies discipline, attack and silence: a framework strong enough to hold every later encounter.",
+            es: "La guitarra aporta disciplina, ataque y silencio: una estructura suficientemente sólida para contener cada encuentro posterior.",
+          },
+        },
+        {
+          title: { en: "Tradition as movement", es: "Tradición como movimiento" },
+          body: {
+            en: "Son jarocho, gnawa and North African modes are approached through collaboration and fieldwork rather than ornament.",
+            es: "El son jarocho, el gnawa y los modos norteafricanos se abordan mediante colaboración y trabajo de campo, no como ornamento.",
+          },
+        },
+        {
+          title: { en: "Electronics as space", es: "Electrónica como espacio" },
+          body: {
+            en: "Loops, beats and synthesis extend the acoustic gesture without erasing the hand that produced it.",
+            es: "Loops, beats y síntesis extienden el gesto acústico sin borrar la mano que lo produjo.",
+          },
+        },
+      ],
+      works: [
+        {
+          year: "2016",
+          title: "The Third Root",
+          type: { en: "Documentary · co-director, producer and composer", es: "Documental · codirector, productor y compositor" },
+          href: "https://vimeo.com/703832641",
+        },
+        {
+          year: "2022",
+          title: "Caleo · Requiem (A Paco de Lucía) · Yemaya Quilare",
+          type: { en: "Singles · flamenco and world music", es: "Sencillos · flamenco y músicas del mundo" },
+        },
+        {
+          year: "2023",
+          title: "Old Sessions",
+          type: { en: "Album · Nomada Music", es: "Álbum · Nomada Music" },
+          href: "https://open.spotify.com/artist/36AJbxjFBx88VwaU1byJMw",
+        },
+        {
+          year: "2023",
+          title: "Noches de Madrid",
+          type: { en: "Single · with Jorge Pardo", es: "Sencillo · con Jorge Pardo" },
+        },
+        {
+          year: "2024",
+          title: "Lea",
+          type: { en: "Single · with Jorge Pardo and Donnie Clark", es: "Sencillo · con Jorge Pardo y Donnie Clark" },
+        },
+        {
+          year: "2024",
+          title: "Llorona",
+          type: { en: "Single · with Mamselle Ruiz", es: "Sencillo · con Mamselle Ruiz" },
+        },
+        {
+          year: "2025",
+          title: "Delirio · Gaza",
+          type: { en: "Singles · jazz and electronic", es: "Sencillos · jazz y electrónica" },
+        },
+        {
+          year: "Archive",
+          title: "Camilo Nu Live Set · Habitas Concert Series",
+          type: { en: "Official live recording", es: "Grabación oficial en vivo" },
+          href: "https://soundcloud.com/camilonu/camilo-nu-live-set-habitas-tulum",
+        },
+        {
+          year: "2023",
+          title: "Inner Circle · Radio Tulum",
+          type: { en: "Live session with Adi Dassler", es: "Sesión en vivo con Adi Dassler" },
+          href: "https://api.radiotulum.com/media/camillo-nu-full-concert-nacho-arimany-show.mp4",
+          radioTulum: true,
+        },
+      ],
+      collaborations: [
+        {
+          name: "Jorge Pardo",
+          note: { en: "Flamenco and jazz · Lea, Noches de Madrid", es: "Flamenco y jazz · Lea, Noches de Madrid" },
+        },
+        {
+          name: "Donnie Clark",
+          note: { en: "Featured on Lea", es: "Participación en Lea" },
+        },
+        {
+          name: "Mamselle Ruiz",
+          note: { en: "Voice on Llorona", es: "Voz en Llorona" },
+        },
+        {
+          name: "Lara Wong",
+          note: { en: "Collaboration on Delirio", es: "Colaboración en Delirio" },
+        },
+        {
+          name: "Laura Mateo",
+          note: { en: "Flamenxico · Mexican songs through flamenco forms", es: "Flamenxico · canciones mexicanas desde formas flamencas" },
+        },
+      ],
+      film: {
+        title: "The Third Root",
+        body: {
+          en: "The film follows Camilo through Mexico, Southern Spain and North Africa in search of the musical relationships held inside son jarocho — and the fragmented African heritage that makes that search personal. Performance becomes research; collaboration becomes the evidence. The project received the Latino Public Broadcasting Open Call Award.",
+          es: "La película acompaña a Camilo por México, el sur de España y el norte de África en busca de las relaciones musicales contenidas en el son jarocho y de la herencia africana fragmentada que vuelve personal esa búsqueda. La interpretación se convierte en investigación; la colaboración, en evidencia. El proyecto recibió el premio Open Call de Latino Public Broadcasting.",
+        },
+        credits: {
+          en: "Producer · co-director · cinematographer · editor · music director · protagonist",
+          es: "Productor · codirector · director de fotografía · editor · director musical · protagonista",
+        },
+        vimeoId: "98789607",
+      },
+      live: {
+        title: { en: "Live at Radio Tulum", es: "En vivo en Radio Tulum" },
+        date: "15.03.2023",
+        isoDate: "2023-03-15",
+        venue: "Radio Tulum · Tulum, México",
+        format: {
+          en: "Inner Circle · Camilo Nu live + Adi Dassler",
+          es: "Inner Circle · Camilo Nu en vivo + Adi Dassler",
+        },
+        caption: {
+          en: "Full concert · Nacho Arimany show",
+          es: "Concierto completo · show de Nacho Arimany",
+        },
+        body: {
+          en: "The Radio Tulum room offered the natural setting for Camilo's language: close listening, live construction and a line between acoustic memory and electronic present. The session belongs to the station's living archive — less a concert document than a moment when the frequency and the artist occupied the same space.",
+          es: "La sala de Radio Tulum ofreció el entorno natural para el lenguaje de Camilo: escucha cercana, construcción en vivo y una línea entre memoria acústica y presente electrónico. La sesión pertenece al archivo vivo de la estación: menos un documento de concierto que un momento en el que la frecuencia y el artista ocuparon el mismo espacio.",
+        },
+        archiveNote: {
+          en: "Session photography, recording credits and set list are pending archive digitization. The player below presents companion listening from Camilo's official archive.",
+          es: "Las fotografías de sesión, los créditos de grabación y el setlist están pendientes de digitalización. El reproductor presenta una escucha complementaria del archivo oficial de Camilo.",
+        },
+        audioUrl: "https://soundcloud.com/camilonu/camilo-nu-live-set-habitas-tulum",
+        videoUrl: "https://api.radiotulum.com/media/camillo-nu-full-concert-nacho-arimany-show.mp4",
+        videoPosterUrl: "https://api.radiotulum.com/media/camillo-nu-full-concert-nacho-arimany-show-poster.jpg",
+      },
+      currentDirection: {
+        en: "Camilo's work continues to resist a single category. Old Sessions and the releases that followed move between acoustic flamenco, jazz collaboration and electronic production. The direction is visible in the method itself: musical heritage carried into contemporary space, local memory connected to long routes across the Mediterranean and Atlantic, and performance treated as a place where identity can remain in motion.",
+        es: "La obra de Camilo continúa resistiendo una sola categoría. Old Sessions y los lanzamientos posteriores transitan entre flamenco acústico, colaboración jazzística y producción electrónica. La dirección es visible en el método mismo: patrimonio musical llevado al espacio contemporáneo, memoria local conectada con largas rutas por el Mediterráneo y el Atlántico, e interpretación entendida como un lugar donde la identidad puede permanecer en movimiento.",
+      },
+      links: [
+        { label: "SoundCloud", href: "https://soundcloud.com/camilonu" },
+        { label: "Spotify", href: "https://open.spotify.com/artist/36AJbxjFBx88VwaU1byJMw" },
+        { label: "Instagram", href: "https://www.instagram.com/camilonu/" },
+      ],
+      sources: [
+        { label: "Camilo Nu · Scorpios artist profile", href: "https://scorpios.com/artists/music/camilo-nu" },
+        { label: "Camilo Nu · official SoundCloud", href: "https://soundcloud.com/camilonu" },
+        { label: "Camilo Nu · Spotify catalog", href: "https://open.spotify.com/artist/36AJbxjFBx88VwaU1byJMw" },
+        { label: "The Third Root · official creators", href: "https://www.thethirdrootmovie.com/laterceraraiz/creators.html" },
+        { label: "The Third Root · Latino Public Broadcasting", href: "https://lpbp.org/awarded-projects/?key=2008" },
+        { label: "Camilo Nu · Progressions interview", href: "https://wmichjazz.org/Newsletters/2018Feb-Mar.pdf" },
+        { label: "The Third Root · Vimeo", href: "https://vimeo.com/703832641" },
+        { label: "Inner Circle · Resident Advisor archive", href: "https://ra.co/events/mx/tulum?startDate=2023-03-15" },
+      ],
+    },
+  },
+  {
+    slug: "nacho-arimany",
+    number: "A02",
+    section: "artists",
+    category: { en: "Artist Feature", es: "Perfil de artista" },
+    title: { en: "Nacho Arimany", es: "Nacho Arimany" },
+    dek: {
+      en: "Rhythm becomes a common language: flamenco, world jazz, ancestral percussion and sound research meet in the hands of a musician devoted to connection.",
+      es: "El ritmo se vuelve un lenguaje común: flamenco, world jazz, percusión ancestral e investigación sonora convergen en las manos de un músico dedicado a la conexión.",
+    },
+    date: "Radio Tulum Archive",
+    hero: `${NACHO}/nacho-arimany-calebasse.jpg`,
+    heroPosition: "center 48%",
+    cardImageNote: {
+      en: "Slow Encounters portrait",
+      es: "Retrato de Slow Encounters",
+    },
+    format: "artist-profile",
+    profile: {
+      name: "Nacho Arimany",
+      portraitCredit: "Photography via Nacho Arimany · Slow Encounters",
+      role: {
+        en: "Percussionist, multi-instrumentalist, composer and sound researcher",
+        es: "Percusionista, multiinstrumentista, compositor e investigador sonoro",
+      },
+      location: {
+        en: "Madrid born · shaped across flamenco, West Africa and New York · Tulum frequency",
+        es: "Nacido en Madrid · formado entre el flamenco, África Occidental y Nueva York · frecuencia Tulum",
+      },
+      introduction: {
+        en: "Nacho Arimany approaches rhythm as a meeting place. A classical childhood gave way to street percussion, flamenco and years of listening across cultures; composition then opened into psychoacoustics, embodied practice and large-scale musical dialogue. The pulse remains the constant: something learned with the whole body and shared in community.",
+        es: "Nacho Arimany aborda el ritmo como un lugar de encuentro. Una infancia clásica dio paso a la percusión callejera, el flamenco y años de escucha entre culturas; después, la composición se abrió a la psicoacústica, la práctica corporal y el diálogo musical a gran escala. El pulso permanece como constante: algo que se aprende con todo el cuerpo y se comparte en comunidad.",
+      },
+      facts: [
+        {
+          label: { en: "Practice", es: "Práctica" },
+          value: {
+            en: "Ethnic percussion · composition · voice · psychoacoustics",
+            es: "Percusión étnica · composición · voz · psicoacústica",
+          },
+        },
+        {
+          label: { en: "Instruments", es: "Instrumentos" },
+          value: {
+            en: "Calebasse · udu · darbuka · cajón · guitar · piano · voice",
+            es: "Calabaza · udu · darbuka · cajón · guitarra · piano · voz",
+          },
+        },
+        {
+          label: { en: "Sound", es: "Sonido" },
+          value: {
+            en: "Flamenco · world jazz · West African and Middle Eastern rhythm",
+            es: "Flamenco · world jazz · ritmos de África Occidental y Medio Oriente",
+          },
+        },
+      ],
+      origins: {
+        title: {
+          en: "From the score to the circle",
+          es: "De la partitura al círculo",
+        },
+        body: {
+          en: "Arimany began piano at six and soon sang with Spain's national choir and orchestra. The formal path was accomplished but isolating. At fifteen, an African drum circle in Paris changed the scale of music: rhythm was no longer an abstraction but a communal force. Back in Madrid he studied North African and Middle Eastern percussion with a Sufi teacher, then followed the pulse through Afro-Cuban practice, Senegal and Turkey. Flamenco brought those routes home, giving him a demanding language in which dancer, singer, musician and audience construct time together.",
+          es: "Arimany comenzó con el piano a los seis años y pronto cantó con el coro y la orquesta nacionales de España. El camino formal era exigente, pero también solitario. A los quince años, un círculo de percusión africana en París cambió la escala de la música: el ritmo dejó de ser una abstracción para convertirse en una fuerza comunitaria. De regreso en Madrid estudió percusión norteafricana y de Medio Oriente con un maestro sufí, y después siguió el pulso mediante la práctica afrocubana y viajes por Senegal y Turquía. El flamenco llevó esas rutas de vuelta a casa, ofreciéndole un lenguaje exigente en el que bailaor, cantaor, músico y público construyen juntos el tiempo.",
+        },
+        image: `${NACHO}/nacho-arimany-instruments.jpg`,
+        imageAlt: {
+          en: "Nacho Arimany seated among natural percussion instruments",
+          es: "Nacho Arimany sentado entre instrumentos de percusión naturales",
+        },
+      },
+      timeline: [
+        {
+          marker: "6",
+          title: { en: "The classical beginning", es: "El comienzo clásico" },
+          body: {
+            en: "Piano, voice and orchestral performance establish an early ear for arrangement, discipline and resonance.",
+            es: "Piano, voz e interpretación orquestal establecen un oído temprano para el arreglo, la disciplina y la resonancia.",
+          },
+        },
+        {
+          marker: "15",
+          title: { en: "The circle opens", es: "El círculo se abre" },
+          body: {
+            en: "An African drum circle in Paris reveals music as celebration, belonging and shared physical energy.",
+            es: "Un círculo de percusión africana en París revela la música como celebración, pertenencia y energía física compartida.",
+          },
+        },
+        {
+          marker: "2006 / 07",
+          title: { en: "A language of his own", es: "Un lenguaje propio" },
+          body: {
+            en: "A solo world-jazz-flamenco project emerges, followed by the debut album Silence-Light in New York.",
+            es: "Surge un proyecto solista de world jazz y flamenco, seguido por el álbum debut Silence-Light en Nueva York.",
+          },
+        },
+        {
+          marker: "2009 / 14",
+          title: { en: "Sound enters the laboratory", es: "El sonido entra al laboratorio" },
+          body: {
+            en: "New York studies in healing through sound lead into inTime, built from spectral analysis and more than one hundred instruments.",
+            es: "Los estudios en Nueva York sobre sanación mediante sonido conducen a inTime, construido con análisis espectral y más de cien instrumentos.",
+          },
+        },
+        {
+          marker: "2017",
+          title: { en: "The global stage", es: "El escenario global" },
+          body: {
+            en: "Performances move through Carnegie Hall, Lincoln Center, the Dolby Theatre and a guest appearance at the Latin Grammy Awards.",
+            es: "Las presentaciones pasan por Carnegie Hall, Lincoln Center, el Dolby Theatre y una participación especial en los Latin Grammy.",
+          },
+        },
+        {
+          marker: "2023",
+          title: { en: "Roots in Our Hands", es: "Roots in Our Hands" },
+          body: {
+            en: "At Baalbeck, Arimany conceives and directs a large musical dialogue between Spanish and Lebanese traditions.",
+            es: "En Baalbeck, Arimany concibe y dirige un gran diálogo musical entre tradiciones españolas y libanesas.",
+          },
+        },
+      ],
+      quote: {
+        en: "I see myself like this bridge and translator between cultures, colors and rhythms.",
+        es: "Me veo como un puente y traductor entre culturas, colores y ritmos.",
+      },
+      quoteCredit: "Nacho Arimany",
+      vocabulary: [
+        {
+          title: { en: "Rhythm as common ground", es: "El ritmo como territorio común" },
+          body: {
+            en: "Flamenco compás, West African pulse and Middle Eastern cycles become ways for musicians from different lineages to enter the same conversation.",
+            es: "El compás flamenco, el pulso de África Occidental y los ciclos de Medio Oriente se convierten en formas para que músicos de distintos linajes entren en una misma conversación.",
+          },
+        },
+        {
+          title: { en: "Natural instruments as spectrum", es: "Instrumentos naturales como espectro" },
+          body: {
+            en: "Wood, clay, gourds, seeds, metals and skin carry distinct harmonics. Arimany treats their material character as part of the composition.",
+            es: "Madera, barro, calabazas, semillas, metales y piel contienen armónicos distintos. Arimany trata su carácter material como parte de la composición.",
+          },
+        },
+        {
+          title: { en: "Sound as embodied research", es: "El sonido como investigación corporal" },
+          body: {
+            en: "Voice, breath, movement and listening link performance to attention, regulation and the search for an authentic creative state.",
+            es: "Voz, respiración, movimiento y escucha vinculan la interpretación con la atención, la regulación y la búsqueda de un estado creativo auténtico.",
+          },
+        },
+      ],
+      works: [
+        {
+          year: "2007",
+          title: "Silence-Light",
+          type: {
+            en: "Album · World-Flamenco Septet · Fresh Sound Records",
+            es: "Álbum · World-Flamenco Septet · Fresh Sound Records",
+          },
+          href: "https://nachoarimany.com/music/silence-light/",
+        },
+        {
+          year: "2014",
+          title: "inTime",
+          type: {
+            en: "Rhythm-based listening programme · Advanced Brain Technologies",
+            es: "Programa de escucha basado en ritmo · Advanced Brain Technologies",
+          },
+          href: "https://advancedbrain.com/blog/the-music-of-intime-production-insights/",
+        },
+        {
+          year: "Archive",
+          title: "New World Jazz",
+          type: {
+            en: "Quartet and recorded catalogue · flamenco, Africa and South India",
+            es: "Cuarteto y catálogo grabado · flamenco, África y sur de India",
+          },
+          href: "https://nachoarimany.com/music/new-world-jazz/",
+        },
+        {
+          year: "2022",
+          title: "Al Massar (The Path)",
+          type: {
+            en: "Collaborative release with Fadi Rifaai",
+            es: "Lanzamiento colaborativo con Fadi Rifaai",
+          },
+        },
+        {
+          year: "2023",
+          title: "Black Out and Rise (Beirut)",
+          type: {
+            en: "Nacho Arimany Ensemble · official video",
+            es: "Nacho Arimany Ensemble · video oficial",
+          },
+          href: "https://www.youtube.com/watch?v=sSMSENP8UKo",
+        },
+        {
+          year: "2023",
+          title: "Roots in Our Hands",
+          type: {
+            en: "Composition and musical direction · Baalbeck International Festival",
+            es: "Composición y dirección musical · Festival Internacional de Baalbeck",
+          },
+          href: "https://www.youtube.com/watch?v=mqL1zAO6Wao",
+        },
+        {
+          year: "Archive",
+          title: "Nacho Arimany · Live at Radio Tulum",
+          type: {
+            en: "Live performance video",
+            es: "Video de actuación en vivo",
+          },
+          href: "https://api.radiotulum.com/media/nacho-arimany-short-video-copy.mp4",
+          radioTulum: true,
+        },
+      ],
+      collaborations: [
+        {
+          name: "Lionel Loueke",
+          note: {
+            en: "Guitar · Silence-Light and world-jazz recordings",
+            es: "Guitarra · Silence-Light y grabaciones de world jazz",
+          },
+        },
+        {
+          name: "Alex Doman & Sheila Allen",
+          note: {
+            en: "Co-producers and research collaborators · inTime",
+            es: "Coproductores y colaboradores de investigación · inTime",
+          },
+        },
+        {
+          name: "Fadi Rifaai",
+          note: {
+            en: "Composition and performance · Al Massar",
+            es: "Composición e interpretación · Al Massar",
+          },
+        },
+        {
+          name: "Yasmina Sabbah",
+          note: {
+            en: "Orchestral direction · Roots in Our Hands",
+            es: "Dirección orquestal · Roots in Our Hands",
+          },
+        },
+        {
+          name: "Camilo Nu",
+          note: {
+            en: "The Nacho Arimany Show · Radio Tulum archive",
+            es: "The Nacho Arimany Show · archivo de Radio Tulum",
+          },
+        },
+      ],
+      film: {
+        title: "A Celebration of Unity Through Music",
+        body: {
+          en: "This short documentary follows the making of Roots in Our Hands, a project conceived as dialogue rather than fusion. Spanish, flamenco and Lebanese traditions retain their own weight while a shared rhythmic architecture allows voices, movement and percussion to meet. The film captures Arimany's practice at its largest scale: composition as an act of cultural listening.",
+          es: "Este cortometraje documental acompaña la creación de Roots in Our Hands, un proyecto concebido como diálogo y no como fusión. Las tradiciones españolas, flamencas y libanesas conservan su propio peso mientras una arquitectura rítmica compartida permite que voces, movimiento y percusión se encuentren. La película captura la práctica de Arimany en su mayor escala: la composición como acto de escucha cultural.",
+        },
+        credits: {
+          en: "Concept · composition · production · musical and artistic direction",
+          es: "Concepto · composición · producción · dirección musical y artística",
+        },
+        youtubeId: "NC5nE57FcLQ",
+      },
+      live: {
+        title: {
+          en: "Live at Radio Tulum",
+          es: "En vivo en Radio Tulum",
+        },
+        date: "Radio Tulum Archive",
+        venue: "Radio Tulum · Tulum, México",
+        format: {
+          en: "Live performance · Radio Tulum",
+          es: "Actuación en vivo · Radio Tulum",
+        },
+        caption: {
+          en: "Nacho Arimany · Live at Radio Tulum",
+          es: "Nacho Arimany · En vivo en Radio Tulum",
+        },
+        body: {
+          en: "At Radio Tulum, Arimany brings rhythm back to its most immediate form: vibration, gesture and close listening shared in the room. The performance captures the physical intelligence at the center of his practice, where percussion becomes both a musical language and a way of connecting people.",
+          es: "En Radio Tulum, Arimany devuelve el ritmo a su forma más inmediata: vibración, gesto y escucha cercana compartidos en la sala. La actuación captura la inteligencia física que ocupa el centro de su práctica, donde la percusión se convierte tanto en lenguaje musical como en una forma de conectar a las personas.",
+        },
+        archiveNote: {
+          en: "This short performance video is preserved in the Radio Tulum digital archive.",
+          es: "Este breve video de la actuación se conserva en el archivo digital de Radio Tulum.",
+        },
+        audioUrl: "https://api.soundcloud.com/users/52449954",
+        videoUrl: "https://api.radiotulum.com/media/nacho-arimany-short-video-copy.mp4",
+        videoPosterUrl: "https://api.radiotulum.com/media/nacho-arimany-short-video-copy-poster.jpg",
+      },
+      currentDirection: {
+        en: "Arimany's work now moves between large ensemble composition, sound and neurobiology, intimate voice practice and cross-cultural performance. Roots in Our Hands makes the direction visible: not a collection of borrowed styles, but a designed encounter in which each tradition remains audible. The same principle runs from a single calebasse on water to a ninety-person stage — listen for the pulse that can hold difference.",
+        es: "La obra de Arimany se mueve hoy entre la composición para grandes ensambles, el sonido y la neurobiología, la práctica íntima de la voz y la interpretación intercultural. Roots in Our Hands vuelve visible esa dirección: no una colección de estilos prestados, sino un encuentro diseñado en el que cada tradición permanece audible. El mismo principio recorre desde una sola calabaza sobre el agua hasta un escenario de noventa personas: escuchar el pulso capaz de sostener la diferencia.",
+      },
+      links: [
+        { label: "Official site", href: "https://nachoarimany.com" },
+        { label: "Spotify", href: "https://open.spotify.com/artist/6FI1heiYZLk3HJcw8YuOom" },
+        { label: "Instagram", href: "https://www.instagram.com/nachoarimany/" },
+        { label: "YouTube", href: "https://www.youtube.com/channel/UCxin_va3-Wn2dMtl_mwb8Tg" },
+      ],
+      sources: [
+        { label: "Nacho Arimany · official biography", href: "https://nachoarimany.com/bio/" },
+        { label: "Nacho Arimany · official music archive", href: "https://nachoarimany.com/music/" },
+        { label: "Nacho Arimany · official video archive", href: "https://nachoarimany.com/videos/" },
+        { label: "Baalbeck International Festival · Roots in Our Hands", href: "https://www.baalbeck.org.lb/programs/roots-in-our-hands/" },
+        { label: "Advanced Brain Technologies · inTime production", href: "https://advancedbrain.com/blog/the-music-of-intime-production-insights/" },
+        { label: "Voyage LA · Nacho Arimany interview", href: "https://voyagela.com/interview/meet-nacho-arimany-arimany-method-topanga-canyon/" },
+        { label: "Radio Tulum · Nacho Arimany live archive", href: "https://api.radiotulum.com/media/nacho-arimany-short-video-copy.mp4" },
+      ],
+    },
+  },
   {
     slug: "summer-2026",
     number: "01",
@@ -395,7 +1049,7 @@ export const articles: Article[] = [
       es: "Seis episodios, en vivo desde Batey: de Elvis a la muerte del disco, la serie de 2016 con la que la estación recontó toda la historia del rock a un bar de mojitos en la selva.",
     },
     date: "2016",
-    hero: art("thehistoryofrock-roll"),
+    hero: art("lookback"),
     heroPosition: "center 30%",
     blocks: [
       {
@@ -406,10 +1060,10 @@ export const articles: Article[] = [
       {
         type: "gallery",
         images: [
-          { src: art("thehistoryofrock-roll"), alt: "The History of Rock N Roll" },
+          { src: art("lookback"), alt: "The History of Rock N Roll" },
           { src: art("thegrandmaharishi"), alt: "The Grand Maharishi" },
           { src: art("lookback"), alt: "Lookback" },
-          { src: art("spirit"), alt: "Spirit" },
+          { src: art("spirit_orig"), alt: "Spirit" },
         ],
         caption: {
           en: "Artwork from the series and its companion shows.",
@@ -435,7 +1089,7 @@ export const articles: Article[] = [
       es: "Electrónica flamenca, country blues, sets profundos de Ibiza y una conversación sobre arrecifes de coral — los artistas que pasaron por el estudio y los escenarios de Radio Tulum.",
     },
     date: "2016 — 2017",
-    hero: art("sound-design"),
+    hero: art("flamenco"),
     blocks: [
       {
         type: "text",
@@ -445,7 +1099,7 @@ export const articles: Article[] = [
       {
         type: "gallery",
         images: [
-          { src: art("sound-design"), alt: "Sound Design — Camilo Nu" },
+          { src: art("flamenco"), alt: "Elemental Sounds & Rhythms — Radio Tulum archive" },
           { src: art("flamenco"), alt: "Flamenco" },
           { src: art("gypsy-soul-copy"), alt: "Gypsy Soul" },
           { src: art("organic-monster-copy"), alt: "Organic Monster" },
@@ -516,10 +1170,10 @@ export const articles: Article[] = [
           { src: art("electroplasm"), alt: "Electroplasm" },
           { src: art("thegrandmaharishi"), alt: "The Grand Maharishi" },
           { src: art("orchestra"), alt: "Orchestra" },
-          { src: art("spirit"), alt: "Spirit" },
+          { src: art("spirit_orig"), alt: "Spirit" },
           { src: art("house-secrets"), alt: "House Secrets" },
           { src: art("tribecalledsweat"), alt: "A Tribe Called Sweat" },
-          { src: art("thehistoryofrock-roll"), alt: "History of Rock & Roll" },
+          { src: art("lookback"), alt: "History of Rock & Roll" },
         ],
         caption: {
           en: "A selection of show artwork from the Radio Tulum archive.",

@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FeaturedArtistsConsole from "../components/FeaturedArtistsConsole.astro";
 import { radioShows } from "../data/site";
 import { assetPath } from "../utils/paths";
 
+const radioShowsHeroImage = assetPath("/assets/radio-shows-hero-2026-07.png");
 const showsJson = JSON.stringify(
   radioShows.map((s) => ({
     title: s.title,
@@ -32,15 +34,20 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
 ---
 
 <BaseLayout
-  title="Radio Shows"
+  title="Shows"
   description="The Radio Tulum archive — resident shows, guest series, and recurring formats from the live frequency."
+  image={radioShowsHeroImage}
 >
-  <section class="page-hero" style={`background-image: url('${assetPath("/assets/RadioShow Banner.webp")}');`}></section>
+  <section
+    class="page-hero page-hero--radio-shows"
+    style={`background-image: url('${radioShowsHeroImage}');`}
+    aria-label="Radio Tulum shows — on-air collage"
+  ></section>
 
   <section class="page-intro">
     <div class="page-intro-inner">
       <span class="section-eyebrow">Tune in live</span>
-      <h1>Radio Shows</h1>
+      <h1>Shows</h1>
       <p>
         A living archive of resident voices, guest selectors, devotional series, late-night sessions
         and signature formats — each one a thread of the Radio Tulum frequency. Open any cover to
@@ -57,95 +64,112 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
           <span class="section-eyebrow">The programme</span>
           <h2 class="programme-title">This week on air.</h2>
         </div>
-        <p class="programme-note">
-          All times Tulum
-          <span data-prog-nowline hidden> · On air now — <strong data-prog-nowtitle></strong></span>
-        </p>
+        <div class="programme-head-actions">
+          <p class="programme-note">
+            All times Tulum
+            <span data-prog-nowline hidden> · On air now — <strong data-prog-nowtitle></strong></span>
+          </p>
+          <button
+            class="programme-toggle"
+            data-prog-toggle
+            type="button"
+            aria-expanded="false"
+            aria-controls="programme-panel"
+          >
+            <span data-prog-toggle-label>View weekly schedule</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
       </header>
 
-      <nav class="programme-days" role="tablist" aria-label="Choose a day">
-        {dayAbbr.map((d, i) => (
-          <button class="prog-day" data-prog-day={i} role="tab" aria-selected="false" type="button">
-            <span class="prog-today-tag" hidden>Today</span>{d}
-          </button>
-        ))}
-        <button class="prog-day prog-day--week" data-prog-day="week" role="tab" aria-selected="false" type="button">Full week</button>
-      </nav>
+      <div class="programme-panel" id="programme-panel" data-prog-panel hidden>
+        <nav class="programme-days" role="tablist" aria-label="Choose a day">
+          {dayAbbr.map((d, i) => (
+            <button class="prog-day" data-prog-day={i} role="tab" aria-selected="false" type="button">
+              <span class="prog-today-tag" hidden>Today</span>{d}
+            </button>
+          ))}
+        </nav>
 
-      <div class="programme-console">
-        <label class="prog-search">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" data-prog-search placeholder="Search shows, hosts, genres" aria-label="Search the programme" />
-        </label>
-        <div class="prog-filters">
-          <select class="prog-genre-select" data-prog-genre aria-label="Filter by genre">
-            <option value="">All genres</option>
-            {progGenres.map((g) => <option value={g}>{g}</option>)}
-          </select>
-          <div class="prog-times" role="group" aria-label="Time of day">
-            {["Morning", "Afternoon", "Evening", "Late"].map((t) => (
-              <button class="prog-time" data-prog-time={t.toLowerCase()} type="button">{t}</button>
-            ))}
-          </div>
-          <button class="prog-live-toggle" data-prog-live type="button"><span class="dot" aria-hidden="true"></span>Live now</button>
-        </div>
-      </div>
-
-      <div class="programme-week">
-        {week.map((entries, di) => (
-          <section class="prog-daygroup" data-prog-group={di} hidden>
-            <h3 class="prog-dayname">{dayNames[di]}</h3>
-            <ol class="prog-list">
-              {entries.map((e) => (
-                <li
-                  class:list={["prog-row", { "is-featured": e.show.featured }]}
-                  data-show-open
-                  data-index={e.index}
-                  data-day={e.day}
-                  data-start={e.start}
-                  data-end={e.end}
-                  data-genre={e.show.category}
-                  data-search={`${e.show.title} ${e.show.artists ?? "Radio Tulum residents"} ${e.show.category}`.toLowerCase()}
-                  tabindex="0"
-                  role="button"
-                  aria-haspopup="dialog"
-                  aria-label={`${e.show.title}, ${dayNames[e.day]} ${fmt(e.start)}–${fmt(e.end)} — open show notes`}
-                >
-                  <div class="prog-time-col">
-                    <span class="prog-start">{fmt(e.start)}</span>
-                    <span class="prog-end">{fmt(e.end)}</span>
-                  </div>
-                  <div class="prog-art" aria-hidden="true">
-                    <img src={e.show.image} alt="" loading="lazy" decoding="async" />
-                  </div>
-                  <div class="prog-main">
-                    <p class="prog-flags">
-                      {e.show.featured && <span class="prog-flag">Featured</span>}
-                      <span class="prog-live-chip"><span class="dot"></span>On air</span>
-                    </p>
-                    <h4 class="prog-show">{e.show.title}</h4>
-                    <p class="prog-meta">
-                      <span>{e.show.artists ?? "Radio Tulum residents"}</span>
-                      <span class="prog-sep" aria-hidden="true">·</span>
-                      <span class="prog-genre">{e.show.category}</span>
-                    </p>
-                    <p class="prog-desc">{e.show.description}</p>
-                  </div>
-                  <div class="prog-actions">
-                    <button class="prog-listen" data-prog-listen type="button" aria-label={`Listen live to ${e.show.title}`}>Listen</button>
-                    <span class="prog-notes">Notes</span>
-                  </div>
-                </li>
+        <div class="programme-console">
+          <label class="prog-search">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" data-prog-search placeholder="Search shows, hosts, genres" aria-label="Search the programme" />
+          </label>
+          <div class="prog-filters">
+            <select class="prog-genre-select" data-prog-genre aria-label="Filter by genre">
+              <option value="">All genres</option>
+              {progGenres.map((g) => <option value={g}>{g}</option>)}
+            </select>
+            <div class="prog-times" role="group" aria-label="Time of day">
+              {["Morning", "Afternoon", "Evening", "Late"].map((t) => (
+                <button class="prog-time" data-prog-time={t.toLowerCase()} type="button">{t}</button>
               ))}
-            </ol>
-          </section>
-        ))}
-        <p class="prog-empty" data-prog-empty hidden>
-          Nothing here at this hour — the frequency is resting. Clear a filter to see more.
-        </p>
+            </div>
+            <button class="prog-live-toggle" data-prog-live type="button"><span class="dot" aria-hidden="true"></span>Live now</button>
+          </div>
+        </div>
+
+        <div class="programme-week">
+          {week.map((entries, di) => (
+            <section class="prog-daygroup" data-prog-group={di} hidden>
+              <h3 class="prog-dayname">{dayNames[di]}</h3>
+              <ol class="prog-list">
+                {entries.map((e) => (
+                  <li
+                    class:list={["prog-row", { "is-featured": e.show.featured }]}
+                    data-show-open
+                    data-index={e.index}
+                    data-day={e.day}
+                    data-start={e.start}
+                    data-end={e.end}
+                    data-genre={e.show.category}
+                    data-search={`${e.show.title} ${e.show.artists ?? "Radio Tulum residents"} ${e.show.category}`.toLowerCase()}
+                    tabindex="0"
+                    role="button"
+                    aria-haspopup="dialog"
+                    aria-label={`${e.show.title}, ${dayNames[e.day]} ${fmt(e.start)}–${fmt(e.end)} — open show notes`}
+                  >
+                    <div class="prog-time-col">
+                      <span class="prog-start">{fmt(e.start)}</span>
+                      <span class="prog-end">{fmt(e.end)}</span>
+                    </div>
+                    <div class="prog-art" aria-hidden="true">
+                      <img src={e.show.image} alt="" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="prog-main">
+                      <p class="prog-flags">
+                        {e.show.featured && <span class="prog-flag">Featured</span>}
+                        <span class="prog-live-chip"><span class="dot"></span>On air</span>
+                      </p>
+                      <h4 class="prog-show">{e.show.title}</h4>
+                      <p class="prog-meta">
+                        <span>{e.show.artists ?? "Radio Tulum residents"}</span>
+                        <span class="prog-sep" aria-hidden="true">·</span>
+                        <span class="prog-genre">{e.show.category}</span>
+                      </p>
+                      <p class="prog-desc">{e.show.description}</p>
+                    </div>
+                    <div class="prog-actions">
+                      <button class="prog-listen" data-prog-listen type="button" aria-label={`Listen live to ${e.show.title}`}>Listen</button>
+                      <span class="prog-notes">Notes</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+          <p class="prog-empty" data-prog-empty hidden>
+            Nothing here at this hour — the frequency is resting. Clear a filter to see more.
+          </p>
+        </div>
       </div>
     </div>
   </section>
+
+  <FeaturedArtistsConsole />
 
   <section class="shows-section">
     <div class="collection-head">
@@ -700,16 +724,90 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
     .programme-inner {
       max-width: var(--max);
       margin: 0 auto;
-      padding: clamp(48px, 6vw, 80px) 28px clamp(64px, 8vw, 96px);
+      padding: clamp(32px, 4.5vw, 54px) 28px;
     }
 
     .programme-head {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 24px;
-      flex-wrap: wrap;
+      margin-bottom: 0;
+      text-align: center;
+    }
+
+    .programme.is-schedule-open .programme-head {
       margin-bottom: 30px;
+    }
+
+    .programme-head-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .programme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid rgba(28, 26, 23, 0.34);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .programme-toggle:hover,
+    .programme-toggle:focus-visible {
+      border-color: var(--terracotta);
+      background: rgba(182, 85, 58, 0.07);
+      color: var(--terracotta);
+    }
+
+    .programme-toggle:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 3px;
+    }
+
+    .programme-toggle svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .programme.is-schedule-open .programme-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    .programme-panel[hidden] {
+      display: none;
+    }
+
+    .programme-panel {
+      animation: programmeReveal 0.36s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    @keyframes programmeReveal {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .programme-title {
@@ -726,7 +824,8 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
       text-transform: uppercase;
       font-weight: 600;
       color: var(--ink-soft);
-      padding-bottom: 8px;
+      padding-bottom: 0;
+      text-align: center;
     }
 
     .programme-note strong {
@@ -738,11 +837,16 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
     .programme-days {
       display: flex;
       align-items: stretch;
+      justify-content: center;
       border-block: 1px solid var(--line);
       overflow-x: auto;
       scrollbar-width: none;
     }
     .programme-days::-webkit-scrollbar { display: none; }
+
+    @media (max-width: 600px) {
+      .programme-days { justify-content: flex-start; }
+    }
 
     .prog-day {
       position: relative;
@@ -768,8 +872,6 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
       color: var(--ink);
       border-bottom-color: var(--brass);
     }
-
-    .prog-day--week { margin-left: auto; }
 
     .prog-today-tag {
       position: absolute;
@@ -906,8 +1008,6 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
       margin: 40px 0 4px;
       color: var(--ink);
     }
-
-    .programme.is-week .prog-dayname { display: block; }
 
     .prog-list { list-style: none; margin: 0; padding: 0; }
 
@@ -1179,6 +1279,7 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
       padding: clamp(48px, 6vw, 72px) 28px 28px;
       max-width: var(--max);
       margin: 0 auto;
+      text-align: center;
     }
 
     .collection-title {
@@ -1191,6 +1292,10 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
 
     /* ── Programme responsive ── */
     @media (max-width: 860px) {
+      .programme-head-actions {
+        justify-content: center;
+      }
+
       .prog-row,
       .prog-row.is-featured {
         grid-template-columns: 54px 68px minmax(0, 1fr);
@@ -1217,6 +1322,8 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .programme-panel { animation: none; }
+      .programme-toggle svg { transition: none; }
       .prog-live-toggle .dot,
       .prog-live-chip .dot { animation: none; }
       .prog-row, .prog-day, .prog-time, .prog-listen,
@@ -1377,6 +1484,21 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
         const empty = root.querySelector("[data-prog-empty]");
         const nowline = root.querySelector("[data-prog-nowline]");
         const nowtitle = root.querySelector("[data-prog-nowtitle]");
+        const panel = root.querySelector("[data-prog-panel]");
+        const toggle = root.querySelector("[data-prog-toggle]");
+        const toggleLabel = root.querySelector("[data-prog-toggle-label]");
+
+        function setScheduleExpanded(expanded) {
+          panel.hidden = !expanded;
+          toggle.setAttribute("aria-expanded", String(expanded));
+          toggleLabel.textContent = expanded ? "Close weekly schedule" : "View weekly schedule";
+          root.classList.toggle("is-schedule-open", expanded);
+        }
+
+        toggle.addEventListener("click", () => {
+          setScheduleExpanded(toggle.getAttribute("aria-expanded") !== "true");
+        });
+        setScheduleExpanded(false);
 
         // Station time: America/Cancun. day: 0 = Monday … 6 = Sunday
         function stationNow() {
@@ -1393,7 +1515,7 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
           return { day, min: (parseInt(map.hour, 10) % 24) * 60 + parseInt(map.minute, 10) };
         }
 
-        const state = { view: "day", day: 0, q: "", genre: "", time: "", live: false };
+        const state = { day: 0, q: "", genre: "", time: "", live: false };
 
         function rowIsLive(row, now) {
           const d = +row.dataset.day, s = +row.dataset.start, e = +row.dataset.end;
@@ -1426,12 +1548,11 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
           groups.forEach((g) => {
             const di = +g.dataset.progGroup;
             const any = g.querySelector(".prog-row:not([hidden])");
-            g.hidden = !(state.view === "week" || di === state.day) || !any;
+            g.hidden = di !== state.day || !any;
           });
           empty.hidden = groups.some((g) => !g.hidden);
-          root.classList.toggle("is-week", state.view === "week");
           dayBtns.forEach((b) => {
-            const active = state.view === "week" ? b.dataset.progDay === "week" : b.dataset.progDay === String(state.day);
+            const active = b.dataset.progDay === String(state.day);
             b.classList.toggle("active", active);
             b.setAttribute("aria-selected", String(active));
           });
@@ -1450,9 +1571,7 @@ const progGenres = [...new Set(radioShows.map((s) => s.category))].sort();
 
         dayBtns.forEach((b) =>
           b.addEventListener("click", () => {
-            const v = b.dataset.progDay;
-            if (v === "week") state.view = "week";
-            else { state.view = "day"; state.day = +v; }
+            state.day = Number(b.dataset.progDay);
             apply();
           })
         );

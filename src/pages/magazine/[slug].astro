@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArtistFeaturePage from "../../components/ArtistFeaturePage.astro";
 import MagLangToggle from "../../components/MagLangToggle.astro";
 import { articles, type Article } from "../../data/magazine";
 import { withBase } from "../../utils/paths";
@@ -23,163 +24,169 @@ const next = articles[(idx + 1) % articles.length];
   description={article.dek.en}
   image={article.hero}
 >
-  <section
-    class="page-hero"
-    style={`background-image: url('${article.hero}'); background-position: ${article.heroPosition ?? "center 35%"};`}
-  ></section>
+  {article.format === "artist-profile" ? (
+    <ArtistFeaturePage article={article} />
+  ) : (
+    <>
+      <section
+        class="page-hero"
+        style={`background-image: url('${article.hero}'); background-position: ${article.heroPosition ?? "center 35%"};`}
+      ></section>
 
-  <article class="mag-article">
-    <header class="ma-head">
-      <div class="ma-head-top">
-        <a class="ma-back" href={withBase("/magazine")}>
-          <span class="ma-arrow">←</span>
-          <span class="t-en">Magazine</span>
-          <span class="t-es">Magazine</span>
-        </a>
-        <MagLangToggle />
+      <article class="mag-article">
+        <header class="ma-head">
+          <div class="ma-head-top">
+            <a class="ma-back" href={withBase("/magazine")}>
+              <span class="ma-arrow">←</span>
+              <span class="t-en">Magazine</span>
+              <span class="t-es">Magazine</span>
+            </a>
+            <MagLangToggle />
+          </div>
+
+          <span class="section-eyebrow">
+            <span class="t-en">{article.category.en}</span>
+            <span class="t-es">{article.category.es}</span>
+          </span>
+          <span class="mag-index">Nº {article.number}</span>
+          <span class="ma-cat">
+            {article.date}
+          </span>
+          <h1>
+            <span class="t-en">{article.title.en}</span>
+            <span class="t-es">{article.title.es}</span>
+          </h1>
+          <p class="ma-dek">
+            <span class="t-en">{article.dek.en}</span>
+            <span class="t-es">{article.dek.es}</span>
+          </p>
+        </header>
+
+        <div class="ma-body">
+          {article.blocks.map((block) => {
+            if (block.type === "text") {
+              return (
+                <p class="ma-text">
+                  <span class="t-en">{block.en}</span>
+                  <span class="t-es">{block.es}</span>
+                </p>
+              );
+            }
+            if (block.type === "quote") {
+              return (
+                <blockquote class="ma-quote">
+                  <p>
+                    <span class="t-en">“{block.en}”</span>
+                    <span class="t-es">“{block.es}”</span>
+                  </p>
+                  {block.credit && <cite>— {block.credit}</cite>}
+                </blockquote>
+              );
+            }
+            if (block.type === "image") {
+              return (
+                <figure class={`ma-image${block.wide ? " wide" : ""}`}>
+                  <img src={block.src} alt={block.caption?.en ?? ""} loading="lazy" decoding="async" data-lightbox />
+                  {block.caption && (
+                    <figcaption>
+                      <span class="t-en">{block.caption.en}</span>
+                      <span class="t-es">{block.caption.es}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+            if (block.type === "gallery") {
+              return (
+                <figure class="ma-gallery">
+                  <div class="ma-gallery-grid">
+                    {block.images.map((img, i) => (
+                      <img
+                        src={img.src}
+                        alt={img.alt ?? `${article.title.en} — ${i + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                        data-lightbox
+                      />
+                    ))}
+                  </div>
+                  {block.caption && (
+                    <figcaption>
+                      <span class="t-en">{block.caption.en}</span>
+                      <span class="t-es">{block.caption.es}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+            if (block.type === "video") {
+              return (
+                <figure class="ma-video">
+                  <video controls preload="metadata" poster={block.poster} src={block.src} />
+                  {block.caption && (
+                    <figcaption>
+                      <span class="t-en">{block.caption.en}</span>
+                      <span class="t-es">{block.caption.es}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+            if (block.type === "youtube") {
+              return (
+                <figure class="ma-video">
+                  <div class="ma-embed">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${block.id}`}
+                      title="Video"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen
+                    />
+                  </div>
+                  {block.caption && (
+                    <figcaption>
+                      <span class="t-en">{block.caption.en}</span>
+                      <span class="t-es">{block.caption.es}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+            return null;
+          })}
+        </div>
+
+        <!-- ── Prev / Next ──────────────────────────── -->
+        <nav class="ma-nav">
+          <a href={withBase(`/magazine/${prev.slug}`)} class="ma-nav-link">
+            <span class="ma-nav-label"><span class="t-en">Previous</span><span class="t-es">Anterior</span></span>
+            <span class="ma-nav-title">
+              <span class="t-en">{prev.title.en}</span>
+              <span class="t-es">{prev.title.es}</span>
+            </span>
+          </a>
+          <a href={withBase(`/magazine/${next.slug}`)} class="ma-nav-link ma-nav-next">
+            <span class="ma-nav-label"><span class="t-en">Next</span><span class="t-es">Siguiente</span></span>
+            <span class="ma-nav-title">
+              <span class="t-en">{next.title.en}</span>
+              <span class="t-es">{next.title.es}</span>
+            </span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- ── Lightbox ───────────────────────────────── -->
+      <div class="ma-lightbox" id="ma-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button class="ma-lb-close" id="ma-lb-close" aria-label="Close">✕</button>
+        <button class="ma-lb-prev" id="ma-lb-prev" aria-label="Previous">‹</button>
+        <button class="ma-lb-next" id="ma-lb-next" aria-label="Next">›</button>
+        <div class="ma-lb-img-wrap"><img src="" alt="" id="ma-lb-img" /></div>
+        <span class="ma-lb-counter" id="ma-lb-counter"></span>
       </div>
-
-      <span class="section-eyebrow">
-        <span class="t-en">{article.category.en}</span>
-        <span class="t-es">{article.category.es}</span>
-      </span>
-      <span class="mag-index">Nº {article.number}</span>
-      <span class="ma-cat">
-        {article.date}
-      </span>
-      <h1>
-        <span class="t-en">{article.title.en}</span>
-        <span class="t-es">{article.title.es}</span>
-      </h1>
-      <p class="ma-dek">
-        <span class="t-en">{article.dek.en}</span>
-        <span class="t-es">{article.dek.es}</span>
-      </p>
-    </header>
-
-    <div class="ma-body">
-      {article.blocks.map((block) => {
-        if (block.type === "text") {
-          return (
-            <p class="ma-text">
-              <span class="t-en">{block.en}</span>
-              <span class="t-es">{block.es}</span>
-            </p>
-          );
-        }
-        if (block.type === "quote") {
-          return (
-            <blockquote class="ma-quote">
-              <p>
-                <span class="t-en">“{block.en}”</span>
-                <span class="t-es">“{block.es}”</span>
-              </p>
-              {block.credit && <cite>— {block.credit}</cite>}
-            </blockquote>
-          );
-        }
-        if (block.type === "image") {
-          return (
-            <figure class={`ma-image${block.wide ? " wide" : ""}`}>
-              <img src={block.src} alt={block.caption?.en ?? ""} loading="lazy" decoding="async" data-lightbox />
-              {block.caption && (
-                <figcaption>
-                  <span class="t-en">{block.caption.en}</span>
-                  <span class="t-es">{block.caption.es}</span>
-                </figcaption>
-              )}
-            </figure>
-          );
-        }
-        if (block.type === "gallery") {
-          return (
-            <figure class="ma-gallery">
-              <div class="ma-gallery-grid">
-                {block.images.map((img, i) => (
-                  <img
-                    src={img.src}
-                    alt={img.alt ?? `${article.title.en} — ${i + 1}`}
-                    loading="lazy"
-                    decoding="async"
-                    data-lightbox
-                  />
-                ))}
-              </div>
-              {block.caption && (
-                <figcaption>
-                  <span class="t-en">{block.caption.en}</span>
-                  <span class="t-es">{block.caption.es}</span>
-                </figcaption>
-              )}
-            </figure>
-          );
-        }
-        if (block.type === "video") {
-          return (
-            <figure class="ma-video">
-              <video controls preload="metadata" poster={block.poster} src={block.src} />
-              {block.caption && (
-                <figcaption>
-                  <span class="t-en">{block.caption.en}</span>
-                  <span class="t-es">{block.caption.es}</span>
-                </figcaption>
-              )}
-            </figure>
-          );
-        }
-        if (block.type === "youtube") {
-          return (
-            <figure class="ma-video">
-              <div class="ma-embed">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${block.id}`}
-                  title="Video"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen
-                />
-              </div>
-              {block.caption && (
-                <figcaption>
-                  <span class="t-en">{block.caption.en}</span>
-                  <span class="t-es">{block.caption.es}</span>
-                </figcaption>
-              )}
-            </figure>
-          );
-        }
-        return null;
-      })}
-    </div>
-
-    <!-- ── Prev / Next ──────────────────────────── -->
-    <nav class="ma-nav">
-      <a href={withBase(`/magazine/${prev.slug}`)} class="ma-nav-link">
-        <span class="ma-nav-label"><span class="t-en">Previous</span><span class="t-es">Anterior</span></span>
-        <span class="ma-nav-title">
-          <span class="t-en">{prev.title.en}</span>
-          <span class="t-es">{prev.title.es}</span>
-        </span>
-      </a>
-      <a href={withBase(`/magazine/${next.slug}`)} class="ma-nav-link ma-nav-next">
-        <span class="ma-nav-label"><span class="t-en">Next</span><span class="t-es">Siguiente</span></span>
-        <span class="ma-nav-title">
-          <span class="t-en">{next.title.en}</span>
-          <span class="t-es">{next.title.es}</span>
-        </span>
-      </a>
-    </nav>
-
-  </article>
-
-  <!-- ── Lightbox ───────────────────────────────── -->
-  <div class="ma-lightbox" id="ma-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button class="ma-lb-close" id="ma-lb-close" aria-label="Close">✕</button>
-    <button class="ma-lb-prev" id="ma-lb-prev" aria-label="Previous">‹</button>
-    <button class="ma-lb-next" id="ma-lb-next" aria-label="Next">›</button>
-    <div class="ma-lb-img-wrap"><img src="" alt="" id="ma-lb-img" /></div>
-    <span class="ma-lb-counter" id="ma-lb-counter"></span>
-  </div>
+    </>
+  )}
 </BaseLayout>
 
 <style>

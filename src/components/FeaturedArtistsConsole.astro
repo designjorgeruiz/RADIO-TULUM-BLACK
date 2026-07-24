@@ -1,0 +1,216 @@
+---
+import { articles, type ArtistArticle } from "../data/magazine";
+import { withBase } from "../utils/paths";
+
+const featuredArtists = articles
+  .filter((article): article is ArtistArticle => article.format === "artist-profile")
+  .slice(0, 2);
+---
+
+<section
+  class="artist-console section"
+  id="featured-artists"
+  aria-labelledby="featured-artists-title"
+  data-artist-console
+>
+  <header class="artist-console__intro section--reveal">
+    <div>
+      <span class="section-eyebrow">Portraits from the signal</span>
+      <h2 class="artist-console__title" id="featured-artists-title">A closer frequency.</h2>
+    </div>
+    <p>
+      Long-form portraits of the artists shaping the sound around Radio Tulum.
+    </p>
+  </header>
+
+  <div class="artist-console__chassis section--reveal">
+    <div class="artist-console__faceplate" aria-hidden="true">
+      <div class="artist-console__scale">
+        {
+          Array.from({ length: 21 }, (_, index) => (
+            <i class={index % 5 === 0 ? "is-major" : undefined}></i>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="artist-console__channels">
+      {
+        featuredArtists.map((artist, index) => {
+          const panelId = `artist-channel-${artist.slug}`;
+          const triggerId = `${panelId}-trigger`;
+          const isActive = false;
+
+          return (
+            <article
+              class:list={["artist-channel", { "is-active": isActive }]}
+              data-artist-channel
+            >
+              <div
+                class="artist-channel__trigger"
+              >
+                <span class="artist-channel__number">
+                  <i aria-hidden="true"></i>
+                  CH {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="artist-channel__name">{artist.profile.name}</span>
+                <span class="artist-channel__live">
+                  <i aria-hidden="true"></i>
+                  Live at Radio Tulum
+                </span>
+                <button
+                  class="artist-channel__control"
+                  type="button"
+                  id={triggerId}
+                  aria-label={`${isActive ? "Close" : "Open"} ${artist.profile.name} channel`}
+                  aria-controls={panelId}
+                  aria-expanded={isActive ? "true" : "false"}
+                  data-artist-name={artist.profile.name}
+                  data-artist-trigger
+                >
+                  <span class="artist-channel__control-label">Select</span>
+                  <i aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div
+                class="artist-channel__panel"
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                aria-hidden={isActive ? "false" : "true"}
+                inert={!isActive}
+                data-artist-panel
+              >
+                <div class="artist-channel__panel-clip">
+                  <div class="artist-channel__content">
+                    <figure class="artist-channel__portrait">
+                      <img
+                        src={artist.hero}
+                        alt={artist.title.en}
+                        loading="lazy"
+                        style={artist.heroPosition ? `object-position:${artist.heroPosition}` : undefined}
+                      />
+                      <figcaption>
+                        <span>Portrait / {artist.number}</span>
+                        <span>{artist.date}</span>
+                      </figcaption>
+                    </figure>
+
+                    <div class="artist-channel__editorial">
+                      <span class="artist-channel__signal">Signal locked · Archive transmission</span>
+                      <p class="artist-channel__role">{artist.profile.role.en}</p>
+                      <h3>{artist.profile.live.title.en}</h3>
+                      <p class="artist-channel__description">{artist.profile.live.body.en}</p>
+                      <div class="artist-channel__actions">
+                        <a
+                          class="artist-channel__story-link"
+                          href={withBase(`/magazine/${artist.slug}`)}
+                        >
+                          Read artist feature <span aria-hidden="true">→</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    <figure class="artist-channel__video">
+                      <video
+                        controls
+                        preload="none"
+                        playsinline
+                        poster={artist.profile.live.videoPosterUrl}
+                      >
+                        <source src={artist.profile.live.videoUrl} type="video/mp4" />
+                        <a href={artist.profile.live.videoUrl}>Open the live session</a>
+                      </video>
+                      <figcaption>
+                        <span class="artist-channel__record-light" aria-hidden="true"></span>
+                        {artist.profile.live.caption.en}
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <footer class="artist-console__footer" aria-hidden="true">
+      <span>RADIO TULUM · 20°12′N 87°28′W</span>
+      <span>Hand-selected frequencies</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  function initFeaturedArtistsConsole() {
+    document.querySelectorAll<HTMLElement>("[data-artist-console]").forEach((consoleElement) => {
+      if (consoleElement.dataset.consoleBound === "true") return;
+      consoleElement.dataset.consoleBound = "true";
+
+      const channels = Array.from(
+        consoleElement.querySelectorAll<HTMLElement>("[data-artist-channel]")
+      );
+      const triggers = channels
+        .map((channel) => channel.querySelector<HTMLButtonElement>("[data-artist-trigger]"))
+        .filter((trigger): trigger is HTMLButtonElement => Boolean(trigger));
+      const activate = (selectedChannel: HTMLElement | null) => {
+        channels.forEach((channel) => {
+          const isSelected = channel === selectedChannel;
+          const trigger = channel.querySelector<HTMLButtonElement>("[data-artist-trigger]");
+          const panel = channel.querySelector<HTMLElement>("[data-artist-panel]");
+
+          channel.classList.toggle("is-active", isSelected);
+          trigger?.setAttribute("aria-expanded", String(isSelected));
+          if (trigger) {
+            const artistName = trigger.dataset.artistName ?? "artist";
+            trigger.setAttribute(
+              "aria-label",
+              `${isSelected ? "Close" : "Open"} ${artistName} channel`
+            );
+          }
+          panel?.setAttribute("aria-hidden", String(!isSelected));
+
+          if (panel) {
+            panel.inert = !isSelected;
+          }
+
+          if (!isSelected) {
+            channel.querySelectorAll("video").forEach((video) => video.pause());
+          }
+        });
+      };
+
+      channels.forEach((channel, index) => {
+        const trigger = triggers[index];
+        if (!trigger) return;
+
+        trigger.addEventListener("click", () => {
+          activate(channel.classList.contains("is-active") ? null : channel);
+        });
+        trigger.addEventListener("keydown", (event) => {
+          let targetIndex = index;
+
+          if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+            targetIndex = (index + 1) % triggers.length;
+          } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+            targetIndex = (index - 1 + triggers.length) % triggers.length;
+          } else if (event.key === "Home") {
+            targetIndex = 0;
+          } else if (event.key === "End") {
+            targetIndex = triggers.length - 1;
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+          triggers[targetIndex]?.focus();
+        });
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initFeaturedArtistsConsole);
+  initFeaturedArtistsConsole();
+</script>

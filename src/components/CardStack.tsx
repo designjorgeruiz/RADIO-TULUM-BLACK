@@ -182,7 +182,7 @@ export default function CardStack<T extends CardStackItem>({
         style={{ height: Math.max(340, effectiveCardHeight + 80) }}
         tabIndex={0}
         onKeyDown={onKeyDown}
-        aria-label="Radio show carousel"
+        aria-label="Shows carousel"
       >
         <div className={styles.stageGlowTop} aria-hidden="true" />
         <div className={styles.stageGlowBottom} aria-hidden="true" />

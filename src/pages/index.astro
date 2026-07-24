@@ -6,7 +6,8 @@ import { assetPath, withBase } from "../utils/paths";
 
 const heroImage = assetPath("/assets/About Section Photos/radio-tulum-about-hero.webp");
 const founderImage = assetPath("/assets/About Section Photos/mandeep-collage.webp");
-const vinylHeroImage = assetPath("/assets/home/radio-tulum-goes-vinyl-hero-2026-07.png");
+const vinylHeroImage = assetPath("/assets/home/radio-tulum-goes-vinyl-ultrawide-2026-07.png");
+const vinylMobileHeroImage = assetPath("/assets/home/radio-tulum-goes-vinyl-mobile-2026-07.png");
 const appPromoImage = assetPath("/assets/home/radio-tulum-app-card-2026-07.png");
 const theSpaceImage = assetPath("/assets/the-space-hero-collage.webp");
 const privateEventsHref = withBase("/the-space#private-events");
@@ -52,52 +53,63 @@ const investigations = [
       </article>
 
       <article class="hero-slide hero-slide--vinyl" data-home-slide aria-label="Radio Tulum goes Vinyl">
-        <div
-          class="hero-slide__media hero-slide__media--vinyl"
-          aria-hidden="true"
-          style={`background: #d7bea1 url('${vinylHeroImage}') center center / cover no-repeat;`}
-        ></div>
+        <picture class="hero-slide__media hero-slide__media--vinyl" aria-hidden="true">
+          <source media="(max-width: 767px)" srcset={vinylMobileHeroImage} />
+          <img src={vinylHeroImage} alt="" loading="eager" />
+        </picture>
       </article>
 
       <article class="hero-slide hero-slide--app" data-home-slide>
-        <div class="hero-slide__media hero-slide__media--app" aria-hidden="true"></div>
-        <div class="hero-slide__veil hero-slide__veil--soft"></div>
-        <div class="hero-slide__content-wrap hero-slide__content-wrap--split hero-slide__content-wrap--app">
-          <div class="hero-slide__content hero-slide__content--app">
-            <span class="hero-slide__eyebrow">Listen anywhere</span>
-            <h2>Take the station with you.</h2>
-            <p>
-              Stream Radio Tulum from your pocket with direct access to the signal on both stores,
-              whether you're in town, in transit, or far from the jungle.
-            </p>
-            <div class="hero-slide__actions hero-slide__actions--stores">
-              <a class="hero-store-badge" href={site.apps.android} target="_blank" rel="noopener">
-                <svg viewBox="0 0 512 512" aria-hidden="true" class="hero-store-badge__icon hero-store-badge__icon--play">
-                  <path fill="#00d0ff" d="M36.6 24.8c-8.9 9.4-14.1 24-14.1 43v376.3c0 17.7 4.9 31.5 13.3 40.8L289.4 256 36.6 24.8Z"></path>
-                  <path fill="#00e676" d="M372.4 338.8 289.4 256 36.6 487.2c13.8 15 36.8 16.7 64.8 1.5l271-150Z"></path>
-                  <path fill="#ff9100" d="M372.4 338.8 454.9 293c42.6-23.7 42.6-50.3 0-73.9l-82.9-45.9L289.4 256l83 82.8Z"></path>
-                  <path fill="#ff1744" d="M372 173.2 100.5 23.7c-26.8-14.9-49.5-13.3-63.9 1.1L289.4 256 372 173.2Z"></path>
+        <div class="app-banner">
+          <header class="app-banner__header">
+            <span>Radio Tulum</span><i aria-hidden="true"></i><span>Mobile frequency</span>
+          </header>
+
+          <div class="app-banner__grid">
+            <section class="app-banner__title-block">
+              <p class="app-banner__overline">The signal, in your pocket</p>
+              <h2>Listen <em>wherever you are.</em></h2>
+              <p class="app-banner__coordinates">20°12'N 87°28'W · Tulum, Mexico</p>
+            </section>
+
+            <figure class="app-banner__visual">
+              <div class="app-banner__visual-frame">
+                <img src={appPromoImage} alt="Radio Tulum mobile app preview" loading="eager" />
+              </div>
+              <figcaption><span>Live signal</span><span>01 / 02</span></figcaption>
+            </figure>
+
+            <section class="app-banner__download">
+              <span class="app-banner__eyebrow">iOS + Android</span>
+              <p class="app-banner__intro">
+                Carry the station with you. Download the Radio Tulum app and stay close to the
+                signal, wherever the day takes you.
+              </p>
+              <div class="app-banner__actions" aria-label="Download the Radio Tulum app">
+              <a class="app-banner__store" href={site.apps.android} target="_blank" rel="noopener">
+                <svg viewBox="0 0 512 512" aria-hidden="true">
+                  <path fill="currentColor" d="M36.6 24.8c-8.9 9.4-14.1 24-14.1 43v376.3c0 17.7 4.9 31.5 13.3 40.8L289.4 256 36.6 24.8Z"></path>
+                  <path fill="currentColor" d="M372.4 338.8 289.4 256 36.6 487.2c13.8 15 36.8 16.7 64.8 1.5l271-150Z"></path>
+                  <path fill="currentColor" d="M372.4 338.8 454.9 293c42.6-23.7 42.6-50.3 0-73.9l-82.9-45.9L289.4 256l83 82.8Z"></path>
+                  <path fill="currentColor" d="M372 173.2 100.5 23.7c-26.8-14.9-49.5-13.3-63.9 1.1L289.4 256 372 173.2Z"></path>
                 </svg>
-                <span class="hero-store-badge__copy">
-                  <span class="hero-store-badge__eyebrow">Get it on</span>
-                  <span class="hero-store-badge__label">Google Play</span>
-                </span>
+                <span><small>Available on</small><strong>Google Play</strong></span>
+                <b aria-hidden="true">↗</b>
               </a>
-              <a class="hero-store-badge" href={site.apps.ios} target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="hero-store-badge__icon hero-store-badge__icon--apple">
+              <a class="app-banner__store" href={site.apps.ios} target="_blank" rel="noopener">
+                <svg viewBox="7 4 12 14" aria-hidden="true">
                   <path fill="currentColor" d="M16.84 12.99c.02 2.14 1.88 2.85 1.9 2.86-.02.05-.29 1-.95 1.98-.57.84-1.17 1.67-2.11 1.68-.92.02-1.21-.55-2.27-.55-1.06 0-1.38.53-2.25.57-.9.03-1.59-.91-2.17-1.74-1.18-1.71-2.08-4.84-.87-6.94.6-1.04 1.67-1.7 2.82-1.72.88-.02 1.72.59 2.26.59.54 0 1.55-.73 2.61-.62.45.02 1.72.18 2.53 1.37-.06.04-1.5.88-1.5 2.52Zm-1.75-6.14c.48-.58.81-1.39.72-2.19-.69.03-1.52.46-2.01 1.04-.44.51-.84 1.34-.73 2.12.78.06 1.57-.39 2.02-.97Z"></path>
                 </svg>
-                <span class="hero-store-badge__copy">
-                  <span class="hero-store-badge__eyebrow">Download on the</span>
-                  <span class="hero-store-badge__label">App Store</span>
-                </span>
+                <span><small>Available on</small><strong>App Store</strong></span>
+                <b aria-hidden="true">↗</b>
               </a>
-            </div>
+              </div>
+            </section>
           </div>
 
-          <figure class="hero-slide__device">
-            <img src={appPromoImage} alt="Radio Tulum mobile app preview" loading="eager" />
-          </figure>
+          <footer class="app-banner__footer">
+            <span>Hear the love</span><i aria-hidden="true"></i><span>Available now</span>
+          </footer>
         </div>
       </article>
     </div>
@@ -422,9 +434,10 @@ const investigations = [
 
   <style>
     .hero--home.hero-carousel {
-      --hero-nav-offset: 59px;
-      min-height: calc(100svh - var(--hero-nav-offset));
-      height: calc(100svh - var(--hero-nav-offset));
+      --hero-header-offset: 147px;
+      --hero-min-height: 560px;
+      min-height: var(--hero-min-height);
+      height: max(var(--hero-min-height), calc(100svh - var(--hero-header-offset)));
       aspect-ratio: auto;
       background: #1e1813;
       color: var(--sand-light);
@@ -432,8 +445,7 @@ const investigations = [
 
     @supports (height: 100dvh) {
       .hero--home.hero-carousel {
-        min-height: calc(100dvh - var(--hero-nav-offset));
-        height: calc(100dvh - var(--hero-nav-offset));
+        height: max(var(--hero-min-height), calc(100dvh - var(--hero-header-offset)));
       }
     }
 
@@ -484,16 +496,15 @@ const investigations = [
     }
 
     .hero-slide__media--vinyl {
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
+      background-color: #d7bea1;
     }
 
-    .hero-slide__media--app {
-      background:
-        radial-gradient(circle at 20% 24%, rgba(241, 231, 217, 0.12), transparent 28%),
-        radial-gradient(circle at 82% 18%, rgba(163, 58, 50, 0.2), transparent 26%),
-        linear-gradient(135deg, #211b16 0%, #3d2b21 52%, #76513e 100%);
+    .hero-slide__media--vinyl img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
     }
 
     .hero-slide__veil {
@@ -501,11 +512,6 @@ const investigations = [
         linear-gradient(180deg, rgba(7, 5, 4, 0.08) 0%, rgba(7, 5, 4, 0.26) 58%, rgba(7, 5, 4, 0.4) 100%),
         linear-gradient(90deg, rgba(7, 5, 4, 0.28) 0%, rgba(7, 5, 4, 0.08) 46%, rgba(7, 5, 4, 0.2) 100%);
       z-index: 1;
-    }
-
-    .hero-slide__veil--soft {
-      background:
-        linear-gradient(180deg, rgba(241, 231, 217, 0.06) 0%, rgba(33, 27, 22, 0.04) 50%, rgba(33, 27, 22, 0.18) 100%);
     }
 
     .hero-slide__content-wrap {
@@ -527,23 +533,267 @@ const investigations = [
       text-align: center;
     }
 
-    .hero-slide__content-wrap--split {
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 42vw);
-      align-items: center;
-      gap: clamp(26px, 4vw, 64px);
-    }
-
-    .hero-slide__content {
-      max-width: 560px;
-    }
-
-    .hero-slide__content--vinyl,
-    .hero-slide__content--app {
-      color: var(--ink);
-    }
-
-    .hero-slide__content--app {
+    .app-banner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      width: min(100%, 1320px);
+      height: 100%;
+      min-height: 0;
+      margin: 0 auto;
+      padding: clamp(24px, 4vh, 46px) clamp(24px, 5vw, 84px) clamp(74px, 9vh, 104px);
+      overflow: hidden;
       color: var(--sand-light);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(248, 241, 231, 0.1), transparent 26%),
+        radial-gradient(circle at 86% 72%, rgba(163, 58, 50, 0.2), transparent 32%),
+        linear-gradient(135deg, #211b16 0%, #38271f 58%, #5b3e30 100%);
+      border: 1px solid rgba(248, 241, 231, 0.18);
+      border-radius: clamp(24px, 3vw, 42px);
+      box-shadow: 0 28px 90px rgba(23, 19, 15, 0.28);
+      isolation: isolate;
+    }
+
+    .app-banner::before {
+      position: absolute;
+      inset: 18px;
+      z-index: -1;
+      border: 1px solid rgba(233, 220, 201, 0.14);
+      border-radius: clamp(16px, 2vw, 28px);
+      content: "";
+      pointer-events: none;
+    }
+
+    .app-banner__header,
+    .app-banner__footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--sand-muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    .app-banner__header i,
+    .app-banner__footer i {
+      width: 28px;
+      height: 1px;
+      background: var(--editorial-red-light);
+    }
+
+    .app-banner__grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 1.3fr) minmax(190px, 250px) minmax(260px, 1fr);
+      align-items: center;
+      gap: clamp(20px, 3vw, 54px);
+      min-height: 0;
+      padding-block: clamp(14px, 3vh, 28px);
+    }
+
+    .app-banner__title-block,
+    .app-banner__download {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 430px);
+    }
+
+    .app-banner__title-block {
+      align-items: flex-start;
+      justify-self: start;
+      text-align: left;
+    }
+
+    .app-banner__download {
+      align-items: flex-start;
+      justify-self: start;
+      text-align: left;
+    }
+
+    .app-banner__eyebrow,
+    .app-banner__overline,
+    .app-banner__store small,
+    .app-banner__visual figcaption,
+    .app-banner__coordinates {
+      font-family: "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+    }
+
+    .app-banner__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--sand-muted);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+    }
+
+    .app-banner__eyebrow::before {
+      width: 28px;
+      height: 1px;
+      background: var(--editorial-red-light);
+      content: "";
+    }
+
+    .hero-slide--app .app-banner__overline {
+      color: var(--editorial-red-light);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .hero-slide--app .app-banner h2 {
+      max-width: none;
+      margin: 10px 0 14px;
+      color: var(--sand-light);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(30px, 2.45vw, 43px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .hero-slide--app .app-banner h2 em {
+      color: var(--sand-muted);
+      font-style: italic;
+    }
+
+    .app-banner__intro {
+      max-width: 31ch;
+      color: var(--sand-muted);
+      font-family: "Montserrat", system-ui, sans-serif;
+      font-size: clamp(14px, 1.3vw, 17px);
+      line-height: 1.55;
+    }
+
+    .hero-slide--app .app-banner__coordinates {
+      margin: 0;
+      color: rgba(233, 220, 201, 0.54);
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .app-banner__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+      margin-top: clamp(20px, 2.5vw, 28px);
+    }
+
+    .app-banner__store {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 13px;
+      color: var(--sand-light);
+      border: 1px solid rgba(233, 220, 201, 0.34);
+      border-radius: 18px;
+      background: rgba(23, 19, 15, 0.24);
+      transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+    }
+
+    .app-banner__store:hover {
+      transform: translateY(-3px);
+      border-color: rgba(233, 220, 201, 0.72);
+      background: rgba(248, 241, 231, 0.1);
+    }
+
+    .app-banner__store svg {
+      width: 21px;
+      height: 21px;
+      color: var(--sand-muted);
+    }
+
+    .app-banner__store span {
+      display: grid;
+      gap: 4px;
+      line-height: 1;
+    }
+
+    .app-banner__store small {
+      color: var(--sand-muted);
+      font-size: 7px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+    }
+
+    .app-banner__store strong {
+      font-family: "Montserrat", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .app-banner__store b {
+      align-self: start;
+      color: var(--editorial-red-light);
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .app-banner__visual {
+      position: relative;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      width: auto;
+      height: clamp(275px, 44vh, 430px);
+      max-width: 100%;
+      aspect-ratio: 0.68;
+      margin: 0 auto;
+    }
+
+    .app-banner__visual-frame {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      min-height: 0;
+      border: 1px solid rgba(233, 220, 201, 0.28);
+      border-radius: 28px;
+      background: var(--sand-deep);
+      box-shadow: 0 24px 60px rgba(23, 19, 15, 0.34);
+    }
+
+    .app-banner__visual-frame::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(23, 19, 15, 0.32));
+      content: "";
+      pointer-events: none;
+    }
+
+    .app-banner__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-banner__visual figcaption {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      color: rgba(233, 220, 201, 0.64);
+      font-size: 8px;
+      letter-spacing: 0.15em;
+    }
+
+    .app-banner__footer {
+      color: rgba(233, 220, 201, 0.56);
+      font-size: 7px;
     }
 
     .hero-slide__eyebrow {
@@ -587,10 +837,6 @@ const investigations = [
       justify-content: center;
     }
 
-    .hero-slide__actions--stores {
-      gap: 10px;
-    }
-
     .hero-slide__soon {
       display: inline-flex;
       align-items: center;
@@ -614,144 +860,6 @@ const investigations = [
       border-color: rgba(248, 241, 231, 0.3);
       background: rgba(248, 241, 231, 0.08);
       color: var(--sand-light);
-    }
-
-    .hero-slide__poster,
-    .hero-slide__device {
-      margin: 0;
-      align-self: center;
-    }
-
-    .hero-slide__poster img {
-      width: min(100%, 580px);
-      margin-left: auto;
-      border-radius: 28px;
-      box-shadow: 0 34px 80px -52px rgba(33, 27, 22, 0.54);
-    }
-
-    .hero-slide__device {
-      position: relative;
-      width: 100%;
-      display: grid;
-      place-items: center;
-      padding: clamp(8px, 2vw, 24px);
-      isolation: isolate;
-    }
-
-    .hero-slide__device::before {
-      content: "";
-      position: absolute;
-      inset: 10% 8% 14%;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(248, 241, 231, 0.24), transparent 28%),
-        radial-gradient(circle at 50% 58%, rgba(163, 58, 50, 0.16), transparent 32%),
-        radial-gradient(circle at 50% 50%, rgba(118, 81, 62, 0.32), transparent 68%);
-      filter: blur(24px);
-      opacity: 0.95;
-      z-index: 0;
-      transform: scale(1.03);
-    }
-
-    .hero-slide__device::after {
-      content: "";
-      position: absolute;
-      inset: 7% 2% 5%;
-      border-radius: 36px;
-      background:
-        linear-gradient(90deg, rgba(33, 27, 22, 0.34) 0%, rgba(33, 27, 22, 0) 16%, rgba(33, 27, 22, 0) 84%, rgba(33, 27, 22, 0.3) 100%),
-        linear-gradient(180deg, rgba(33, 27, 22, 0.08) 0%, rgba(33, 27, 22, 0) 14%, rgba(33, 27, 22, 0) 86%, rgba(33, 27, 22, 0.2) 100%);
-      mix-blend-mode: multiply;
-      opacity: 0.8;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .hero-slide__device img {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 470px);
-      margin: 0 auto;
-      border-radius: 40px;
-      opacity: 0.98;
-      filter: saturate(0.96) contrast(0.94) drop-shadow(0 26px 52px rgba(7, 5, 4, 0.3));
-      -webkit-mask-image: radial-gradient(82% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.94) 72%, rgba(0, 0, 0, 0.72) 84%, rgba(0, 0, 0, 0.28) 94%, transparent 100%);
-      mask-image: radial-gradient(82% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.94) 72%, rgba(0, 0, 0, 0.72) 84%, rgba(0, 0, 0, 0.28) 94%, transparent 100%);
-    }
-
-    .hero-store-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 54px;
-      padding: 9px 16px 9px 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(248, 241, 231, 0.28);
-      background: rgba(18, 14, 11, 0.28);
-      color: var(--sand-light);
-      transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease,
-        color 0.2s ease;
-    }
-
-    .hero-store-badge:hover {
-      transform: translateY(-1px);
-      color: var(--sand-light);
-      border-color: rgba(248, 241, 231, 0.52);
-      background: rgba(248, 241, 231, 0.12);
-    }
-
-    .hero-store-badge__icon {
-      flex: 0 0 auto;
-      display: block;
-    }
-
-    .hero-store-badge__icon--play {
-      width: 22px;
-      height: 22px;
-    }
-
-    .hero-store-badge__icon--apple {
-      width: 19px;
-      height: 19px;
-    }
-
-    .hero-store-badge__copy {
-      display: grid;
-      gap: 2px;
-      line-height: 1;
-    }
-
-    .hero-store-badge__eyebrow {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.72;
-    }
-
-    .hero-store-badge__label {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      font-family: "Montserrat", system-ui, sans-serif;
-    }
-
-    .hero-store-badge__icon,
-    .hero-store-badge__copy {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-store-badge__label,
-    .hero-store-badge__eyebrow {
-      white-space: nowrap;
-    }
-
-    .hero-store-badge__icon path {
-      flex: 0 0 auto;
     }
 
     .hero-carousel__controls {
@@ -820,65 +928,165 @@ const investigations = [
       transform: scale(1.08);
     }
 
-    @media (max-width: 920px) {
-      .hero-slide__content-wrap,
-      .hero-slide__content-wrap--split {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-slide__content-wrap {
-        padding-top: clamp(116px, 24vw, 160px);
-        align-items: end;
-      }
-
-      .hero-slide__content {
-        max-width: 100%;
-      }
-
-      .hero-slide__poster,
-      .hero-slide__device {
-        width: 100%;
-      }
-
-      .hero-slide__poster img,
-      .hero-slide__device img {
-        width: min(100%, 440px);
-        margin: 0 auto;
+    @media (max-width: 1180px) {
+      .hero--home.hero-carousel {
+        --hero-header-offset: 138px;
       }
     }
 
-    @media (max-width: 640px) {
-      .hero-slide h2 {
-        max-width: 100%;
-        font-size: clamp(38px, 13vw, 58px);
+    @media (max-width: 740px) {
+      .hero--home.hero-carousel {
+        --hero-header-offset: clamp(122px, calc(9.55vw + 65px), 138px);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .app-banner__grid {
+        grid-template-columns: minmax(250px, 1fr) minmax(180px, 220px) minmax(220px, 1fr);
+        gap: clamp(18px, 3vw, 36px);
       }
 
-      .hero-slide__content-wrap {
-        padding:
-          clamp(118px, 30vw, 160px)
-          18px
-          clamp(94px, 18vw, 132px);
+      .hero-slide--app .app-banner h2 {
+        font-size: clamp(26px, 2.8vw, 36px);
       }
 
-      .hero-slide__content-wrap--interview {
-        padding-top: clamp(118px, 30vw, 160px);
+      .app-banner__store {
+        min-width: 0;
+      }
+    }
+
+    @media (max-height: 760px) and (min-width: 681px) {
+      .app-banner {
+        padding-top: 24px;
+        padding-bottom: 76px;
       }
 
-      .hero-slide__actions--stores {
-        flex-direction: column;
-        align-items: stretch;
+      .hero-slide--app .app-banner h2 {
+        font-size: clamp(26px, 2.6vw, 34px);
       }
 
-      .hero-store-badge {
+      .app-banner__visual {
+        height: clamp(270px, 43vh, 350px);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-slide__media--vinyl img {
+        object-fit: cover;
+        object-position: center top;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero--home.hero-carousel {
+        --hero-min-height: 820px;
+      }
+
+      .app-banner {
+        padding: 28px 20px 88px;
+        text-align: center;
+      }
+
+      .app-banner__grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 22px;
+      }
+
+      .app-banner__title-block,
+      .app-banner__download {
+        align-items: center;
+        justify-self: center;
         width: 100%;
-        justify-content: flex-start;
+        text-align: center;
       }
+
+      .app-banner__eyebrow {
+        font-size: 8px;
+      }
+
+      .hero-slide--app .app-banner__overline { font-size: 8px; }
+
+      .hero-slide--app .app-banner h2 {
+        max-width: none;
+        margin-block: 10px 16px;
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .app-banner__intro {
+        max-width: 35ch;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .app-banner__actions {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        width: 100%;
+        margin-top: 22px;
+      }
+
+      .app-banner__store {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 58px;
+        padding: 9px 10px;
+        text-align: left;
+      }
+
+      .app-banner__store strong {
+        font-size: 12px;
+      }
+
+      .app-banner__store b {
+        display: none;
+      }
+
+      .app-banner__visual {
+        display: block;
+        order: 3;
+        width: min(74vw, 300px);
+        height: auto;
+        aspect-ratio: auto;
+      }
+
+      .app-banner__visual-frame {
+        height: auto;
+        aspect-ratio: 0.72;
+      }
+
+      .app-banner__download { order: 2; }
+      .hero-slide--app .app-banner__overline { letter-spacing: 0.2em; white-space: nowrap; }
 
       .hero-carousel__controls {
         bottom: 14px;
         gap: 10px;
         padding: 7px 10px;
       }
+    }
+
+    @media (max-width: 560px) {
+      .hero--home.hero-carousel {
+        --hero-header-offset: clamp(152px, calc(10vw + 120px), 176px);
+      }
+    }
+
+    @media (max-width: 680px) and (max-height: 700px) {
+      .hero--home.hero-carousel {
+        --hero-min-height: 700px;
+      }
+
+      .app-banner {
+        padding-top: 24px;
+      }
+
+      .hero-slide--app .app-banner h2 { font-size: clamp(22px, 6.4vw, 29px); }
+      .app-banner__intro { font-size: 12px; }
+      .app-banner__actions { margin-top: 16px; }
+      .app-banner__visual { width: min(58vw, 230px); }
     }
 
     .home-intro {

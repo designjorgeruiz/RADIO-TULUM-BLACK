@@ -1,0 +1,1443 @@
+---
+import MagLangToggle from "./MagLangToggle.astro";
+import type { ArtistArticle } from "../data/magazine";
+import { withBase } from "../utils/paths";
+
+const { article } = Astro.props as { article: ArtistArticle };
+const { profile } = article;
+const soundcloudSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(profile.live.audioUrl)}&color=%23973f35&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false`;
+const canonicalOrigin = Astro.site ?? new URL("https://www.radiotulum.com");
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: `${profile.name} · Radio Tulum Magazine`,
+  description: article.dek.en,
+  url: new URL(`/magazine/${article.slug}`, canonicalOrigin).toString(),
+  mainEntity: {
+    "@type": "Person",
+    name: profile.name,
+    image: new URL(article.hero, canonicalOrigin).toString(),
+    jobTitle: profile.role.en,
+    sameAs: profile.links.map((link) => link.href),
+    subjectOf: {
+      "@type": "Event",
+      name: profile.live.format.en,
+      ...(profile.live.isoDate ? { startDate: profile.live.isoDate } : {}),
+      location: {
+        "@type": "Place",
+        name: "Radio Tulum",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Tulum",
+          addressCountry: "MX",
+        },
+      },
+    },
+  },
+});
+---
+
+<article class="artist-feature">
+  <script type="application/ld+json" set:html={structuredData}></script>
+  <section class="af-hero" aria-labelledby="artist-title">
+    <img
+      class="af-hero-image"
+      src={article.hero}
+      alt={`Portrait of ${profile.name}`}
+      width="1016"
+      height="1280"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="af-hero-nav">
+      <a href={withBase("/magazine")} class="af-back">
+        <span aria-hidden="true">←</span>
+        <span>Magazine</span>
+      </a>
+      <MagLangToggle />
+    </div>
+    <div class="af-hero-copy">
+      <span class="af-series">
+        <span class="t-en">Artist feature · Nº {article.number}</span>
+        <span class="t-es">Perfil de artista · Nº {article.number}</span>
+      </span>
+      <h1 id="artist-title">{profile.name}</h1>
+      <p>
+        <span class="t-en">{profile.role.en}</span>
+        <span class="t-es">{profile.role.es}</span>
+      </p>
+    </div>
+    <span class="af-photo-credit">{profile.portraitCredit}</span>
+    <a class="af-scroll" href="#artist-introduction">
+      <span class="t-en">Enter the story</span>
+      <span class="t-es">Entrar a la historia</span>
+      <span aria-hidden="true">↓</span>
+    </a>
+  </section>
+
+  <section class="af-intro af-section" id="artist-introduction" data-reveal>
+    <div class="af-chapter">
+      <span>01</span>
+      <span class="t-en">The signal</span>
+      <span class="t-es">La señal</span>
+    </div>
+    <div class="af-intro-copy">
+      <p class="af-lead">
+        <span class="t-en">{profile.introduction.en}</span>
+        <span class="t-es">{profile.introduction.es}</span>
+      </p>
+      <p class="af-location">
+        <span class="t-en">{profile.location.en}</span>
+        <span class="t-es">{profile.location.es}</span>
+      </p>
+    </div>
+    <dl class="af-facts">
+      {profile.facts.map((fact) => (
+        <div>
+          <dt>
+            <span class="t-en">{fact.label.en}</span>
+            <span class="t-es">{fact.label.es}</span>
+          </dt>
+          <dd>
+            <span class="t-en">{fact.value.en}</span>
+            <span class="t-es">{fact.value.es}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="af-origins af-section" data-reveal>
+    <div class="af-origins-media">
+      <img
+        src={profile.origins.image}
+        alt={profile.origins.imageAlt.en}
+        width="1080"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+      <span>{profile.name} · Tulum</span>
+    </div>
+    <div class="af-origins-copy">
+      <div class="af-chapter">
+        <span>02</span>
+        <span class="t-en">Origins</span>
+        <span class="t-es">Orígenes</span>
+      </div>
+      <h2>
+        <span class="t-en">{profile.origins.title.en}</span>
+        <span class="t-es">{profile.origins.title.es}</span>
+      </h2>
+      <p>
+        <span class="t-en">{profile.origins.body.en}</span>
+        <span class="t-es">{profile.origins.body.es}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="af-timeline-band">
+    <div class="af-section af-timeline-wrap" data-reveal>
+      <div class="af-section-head">
+        <div class="af-chapter af-chapter-light">
+          <span>03</span>
+          <span class="t-en">Discovery & evolution</span>
+          <span class="t-es">Descubrimiento y evolución</span>
+        </div>
+        <h2>
+          <span class="t-en">A life heard in crossings.</span>
+          <span class="t-es">Una vida escuchada en los cruces.</span>
+        </h2>
+      </div>
+      <ol class="af-timeline" aria-label="Artist timeline">
+        {profile.timeline.map((item) => (
+          <li>
+            <span class="af-marker">{item.marker}</span>
+            <h3>
+              <span class="t-en">{item.title.en}</span>
+              <span class="t-es">{item.title.es}</span>
+            </h3>
+            <p>
+              <span class="t-en">{item.body.en}</span>
+              <span class="t-es">{item.body.es}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="af-quote af-section" data-reveal>
+    <span class="af-quote-mark" aria-hidden="true">“</span>
+    <blockquote>
+      <p>
+        <span class="t-en">{profile.quote.en}</span>
+        <span class="t-es">{profile.quote.es}</span>
+      </p>
+      <cite>{profile.quoteCredit}</cite>
+    </blockquote>
+  </section>
+
+  <section class="af-vocabulary af-section" data-reveal>
+    <div class="af-section-head">
+      <div class="af-chapter">
+        <span>04</span>
+        <span class="t-en">Finding a voice</span>
+        <span class="t-es">Encontrar una voz</span>
+      </div>
+      <h2>
+        <span class="t-en">Three elements. One vocabulary.</span>
+        <span class="t-es">Tres elementos. Un vocabulario.</span>
+      </h2>
+    </div>
+    <div class="af-vocabulary-grid">
+      {profile.vocabulary.map((item, index) => (
+        <div>
+          <span class="af-vocabulary-index">0{index + 1}</span>
+          <h3>
+            <span class="t-en">{item.title.en}</span>
+            <span class="t-es">{item.title.es}</span>
+          </h3>
+          <p>
+            <span class="t-en">{item.body.en}</span>
+            <span class="t-es">{item.body.es}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="af-works af-section" data-reveal>
+    <div class="af-section-head">
+      <div class="af-chapter">
+        <span>05</span>
+        <span class="t-en">Selected work</span>
+        <span class="t-es">Obra seleccionada</span>
+      </div>
+      <h2>
+        <span class="t-en">The practice, in public.</span>
+        <span class="t-es">La práctica, en público.</span>
+      </h2>
+    </div>
+    <div class="af-work-list">
+      {profile.works.map((work) => (
+        work.href ? (
+          <a
+            href={work.href}
+            target="_blank"
+            rel="noreferrer"
+            class:list={{ "is-radio-tulum": work.radioTulum }}
+          >
+            <span class="af-work-year">{work.year}</span>
+            <strong>{work.title}</strong>
+            <span>
+              <span class="t-en">{work.type.en}</span>
+              <span class="t-es">{work.type.es}</span>
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          <div class:list={{ "is-radio-tulum": work.radioTulum }}>
+            <span class="af-work-year">{work.year}</span>
+            <strong>{work.title}</strong>
+            <span>
+              <span class="t-en">{work.type.en}</span>
+              <span class="t-es">{work.type.es}</span>
+            </span>
+            <span aria-hidden="true">—</span>
+          </div>
+        )
+      ))}
+    </div>
+    <div class="af-collaborations">
+      <span class="af-collaborations-label">
+        <span class="t-en">Selected collaborators</span>
+        <span class="t-es">Colaboradores seleccionados</span>
+      </span>
+      <div class="af-collaborations-list">
+        {profile.collaborations.map((collaboration) => (
+          <div>
+            <strong>{collaboration.name}</strong>
+            <span>
+              <span class="t-en">{collaboration.note.en}</span>
+              <span class="t-es">{collaboration.note.es}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="af-film-band">
+    <div class="af-film af-section" data-reveal>
+      <div class="af-film-copy">
+        <div class="af-chapter af-chapter-light">
+          <span>06</span>
+          <span class="t-en">Field notes</span>
+          <span class="t-es">Notas de campo</span>
+        </div>
+        <h2>{profile.film.title}</h2>
+        <p>
+          <span class="t-en">{profile.film.body.en}</span>
+          <span class="t-es">{profile.film.body.es}</span>
+        </p>
+        <p class="af-film-credits">
+          <span class="t-en">{profile.film.credits.en}</span>
+          <span class="t-es">{profile.film.credits.es}</span>
+        </p>
+      </div>
+      <div class="af-film-frame">
+        {profile.film.youtubeId ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${profile.film.youtubeId}`}
+            title={`${profile.film.title} video`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        ) : (
+          <iframe
+            src={`https://player.vimeo.com/video/${profile.film.vimeoId}?dnt=1&title=0&byline=0&portrait=0`}
+            title={`${profile.film.title} trailer`}
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="af-live-band">
+    <div class="af-live af-section" data-reveal>
+      <div class="af-live-heading">
+        <div class="af-chapter af-chapter-live">
+          <span>07</span>
+          <span class="t-en">The centre of the story</span>
+          <span class="t-es">El centro de la historia</span>
+        </div>
+        <h2>
+          <span class="t-en">{profile.live.title.en}</span>
+          <span class="t-es">{profile.live.title.es}</span>
+        </h2>
+      </div>
+      <div class="af-live-main">
+        <figure class="af-live-video">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster={profile.live.videoPosterUrl}
+            aria-label={`${profile.name} · ${profile.live.format.en}`}
+          >
+            <source src={profile.live.videoUrl} type="video/mp4" />
+            <a href={profile.live.videoUrl}>
+              <span class="t-en">Open the performance video</span>
+              <span class="t-es">Abrir el video de la actuación</span>
+            </a>
+          </video>
+          <figcaption>
+            <span>
+              <span class="t-en">{profile.live.caption.en}</span>
+              <span class="t-es">{profile.live.caption.es}</span>
+            </span>
+            <span>Radio Tulum archive</span>
+          </figcaption>
+        </figure>
+        <div class="af-live-copy">
+          <dl>
+            <div><dt>Date</dt><dd>{profile.live.date}</dd></div>
+            <div><dt>Venue</dt><dd>{profile.live.venue}</dd></div>
+            <div>
+              <dt>Format</dt>
+              <dd>
+                <span class="t-en">{profile.live.format.en}</span>
+                <span class="t-es">{profile.live.format.es}</span>
+              </dd>
+            </div>
+          </dl>
+          <p class="af-live-story">
+            <span class="t-en">{profile.live.body.en}</span>
+            <span class="t-es">{profile.live.body.es}</span>
+          </p>
+          <p class="af-archive-note">
+            <span class="t-en">{profile.live.archiveNote.en}</span>
+            <span class="t-es">{profile.live.archiveNote.es}</span>
+          </p>
+        </div>
+      </div>
+      <div class="af-audio">
+        <span>
+          <span class="t-en">Companion listening</span>
+          <span class="t-es">Escucha complementaria</span>
+        </span>
+        <iframe
+          width="100%"
+          height="110"
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay"
+          src={soundcloudSrc}
+          title={`${profile.name} on SoundCloud`}
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-coda af-section" data-reveal>
+    <div class="af-chapter">
+      <span>08</span>
+      <span class="t-en">What remains in motion</span>
+      <span class="t-es">Lo que permanece en movimiento</span>
+    </div>
+    <h2>
+      <span class="t-en">The route continues.</span>
+      <span class="t-es">La ruta continúa.</span>
+    </h2>
+    <p>
+      <span class="t-en">{profile.currentDirection.en}</span>
+      <span class="t-es">{profile.currentDirection.es}</span>
+    </p>
+    <div class="af-links">
+      {profile.links.map((link) => (
+        <a href={link.href} target="_blank" rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
+      ))}
+    </div>
+  </section>
+
+  <footer class="af-colophon">
+    <div>
+      <span class="af-colophon-title">Research notes</span>
+      <span class="t-en">Facts were checked against the artist's published profiles and public event archive.</span>
+      <span class="t-es">Los datos fueron cotejados con perfiles publicados por el artista y el archivo público de eventos.</span>
+    </div>
+    <div class="af-sources">
+      {profile.sources.map((source) => (
+        <a href={source.href} target="_blank" rel="noreferrer">{source.label}</a>
+      ))}
+    </div>
+    <a href={withBase("/magazine")} class="af-return">
+      <span aria-hidden="true">←</span>
+      <span class="t-en">Return to Magazine</span>
+      <span class="t-es">Volver a Magazine</span>
+    </a>
+  </footer>
+</article>
+
+<style>
+  .artist-feature :global(.t-es) { display: none; }
+  :global(html[data-mag-lang="es"]) .artist-feature :global(.t-en) { display: none; }
+  :global(html[data-mag-lang="es"]) .artist-feature :global(.t-es) { display: inline; }
+
+  .artist-feature {
+    --af-red: #7f261f;
+    --af-red-bright: #a74437;
+    --af-night: #191714;
+    --af-display-size: 104px;
+    --af-title-size: 60px;
+    --af-lead-size: 38px;
+    --af-quote-size: 54px;
+    --af-live-title-size: 80px;
+    background: var(--sand);
+    color: var(--ink);
+  }
+
+  .af-section {
+    width: min(100%, 1240px);
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 58px);
+  }
+
+  .af-hero {
+    position: relative;
+    height: clamp(540px, 68svh, 700px);
+    overflow: hidden;
+    background: var(--af-night);
+    color: #fffaf2;
+  }
+
+  .af-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 36%;
+    filter: grayscale(1) brightness(0.61) contrast(1.08);
+  }
+
+  .af-hero-nav,
+  .af-hero-copy,
+  .af-photo-credit,
+  .af-scroll {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .af-hero-nav {
+    top: 0;
+    left: 50%;
+    width: min(100%, 1240px);
+    padding: 22px clamp(20px, 4vw, 58px);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 250, 242, 0.3);
+  }
+
+  .af-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .af-hero-copy {
+    left: max(20px, calc((100% - 1240px) / 2 + 58px));
+    bottom: clamp(82px, 13vh, 132px);
+    max-width: 790px;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.42);
+  }
+
+  .af-series,
+  .af-chapter,
+  .af-photo-credit,
+  .af-scroll,
+  .af-location,
+  .af-colophon-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .af-series {
+    display: block;
+    margin-bottom: 15px;
+    color: #f2afa5;
+  }
+
+  .af-hero h1 {
+    max-width: 10ch;
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: var(--af-display-size);
+    font-weight: 500;
+    line-height: 0.84;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  .af-hero-copy p {
+    margin-top: 28px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .af-photo-credit {
+    right: clamp(20px, 4vw, 58px);
+    bottom: 24px;
+    opacity: 0.68;
+    font-size: 8px;
+  }
+
+  .af-scroll {
+    left: max(20px, calc((100% - 1240px) / 2 + 58px));
+    bottom: 24px;
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    color: inherit;
+  }
+
+  .af-chapter {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    color: var(--af-red-bright);
+  }
+
+  .af-chapter > span:first-child {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: 0;
+  }
+
+  .af-intro {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.52fr) minmax(0, 2.4fr) minmax(280px, 0.95fr);
+    gap: clamp(28px, 3.5vw, 52px);
+    padding-top: clamp(72px, 8vw, 104px);
+    padding-bottom: clamp(82px, 9vw, 116px);
+  }
+
+  .af-lead {
+    max-width: 27ch;
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: var(--af-lead-size);
+    line-height: 1.1;
+    text-wrap: pretty;
+  }
+
+  .af-location {
+    margin-top: 34px;
+    color: var(--ink-soft);
+  }
+
+  .af-facts {
+    margin: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .af-facts div {
+    padding: 18px 0 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .af-facts dt {
+    margin-bottom: 9px;
+    color: var(--af-red-bright);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .af-facts dd {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .af-origins {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    gap: clamp(46px, 8vw, 120px);
+    align-items: center;
+    padding-bottom: clamp(84px, 10vw, 120px);
+  }
+
+  .af-origins-media {
+    width: min(100%, 620px);
+  }
+
+  .af-origins-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .af-origins-media > span,
+  .af-live figcaption {
+    display: block;
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .af-origins-copy {
+    padding-top: 12%;
+  }
+
+  .af-origins h2,
+  .af-section-head h2,
+  .af-film h2,
+  .af-live h2,
+  .af-coda h2 {
+    margin: 24px 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: var(--af-title-size);
+    font-weight: 500;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .af-origins-copy > p,
+  .af-film-copy > p,
+  .af-coda > p {
+    max-width: 58ch;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .af-timeline-band {
+    padding-block: clamp(72px, 8vw, 96px);
+    overflow: hidden;
+    background: var(--af-night);
+    color: #f8f0e5;
+  }
+
+  .af-chapter-light { color: #d67f70; }
+
+  .af-section-head {
+    display: grid;
+    grid-template-columns: 0.8fr 2fr;
+    gap: 34px;
+    align-items: start;
+  }
+
+  .af-section-head h2 {
+    max-width: 11ch;
+    margin-top: 0;
+  }
+
+  @media (min-width: 901px) {
+    :is(.af-timeline-wrap, .af-vocabulary, .af-works) .af-section-head h2 {
+      max-width: none;
+      font-size: clamp(46px, 4.4vw, var(--af-title-size));
+      white-space: nowrap;
+    }
+  }
+
+  .af-timeline {
+    display: grid;
+    grid-auto-columns: minmax(250px, 1fr);
+    grid-auto-flow: column;
+    gap: 0;
+    margin: 52px 0 0;
+    padding: 0 0 20px;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .af-timeline li {
+    min-height: 224px;
+    padding: 25px 34px 0 0;
+    border-top: 1px solid rgba(248, 240, 229, 0.34);
+    scroll-snap-align: start;
+  }
+
+  .af-timeline li + li { padding-left: 28px; }
+
+  .af-marker {
+    display: block;
+    margin-bottom: 30px;
+    color: #d67f70;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-style: italic;
+  }
+
+  .af-timeline h3,
+  .af-vocabulary h3 {
+    margin: 0 0 12px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .af-timeline p,
+  .af-vocabulary p {
+    max-width: 32ch;
+    margin: 0;
+    color: rgba(248, 240, 229, 0.7);
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .af-quote {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 500px;
+    text-align: center;
+  }
+
+  .af-quote-mark {
+    position: absolute;
+    top: 54px;
+    color: var(--af-red-bright);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 104px;
+    line-height: 1;
+    opacity: 0.3;
+  }
+
+  .af-quote blockquote { max-width: 900px; margin: 0; }
+
+  .af-quote p {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: var(--af-quote-size);
+    font-style: italic;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .af-quote cite {
+    display: block;
+    margin-top: 28px;
+    font-style: normal;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .af-vocabulary,
+  .af-works {
+    padding-top: clamp(68px, 8vw, 92px);
+    padding-bottom: clamp(82px, 9vw, 112px);
+    border-top: 1px solid var(--line);
+  }
+
+  .af-vocabulary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 52px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .af-vocabulary-grid > div {
+    padding: 26px 32px 10px 0;
+  }
+
+  .af-vocabulary-grid > div + div {
+    padding-left: 32px;
+    border-left: 1px solid var(--line);
+  }
+
+  .af-vocabulary-index {
+    display: block;
+    margin-bottom: 36px;
+    color: var(--af-red-bright);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    font-style: italic;
+  }
+
+  .af-vocabulary p { color: var(--ink-soft); }
+
+  .af-work-list {
+    margin-top: 44px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .af-work-list > a,
+  .af-work-list > div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1.6fr) minmax(180px, 0.8fr) 24px;
+    gap: 20px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .af-work-list > a { transition: color 0.2s ease, padding 0.2s ease; }
+  .af-work-list > a:hover { padding-left: 8px; color: var(--af-red-bright); }
+
+  .af-work-list > .is-radio-tulum {
+    padding-inline: 20px;
+    background: var(--af-red);
+    border-bottom-color: var(--af-red);
+    color: #fff8ee;
+  }
+
+  .af-work-list > a.is-radio-tulum {
+    transition: background 0.2s ease;
+  }
+
+  .af-work-list > a.is-radio-tulum:hover {
+    padding-left: 20px;
+    background: #681f1a;
+    color: #fff8ee;
+  }
+
+  .af-work-list > .is-radio-tulum .af-work-year,
+  .af-work-list > .is-radio-tulum > span {
+    color: #f0b0a4;
+  }
+
+  .af-work-year,
+  .af-work-list > a > span,
+  .af-work-list > div > span {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .af-work-list strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-weight: 500;
+  }
+
+  .af-collaborations {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 34px;
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .af-collaborations-label {
+    color: var(--af-red-bright);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .af-collaborations-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 34px;
+  }
+
+  .af-collaborations-list > div {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1.3fr);
+    gap: 18px;
+    padding: 0 0 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .af-collaborations-list strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .af-collaborations-list span {
+    color: var(--ink-soft);
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .af-film-band {
+    padding-block: clamp(72px, 8vw, 96px);
+    background: #28241f;
+    color: #f8f0e5;
+  }
+
+  .af-film {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(44px, 7vw, 100px);
+    align-items: end;
+  }
+
+  .af-film h2 {
+    margin-bottom: 20px;
+    font-size: 54px;
+    white-space: nowrap;
+  }
+  .af-film-copy > p { color: rgba(248, 240, 229, 0.72); }
+
+  .af-film-copy .af-film-credits {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(248, 240, 229, 0.35);
+    color: #f8f0e5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.8;
+    text-transform: uppercase;
+  }
+
+  .af-film-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  .af-film-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .af-live-band {
+    padding-block: clamp(56px, 6vw, 76px);
+    background: var(--af-red);
+    color: #fff8ee;
+  }
+
+  .af-chapter-live { color: #f0b0a4; }
+
+  .af-live-heading {
+    display: grid;
+    grid-template-columns: 0.65fr 2fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: clamp(30px, 3.5vw, 42px);
+  }
+
+  .af-live h2 {
+    max-width: 10ch;
+    margin-top: 0;
+    font-size: var(--af-live-title-size);
+    line-height: 0.94;
+  }
+
+  @media (min-width: 901px) {
+    .af-live h2 {
+      max-width: none;
+      font-size: clamp(60px, 5.6vw, var(--af-live-title-size));
+      white-space: nowrap;
+    }
+  }
+
+  .af-live-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+    gap: clamp(30px, 4vw, 54px);
+    align-items: start;
+  }
+
+  .af-live figure { margin: 0; }
+
+  .af-live-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #110d0b;
+    object-fit: cover;
+    accent-color: #f0b0a4;
+  }
+
+  .af-live figcaption { color: rgba(255, 248, 238, 0.6); }
+
+  .af-live-video figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: baseline;
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .af-live-copy dl {
+    margin: 0 0 28px;
+    border-top: 1px solid rgba(255, 248, 238, 0.54);
+  }
+
+  .af-live-copy dl div {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 248, 238, 0.24);
+  }
+
+  .af-live-copy dt {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .af-live-copy dd {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+  }
+
+  .af-live-story {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .af-archive-note {
+    margin: 24px 0 0;
+    padding-left: 18px;
+    border-left: 2px solid #f0b0a4;
+    color: rgba(255, 248, 238, 0.72);
+    font-size: 11px;
+    line-height: 1.75;
+  }
+
+  .af-audio {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 22px;
+    align-items: center;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 248, 238, 0.5);
+  }
+
+  .af-audio > span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .af-audio iframe { border: 0; }
+
+  .af-coda {
+    padding-top: clamp(84px, 10vw, 120px);
+    padding-bottom: clamp(88px, 10vw, 124px);
+  }
+
+  .af-coda h2 { max-width: 11ch; }
+  .af-coda > p { max-width: 62ch; margin-left: 28%; }
+
+  .af-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    margin: 50px 0 0 28%;
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .af-links a,
+  .af-sources a,
+  .af-return {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .af-links a:hover,
+  .af-sources a:hover,
+  .af-return:hover { color: var(--af-red-bright); }
+
+  .af-colophon {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 40px;
+    padding: 34px max(20px, calc((100% - 1124px) / 2));
+    border-top: 1px solid var(--line);
+    background: #e7dac6;
+  }
+
+  .af-colophon > div:first-child {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .af-colophon-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--af-red-bright);
+  }
+
+  .af-sources {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .af-return {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    .artist-feature {
+      --af-display-size: 84px;
+      --af-title-size: 52px;
+      --af-lead-size: 36px;
+      --af-quote-size: 46px;
+      --af-live-title-size: 68px;
+    }
+
+    .af-intro {
+      grid-template-columns: 0.45fr 1.55fr;
+    }
+
+    .af-facts {
+      grid-column: 2;
+    }
+
+    .af-origins,
+    .af-film,
+    .af-live-main {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .af-film h2 { font-size: 46px; }
+
+    .af-vocabulary-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .af-vocabulary-grid > div,
+    .af-vocabulary-grid > div + div {
+      display: grid;
+      grid-template-columns: 70px 0.8fr 1.2fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .af-vocabulary-index { margin: 0; }
+    .af-work-list > a,
+    .af-work-list > div {
+      grid-template-columns: 110px minmax(0, 1fr) 24px;
+    }
+
+    .af-work-list > a > span:nth-child(3),
+    .af-work-list > div > span:nth-child(3) {
+      grid-column: 2;
+    }
+
+    .af-collaborations {
+      grid-template-columns: 140px 1fr;
+    }
+
+    .af-collaborations-list {
+      grid-template-columns: 1fr;
+    }
+
+    .af-coda > p,
+    .af-links { margin-left: 18%; }
+  }
+
+  @media (max-width: 680px) {
+    .artist-feature {
+      --af-display-size: 58px;
+      --af-title-size: 40px;
+      --af-lead-size: 30px;
+      --af-quote-size: 36px;
+      --af-live-title-size: 50px;
+    }
+
+    .af-hero {
+      height: 580px;
+    }
+
+    .af-hero-image {
+      object-position: 52% center;
+      filter: grayscale(1) brightness(0.54) contrast(1.08);
+    }
+
+    .af-hero-nav {
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .af-hero-copy {
+      left: 20px;
+      right: 20px;
+      bottom: 92px;
+    }
+
+    .af-hero h1 {
+      font-size: var(--af-display-size);
+      line-height: 0.88;
+    }
+
+    .af-hero-copy p {
+      max-width: 26ch;
+      font-size: 9px;
+      line-height: 1.6;
+    }
+
+    .af-photo-credit {
+      display: none;
+    }
+
+    .af-scroll { left: 20px; }
+
+    .af-intro,
+    .af-origins,
+    .af-section-head,
+    .af-film,
+    .af-live-heading,
+    .af-live-main,
+    .af-audio,
+    .af-colophon {
+      grid-template-columns: 1fr;
+    }
+
+    .af-intro { gap: 34px; }
+    .af-intro {
+      padding-top: 62px;
+      padding-bottom: 76px;
+    }
+    .af-intro-copy,
+    .af-facts { grid-column: 1; }
+
+    .af-lead {
+      max-width: none;
+      font-size: var(--af-lead-size);
+    }
+
+    .af-origins-media { width: 88%; }
+    .af-origins-copy { padding-top: 0; }
+    .af-origins { padding-bottom: 76px; }
+
+    .af-origins h2,
+    .af-section-head h2,
+    .af-film h2,
+    .af-coda h2 {
+      font-size: var(--af-title-size);
+    }
+
+    .af-timeline {
+      grid-auto-columns: 82%;
+      margin-top: 38px;
+    }
+
+    .af-quote {
+      min-height: 410px;
+    }
+
+    .af-quote p { font-size: var(--af-quote-size); }
+
+    .af-timeline-band,
+    .af-film-band {
+      padding-block: 68px;
+    }
+
+    .af-vocabulary,
+    .af-works {
+      padding-top: 64px;
+      padding-bottom: 78px;
+    }
+
+    .af-vocabulary-grid { margin-top: 44px; }
+    .af-vocabulary-grid > div,
+    .af-vocabulary-grid > div + div {
+      grid-template-columns: 42px 1fr;
+    }
+
+    .af-vocabulary-grid p { grid-column: 2; }
+
+    .af-work-list > a,
+    .af-work-list > div {
+      grid-template-columns: 1fr 22px;
+      gap: 8px 16px;
+    }
+
+    .af-work-year,
+    .af-work-list strong,
+    .af-work-list > a > span:nth-child(3),
+    .af-work-list > div > span:nth-child(3) {
+      grid-column: 1;
+    }
+
+    .af-work-list > a > span:last-child,
+    .af-work-list > div > span:last-child {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .af-collaborations {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .af-collaborations-list > div {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .af-film-copy { order: 2; }
+    .af-film-frame { order: 1; }
+
+    .af-live h2 {
+      max-width: none;
+      font-size: var(--af-live-title-size);
+    }
+
+    .af-live-band { padding-block: 56px; }
+
+    .af-live-main { gap: 28px; }
+
+    .af-live-video figcaption {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .af-audio { gap: 16px; }
+    .af-live-story { font-size: 22px; }
+    .af-coda > p,
+    .af-links { margin-left: 0; }
+
+    .af-coda {
+      padding-top: 80px;
+      padding-bottom: 86px;
+    }
+
+    .af-colophon {
+      gap: 28px;
+      padding: 32px 20px 42px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    function initArtistFeature() {
+      const root = document.querySelector(".artist-feature");
+      if (!root || root.dataset.revealBound) return;
+      root.dataset.revealBound = "1";
+
+      const sections = root.querySelectorAll("[data-reveal]");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        sections.forEach((section) => section.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    initArtistFeature();
+    document.addEventListener("astro:page-load", initArtistFeature);
+  })();
+</script>

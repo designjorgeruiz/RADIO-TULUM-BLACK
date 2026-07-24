@@ -2,36 +2,137 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MagLangToggle from "../../components/MagLangToggle.astro";
 import { articles, featuredArticle, otherArticles, sections } from "../../data/magazine";
-import { withBase } from "../../utils/paths";
+import { assetPath, withBase } from "../../utils/paths";
 
+const artistProfiles = articles.filter((article) => article.format === "artist-profile");
 const grouped = sections
   .map((section) => ({
     ...section,
-    items: otherArticles.filter((article) => article.section === section.key),
+    items: otherArticles.filter(
+      (article) => article.section === section.key && article.format !== "artist-profile"
+    ),
   }))
   .filter((section) => section.items.length > 0);
+const magazineFallbackImage = assetPath(
+  "/assets/source-site/uploads/8/1/1/6/81161752/main-poster.webp"
+);
 ---
 
 <BaseLayout
   title="Magazine"
-  description="Radio Tulum Magazine — an editorial journal of past events, flyers, photography and film from the independent frequency of Tulum."
+  description="Radio Tulum Magazine — artist profiles, photography, film and stories from the independent frequency of Tulum."
   image={featuredArticle.hero}
 >
   <section class="page-intro">
     <div class="page-intro-inner">
-      <span class="section-eyebrow">Archive journal</span>
+      <span class="section-eyebrow">Independent journal</span>
       <h1>Magazine</h1>
       <p>
-        Flyers, photography, event memories and show artwork from the Radio Tulum archive,
-        organized as stories but styled like the rest of the station.
+        Artist profiles, photography, films and living documents from the Radio Tulum frequency.
       </p>
       <div class="mag-controls">
         <span class="mag-controls-copy">
-          <span class="t-en">{articles.length} stories in the current archive</span>
-          <span class="t-es">{articles.length} historias en el archivo actual</span>
+          <span class="t-en">{articles.length} stories on the current frequency</span>
+          <span class="t-es">{articles.length} historias en la frecuencia actual</span>
         </span>
         <MagLangToggle />
       </div>
+    </div>
+  </section>
+
+  <section class="artist-editorial">
+    <div class="artist-editorial-head">
+      <span class="section-eyebrow">
+        <span class="t-en">Artist features</span>
+        <span class="t-es">Perfiles de artistas</span>
+      </span>
+      <h2>
+        <span class="t-en">A closer frequency.</span>
+        <span class="t-es">Una frecuencia más cercana.</span>
+      </h2>
+      <p>
+        <span class="t-en">Long-form portraits of the artists shaping the sound around Radio Tulum.</span>
+        <span class="t-es">Retratos de largo aliento sobre los artistas que dan forma al sonido alrededor de Radio Tulum.</span>
+      </p>
+    </div>
+
+    <div class="artist-editorial-list">
+      {artistProfiles.map((article) => (
+        <article class="artist-editorial-story">
+          <a
+            class="artist-editorial-portrait-link"
+            href={withBase(`/magazine/${article.slug}`)}
+            aria-label={`Explore the ${article.title.en} artist profile`}
+          >
+            <figure>
+              <img
+                src={article.hero}
+                alt={article.title.en}
+                width="1016"
+                height="1280"
+                loading="eager"
+                decoding="async"
+                style={article.heroPosition ? `object-position:${article.heroPosition}` : undefined}
+              />
+              <span class="artist-editorial-number">Nº {article.number}</span>
+              <span class="artist-editorial-image-note">
+                <span class="t-en">{article.cardImageNote?.en ?? "Radio Tulum portrait"}</span>
+                <span class="t-es">{article.cardImageNote?.es ?? "Retrato Radio Tulum"}</span>
+              </span>
+            </figure>
+          </a>
+          <div class="artist-editorial-copy">
+            <div class="artist-editorial-kicker">
+              <span class="artist-editorial-label">
+                <span class="t-en">{article.category.en}</span>
+                <span class="t-es">{article.category.es}</span>
+              </span>
+              <span class="artist-editorial-date">{article.date}</span>
+            </div>
+            <div class="artist-editorial-summary">
+              <h3>{article.title.en}</h3>
+              {article.profile && (
+                <p class="artist-editorial-role">
+                  <span class="t-en">{article.profile.role.en}</span>
+                  <span class="t-es">{article.profile.role.es}</span>
+                </p>
+              )}
+              <p class="artist-editorial-dek">
+                <span class="t-en">{article.dek.en}</span>
+                <span class="t-es">{article.dek.es}</span>
+              </p>
+            </div>
+            <div class="artist-editorial-actions">
+              {article.profile?.live && (
+                <a
+                  class="artist-editorial-live"
+                  href={article.profile.live.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${article.profile.live.title.en}: ${article.title.en}`}
+                >
+                  <span class="artist-editorial-play" aria-hidden="true">▶</span>
+                  <span>
+                    <span class="t-en">Watch live at Radio Tulum</span>
+                    <span class="t-es">Ver en vivo en Radio Tulum</span>
+                  </span>
+                </a>
+              )}
+              <a
+                class="artist-editorial-link"
+                href={withBase(`/magazine/${article.slug}`)}
+                aria-label={`Explore the ${article.title.en} artist profile`}
+              >
+                <span>
+                  <span class="t-en">Explore the artist</span>
+                  <span class="t-es">Explorar al artista</span>
+                </span>
+                <span class="artist-editorial-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -78,7 +179,7 @@ const grouped = sections
     </a>
   </section>
 
-  <section class="mag-list">
+  <section class="mag-list" data-mag-accordion>
     <div class="collection-head">
       <span class="section-eyebrow">The collection</span>
       <h2 class="collection-title">
@@ -97,36 +198,79 @@ const grouped = sections
           <span class="mag-section-count">{section.items.length}</span>
         </div>
 
-        <div class="mag-grid">
-          {section.items.map((article) => (
-            <a class="mag-card" href={withBase(`/magazine/${article.slug}`)}>
-              <figure class="mag-card-media">
-                <img
-                  src={article.hero}
-                  alt={article.title.en}
-                  loading="lazy"
-                  decoding="async"
-                  style={article.heroPosition ? `object-position:${article.heroPosition}` : undefined}
-                />
-              </figure>
-              <div class="mag-card-body">
-                <span class="mag-index">Nº {article.number}</span>
-                <span class="mag-cat">
-                  <span class="t-en">{article.category.en}</span>
-                  <span class="t-es">{article.category.es}</span>
-                  <i>·</i> {article.date}
-                </span>
-                <h4>
-                  <span class="t-en">{article.title.en}</span>
-                  <span class="t-es">{article.title.es}</span>
-                </h4>
-                <p>
-                  <span class="t-en">{article.dek.en}</span>
-                  <span class="t-es">{article.dek.es}</span>
-                </p>
-              </div>
-            </a>
-          ))}
+        <div class="mag-accordion">
+          {section.items.map((article) => {
+            const triggerId = `mag-stripe-${article.slug}-trigger`;
+            const panelId = `mag-stripe-${article.slug}-panel`;
+
+            return (
+              <article class="mag-stripe" data-mag-stripe>
+                <button
+                  class="mag-stripe__trigger"
+                  id={triggerId}
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                  data-mag-stripe-trigger
+                >
+                  <span class="mag-stripe__index">Nº {article.number}</span>
+                  <span class="mag-stripe__title">
+                    <span class="t-en">{article.title.en}</span>
+                    <span class="t-es">{article.title.es}</span>
+                  </span>
+                  <span class="mag-stripe__meta">
+                    <span class="t-en">{article.category.en}</span>
+                    <span class="t-es">{article.category.es}</span>
+                    <i>·</i> {article.date}
+                  </span>
+                  <span class="mag-stripe__control" aria-hidden="true"><i></i></span>
+                </button>
+
+                <div
+                  class="mag-stripe__panel"
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  aria-hidden="true"
+                  inert
+                  data-mag-stripe-panel
+                >
+                  <div class="mag-stripe__panel-clip">
+                    <div class="mag-stripe__panel-inner">
+                      <figure class="mag-stripe__media">
+                        <img
+                          src={article.hero}
+                          alt={article.title.en}
+                          loading="lazy"
+                          decoding="async"
+                          data-mag-image
+                          data-fallback-src={magazineFallbackImage}
+                          style={article.heroPosition ? `object-position:${article.heroPosition}` : undefined}
+                        />
+                      </figure>
+                      <div class="mag-stripe__copy">
+                        <span class="mag-stripe__signal">
+                          <span class="t-en">Archive transmission</span>
+                          <span class="t-es">Transmisión de archivo</span>
+                        </span>
+                        <p>
+                          <span class="t-en">{article.dek.en}</span>
+                          <span class="t-es">{article.dek.es}</span>
+                        </p>
+                        <a class="mag-stripe__link" href={withBase(`/magazine/${article.slug}`)}>
+                          <span>
+                            <span class="t-en">Read the story</span>
+                            <span class="t-es">Leer la historia</span>
+                          </span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     ))}
@@ -135,19 +279,30 @@ const grouped = sections
 
 <style>
   .page-intro :global(.t-es),
+  .artist-editorial :global(.t-es),
   .mag-feature-section :global(.t-es),
   .mag-list :global(.t-es) {
     display: none;
   }
   :global(html[data-mag-lang="es"]) .page-intro :global(.t-en),
+  :global(html[data-mag-lang="es"]) .artist-editorial :global(.t-en),
   :global(html[data-mag-lang="es"]) .mag-feature-section :global(.t-en),
   :global(html[data-mag-lang="es"]) .mag-list :global(.t-en) {
     display: none;
   }
   :global(html[data-mag-lang="es"]) .page-intro :global(.t-es),
+  :global(html[data-mag-lang="es"]) .artist-editorial :global(.t-es),
   :global(html[data-mag-lang="es"]) .mag-feature-section :global(.t-es),
   :global(html[data-mag-lang="es"]) .mag-list :global(.t-es) {
     display: inline;
+  }
+
+  .page-intro,
+  .artist-editorial,
+  .mag-feature-section,
+  .mag-list {
+    --magazine-red: var(--editorial-red-deep);
+    --terracotta: var(--magazine-red);
   }
 
   .mag-controls {
@@ -168,6 +323,7 @@ const grouped = sections
   }
 
   .mag-feature-section,
+  .artist-editorial,
   .mag-list {
     max-width: var(--max);
     margin: 0 auto;
@@ -176,6 +332,325 @@ const grouped = sections
 
   .mag-list {
     padding-bottom: 88px;
+  }
+
+  .artist-editorial {
+    padding-top: clamp(54px, 7vw, 82px);
+    padding-bottom: clamp(66px, 8vw, 96px);
+  }
+
+  .artist-editorial-head {
+    display: grid;
+    grid-template-columns: 0.7fr 1.5fr 1fr;
+    gap: clamp(24px, 4vw, 54px);
+    align-items: end;
+    margin-bottom: 34px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .artist-editorial-head h2 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: 0;
+  }
+
+  .artist-editorial-head p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .artist-editorial-list {
+    display: grid;
+    gap: 16px;
+  }
+
+  .artist-editorial-story {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: clamp(205px, 15vw, 220px);
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid rgba(28, 26, 23, 0.22);
+    border-radius: 14px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.38), transparent 58%),
+      var(--sand-deep);
+    color: var(--ink);
+    box-shadow: 0 16px 45px rgba(28, 26, 23, 0.08);
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.75, 0.25, 1),
+      border-color 0.35s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .artist-editorial-story::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 84px;
+    height: 84px;
+    border: 1px solid rgba(127, 45, 41, 0.32);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    transform: translate(52%, 52%);
+  }
+
+  .artist-editorial-story:hover,
+  .artist-editorial-story:focus-within {
+    border-color: rgba(127, 45, 41, 0.82);
+    box-shadow: 0 24px 58px rgba(28, 26, 23, 0.14);
+    transform: translateY(-5px);
+  }
+
+  .artist-editorial-portrait-link {
+    display: block;
+    min-width: 0;
+    min-height: 100%;
+    color: inherit;
+  }
+
+  .artist-editorial-story figure {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    background: #1c1a17;
+  }
+
+  .artist-editorial-story figure::after {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(28, 26, 23, 0.06) 48%, rgba(28, 26, 23, 0.64) 100%),
+      linear-gradient(90deg, transparent 78%, rgba(28, 26, 23, 0.16));
+    content: "";
+    pointer-events: none;
+  }
+
+  .artist-editorial-story figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    transform: scale(1.005);
+    transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1), filter 0.6s ease;
+  }
+
+  .artist-editorial-number {
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    left: 14px;
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid rgba(255, 248, 238, 0.46);
+    border-radius: 50%;
+    background: rgba(28, 26, 23, 0.72);
+    backdrop-filter: blur(8px);
+    color: #fff8ee;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  .artist-editorial-image-note {
+    position: absolute;
+    z-index: 1;
+    right: 14px;
+    bottom: 12px;
+    color: rgba(255, 248, 238, 0.82);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .artist-editorial-story:hover figure img,
+  .artist-editorial-story:focus-within figure img {
+    filter: grayscale(0.35) contrast(1.04);
+    transform: scale(1.04);
+  }
+
+  .artist-editorial-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(238px, 0.54fr);
+    grid-template-areas:
+      "kicker kicker"
+      "summary actions";
+    grid-template-rows: auto 1fr;
+    gap: 12px clamp(20px, 2.6vw, 34px);
+    align-items: center;
+    padding: 18px clamp(22px, 2.6vw, 34px);
+  }
+
+  .artist-editorial-kicker {
+    grid-area: kicker;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(28, 26, 23, 0.2);
+  }
+
+  .artist-editorial-label {
+    display: block;
+    color: var(--terracotta);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .artist-editorial-date {
+    color: var(--ink-soft);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  .artist-editorial-summary {
+    grid-area: summary;
+    min-width: 0;
+  }
+
+  .artist-editorial-copy h3 {
+    margin: 0 0 5px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(38px, 3.5vw, 50px);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .artist-editorial-dek {
+    display: -webkit-box;
+    max-width: 52ch;
+    margin: 0;
+    overflow: hidden;
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .artist-editorial-role {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  .artist-editorial-actions {
+    grid-area: actions;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .artist-editorial-live {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 9px;
+    align-items: center;
+    margin: 0;
+    padding: 8px 14px 8px 8px;
+    border-radius: 999px;
+    background: var(--magazine-red);
+    box-shadow: 0 8px 20px rgba(127, 45, 41, 0.24);
+    color: #fff8ee;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .artist-editorial-live:hover,
+  .artist-editorial-live:focus-visible {
+    background: #581f1d;
+    box-shadow: 0 11px 25px rgba(88, 31, 29, 0.32);
+    outline: none;
+    transform: translateY(-2px);
+  }
+
+  .artist-editorial-live:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .artist-editorial-play {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 248, 238, 0.18);
+    font-size: 9px;
+    letter-spacing: 0;
+    text-indent: 1px;
+  }
+
+  .artist-editorial-link {
+    display: flex;
+    position: relative;
+    z-index: 2;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--ink);
+    color: inherit;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .artist-editorial-arrow {
+    display: grid;
+    flex: 0 0 auto;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--sand);
+    font-size: 15px;
+    transition: background 0.3s ease, transform 0.35s ease;
+  }
+
+  .artist-editorial-story:hover .artist-editorial-arrow,
+  .artist-editorial-story:focus-within .artist-editorial-arrow {
+    background: var(--terracotta);
+    transform: rotate(10deg);
   }
 
   .mag-feature {
@@ -236,8 +711,9 @@ const grouped = sections
     margin-bottom: 14px;
     font-family: "Cormorant Garamond", serif;
     font-weight: 500;
-    font-size: clamp(34px, 4.5vw, 54px);
-    line-height: 0.98;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: 0;
   }
 
   .mag-feature-body p {
@@ -262,8 +738,7 @@ const grouped = sections
     transition: transform 0.2s ease;
   }
 
-  .mag-feature:hover .mag-arrow,
-  .mag-card:hover .mag-arrow {
+  .mag-feature:hover .mag-arrow {
     transform: translateX(4px);
   }
 
@@ -276,7 +751,7 @@ const grouped = sections
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 18px;
+    margin-bottom: 0;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
   }
@@ -295,61 +770,231 @@ const grouped = sections
     color: var(--ink-soft);
   }
 
-  .mag-grid {
+  .mag-accordion {
+    border-top: 1px solid var(--ink);
+  }
+
+  .mag-stripe {
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+
+  .mag-stripe.is-active {
+    border-color: rgba(127, 45, 41, 0.36);
+    background: rgba(248, 241, 231, 0.62);
+  }
+
+  .mag-stripe__trigger {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(18px, 2.6vw, 28px);
-    align-items: stretch;
+    grid-template-columns: 88px minmax(0, 1.4fr) minmax(220px, 0.7fr) 48px;
+    gap: clamp(14px, 2.4vw, 32px);
+    align-items: center;
+    width: 100%;
+    min-height: 82px;
+    padding: 10px 14px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
   }
 
-  .mag-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-    border: 1px solid var(--line);
-    background: rgba(248, 241, 231, 0.72);
+  .mag-stripe__trigger:hover,
+  .mag-stripe__trigger:focus-visible {
+    background: rgba(230, 218, 195, 0.44);
+  }
+
+  .mag-stripe__trigger:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: -2px;
+  }
+
+  .mag-stripe__index,
+  .mag-stripe__meta,
+  .mag-stripe__signal {
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .mag-stripe__index {
+    color: var(--terracotta);
+    font-family: "IBM Plex Mono", monospace;
+  }
+
+  .mag-stripe__title {
+    min-width: 0;
+    overflow: hidden;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mag-stripe__meta {
+    color: var(--ink-soft);
+    line-height: 1.55;
+    text-align: right;
+  }
+
+  .mag-stripe__meta i {
+    margin: 0 5px;
+    font-style: normal;
+    opacity: 0.45;
+  }
+
+  .mag-stripe__control {
+    position: relative;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(28, 26, 23, 0.34);
+    border-radius: 50%;
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .mag-stripe__control i,
+  .mag-stripe__control i::before {
+    display: block;
+    width: 12px;
+    height: 1px;
+    background: currentColor;
+    content: "";
+  }
+
+  .mag-stripe__control i::before {
+    transform: rotate(90deg);
+  }
+
+  .mag-stripe.is-active .mag-stripe__control {
+    border-color: var(--terracotta);
+    background: var(--terracotta);
+    color: var(--sand);
+    transform: rotate(45deg);
+  }
+
+  .mag-stripe__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.55s cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.32s ease;
+  }
+
+  .mag-stripe.is-active .mag-stripe__panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .mag-stripe__panel-clip {
+    min-height: 0;
     overflow: hidden;
   }
 
-  .mag-card-media {
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: var(--sand-muted);
+  .mag-stripe__panel-inner {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 4vw, 58px);
+    align-items: center;
+    padding: 8px 14px 30px 116px;
   }
 
-  .mag-card-media img {
+  .mag-stripe__media {
+    height: clamp(220px, 25vw, 340px);
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--sand-deep);
+  }
+
+  .mag-stripe__media img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.35s ease;
+    filter: grayscale(0.2) sepia(0.12);
+    transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1), filter 0.5s ease;
   }
 
-  .mag-card:hover .mag-card-media img {
-    transform: scale(1.03);
+  .mag-stripe.is-active .mag-stripe__media img {
+    filter: none;
+    transform: scale(1.015);
   }
 
-  .mag-card-body {
+  .mag-stripe__copy {
     display: flex;
-    flex: 1 1 auto;
+    align-items: flex-start;
     flex-direction: column;
-    padding: 18px 18px 20px;
+    max-width: 560px;
   }
 
-  .mag-card-body h4 {
-    margin-bottom: 10px;
-    font-family: "Cormorant Garamond", serif;
-    font-weight: 500;
-    font-size: clamp(28px, 2.8vw, 36px);
-    line-height: 1.02;
+  .mag-stripe__signal {
+    margin-bottom: 18px;
+    color: var(--terracotta);
   }
 
-  .mag-card-body p {
-    font-size: 13.5px;
-    line-height: 1.7;
+  .mag-stripe__copy p {
     color: var(--ink-soft);
+    font-size: clamp(14px, 1.45vw, 17px);
+    line-height: 1.75;
+  }
+
+  .mag-stripe__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    min-width: min(100%, 250px);
+    margin-top: 28px;
+    padding: 12px 0;
+    border-block: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .mag-stripe__link:hover,
+  .mag-stripe__link:focus-visible {
+    border-color: var(--terracotta);
+    color: var(--terracotta);
+    outline: none;
   }
 
   @media (max-width: 900px) {
+    .artist-editorial-head h2 { font-size: 46px; }
+
+    .artist-editorial-story {
+      grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+      height: 240px;
+      min-height: 0;
+    }
+
+    .artist-editorial-copy {
+      grid-template-columns: minmax(0, 1fr) minmax(218px, 0.54fr);
+      gap: 10px 18px;
+      padding: 16px 20px;
+    }
+
+    .artist-editorial-copy h3 { font-size: 40px; }
+    .mag-feature-body h3 { font-size: 42px; }
+
+    .artist-editorial-head {
+      grid-template-columns: 1fr 1.5fr;
+    }
+
+    .artist-editorial-head p {
+      grid-column: 2;
+    }
+
     .mag-feature {
       grid-template-columns: 1fr;
     }
@@ -357,28 +1002,218 @@ const grouped = sections
     .mag-feature-img img {
       min-height: 280px;
     }
+
+    .mag-stripe__trigger {
+      grid-template-columns: 70px minmax(0, 1fr) 44px;
+      grid-template-areas:
+        "index title control"
+        "index meta control";
+      row-gap: 6px;
+      min-height: 92px;
+    }
+
+    .mag-stripe__index { grid-area: index; }
+    .mag-stripe__title { grid-area: title; }
+    .mag-stripe__meta {
+      grid-area: meta;
+      text-align: left;
+    }
+    .mag-stripe__control { grid-area: control; }
+
+    .mag-stripe__panel-inner {
+      grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
+      padding-left: 84px;
+    }
   }
 
   @media (max-width: 640px) {
+    .artist-editorial-head,
+    .artist-editorial-story {
+      grid-template-columns: 1fr;
+    }
+
+    .artist-editorial-head p {
+      grid-column: 1;
+    }
+
+    .artist-editorial-story {
+      height: auto;
+      min-height: 0;
+      border-radius: 16px;
+    }
+
+    .artist-editorial-story:hover,
+    .artist-editorial-story:focus-within {
+      transform: none;
+    }
+
+    .artist-editorial-story figure {
+      width: 100%;
+      min-height: 0;
+      height: min(58vw, 300px);
+    }
+
+    .artist-editorial-story figure img {
+      min-height: 0;
+      max-height: none;
+    }
+
+    .artist-editorial-copy h3 {
+      font-size: 50px;
+      white-space: normal;
+    }
+
+    .artist-editorial-copy {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "kicker"
+        "summary"
+        "actions";
+      gap: 18px;
+      padding: 28px 24px 26px;
+    }
+
+    .artist-editorial-kicker {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .artist-editorial-link {
+      margin-top: 12px;
+    }
+
+    .artist-editorial-live {
+      width: 100%;
+    }
+
+    .artist-editorial-dek {
+      font-size: 12.5px;
+      line-height: 1.6;
+      -webkit-line-clamp: 3;
+    }
+
+    .artist-editorial-head h2 { font-size: 38px; }
+    .mag-feature-body h3 { font-size: 38px; }
+
     .mag-controls {
       align-items: flex-start;
       flex-direction: column;
     }
 
-    .mag-grid {
+    .mag-stripe__trigger {
+      grid-template-columns: 54px minmax(0, 1fr) 40px;
+      gap: 10px;
+      padding-inline: 4px;
+    }
+
+    .mag-stripe__title {
+      overflow: visible;
+      font-size: clamp(25px, 8vw, 32px);
+      line-height: 1.02;
+      text-overflow: clip;
+      white-space: normal;
+    }
+
+    .mag-stripe__meta {
+      font-size: 8px;
+      letter-spacing: 0.14em;
+    }
+
+    .mag-stripe__control {
+      width: 36px;
+      height: 36px;
+    }
+
+    .mag-stripe__panel-inner {
       grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 8px 4px 28px;
+    }
+
+    .mag-stripe__media {
+      height: min(64vw, 300px);
+      border-radius: 12px;
     }
   }
 
-  @media (max-width: 980px) {
-    .mag-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 640px) {
-    .mag-grid {
-      grid-template-columns: 1fr;
+  @media (prefers-reduced-motion: reduce) {
+    .artist-editorial-story,
+    .artist-editorial-story figure img,
+    .artist-editorial-live,
+    .artist-editorial-arrow,
+    .mag-stripe,
+    .mag-stripe__panel,
+    .mag-stripe__control,
+    .mag-stripe__media img {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  function initMagazineAccordion() {
+    document.querySelectorAll<HTMLElement>("[data-mag-accordion]").forEach((accordion) => {
+      if (accordion.dataset.accordionBound === "true") return;
+      accordion.dataset.accordionBound = "true";
+
+      accordion.querySelectorAll<HTMLImageElement>("[data-mag-image]").forEach((image) => {
+        const useFallback = () => {
+          const fallback = image.dataset.fallbackSrc;
+          if (!fallback || image.dataset.fallbackApplied === "true") return;
+          image.dataset.fallbackApplied = "true";
+          image.src = fallback;
+        };
+
+        image.addEventListener("error", useFallback, { once: true });
+        if (image.complete && image.naturalWidth === 0) useFallback();
+      });
+
+      const stripes = Array.from(accordion.querySelectorAll<HTMLElement>("[data-mag-stripe]"));
+      const triggers = stripes
+        .map((stripe) => stripe.querySelector<HTMLButtonElement>("[data-mag-stripe-trigger]"))
+        .filter((trigger): trigger is HTMLButtonElement => Boolean(trigger));
+
+      const activate = (selected: HTMLElement | null) => {
+        stripes.forEach((stripe) => {
+          const active = stripe === selected;
+          const trigger = stripe.querySelector<HTMLButtonElement>("[data-mag-stripe-trigger]");
+          const panel = stripe.querySelector<HTMLElement>("[data-mag-stripe-panel]");
+
+          stripe.classList.toggle("is-active", active);
+          trigger?.setAttribute("aria-expanded", String(active));
+          panel?.setAttribute("aria-hidden", String(!active));
+          if (panel) panel.inert = !active;
+        });
+      };
+
+      stripes.forEach((stripe, index) => {
+        const trigger = triggers[index];
+        if (!trigger) return;
+
+        trigger.addEventListener("click", () => {
+          activate(stripe.classList.contains("is-active") ? null : stripe);
+        });
+
+        trigger.addEventListener("keydown", (event) => {
+          let target = index;
+          if (event.key === "ArrowDown") target = (index + 1) % triggers.length;
+          else if (event.key === "ArrowUp") target = (index - 1 + triggers.length) % triggers.length;
+          else if (event.key === "Home") target = 0;
+          else if (event.key === "End") target = triggers.length - 1;
+          else return;
+
+          event.preventDefault();
+          triggers[target]?.focus();
+        });
+      });
+
+      activate(null);
+    });
+  }
+
+  document.addEventListener("astro:page-load", initMagazineAccordion);
+  initMagazineAccordion();
+</script>
