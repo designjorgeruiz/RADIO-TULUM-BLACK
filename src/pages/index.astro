@@ -5,7 +5,7 @@ import { site } from "../data/site";
 import { assetPath, withBase } from "../utils/paths";
 
 const heroImage = assetPath("/assets/About Section Photos/radio-tulum-about-hero.webp");
-const founderImage = assetPath("/assets/About Section Photos/mandeep-collage.webp");
+const founderImage = assetPath("/assets/About Section Photos/mandeep-editorial-black.png");
 const vinylHeroImage = assetPath("/assets/home/radio-tulum-goes-vinyl-ultrawide-2026-07.png");
 const vinylMobileHeroImage = assetPath("/assets/home/radio-tulum-goes-vinyl-mobile-2026-07.png");
 const appPromoImage = assetPath("/assets/home/radio-tulum-app-card-2026-07.png");
@@ -149,6 +149,19 @@ const investigations = [
   <!-- ─── ABOUT ─────────────────────────────────────────── -->
 
   <!-- FOUNDER SPOTLIGHT -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="mandeep-brand-red" color-interpolation-filters="sRGB">
+      <feColorMatrix
+        type="matrix"
+        values="
+          1.0523 -0.0523  0       0 0
+          0.3895  0.6105  0       0 0
+          0.3294  0       0.6706  0 0
+          0       0       0       1 0
+        "
+      />
+    </filter>
+  </svg>
   <section class="founder">
     <div class="founder-wrap">
       <div class="founder-portrait">
@@ -373,9 +386,9 @@ const investigations = [
           <svg viewBox="0 0 200 200" class="portal-svg">
             <defs>
               <radialGradient id="portalGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#76513e" stop-opacity="0.55" />
-                <stop offset="60%" stop-color="#76513e" stop-opacity="0.08" />
-                <stop offset="100%" stop-color="#76513e" stop-opacity="0" />
+                <stop offset="0%" stop-color="#c9574e" stop-opacity="0.55" />
+                <stop offset="60%" stop-color="#c9574e" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#c9574e" stop-opacity="0" />
               </radialGradient>
             </defs>
             <circle cx="100" cy="100" r="92" fill="url(#portalGrad)" />
@@ -383,7 +396,7 @@ const investigations = [
             <circle class="portal-ring" cx="100" cy="100" r="60" />
             <circle class="portal-ring" cx="100" cy="100" r="40" />
             <circle class="portal-ring" cx="100" cy="100" r="20" />
-            <circle cx="100" cy="100" r="6" fill="#76513e" />
+            <circle cx="100" cy="100" r="6" fill="#c9574e" />
           </svg>
           <span class="portal-label">Portal · Tulum</span>
         </div>
@@ -653,7 +666,7 @@ const investigations = [
       max-width: none;
       margin: 10px 0 14px;
       color: var(--sand-light);
-      font-family: "Cormorant Garamond", Georgia, serif;
+      font-family: "Space Grotesk", sans-serif;
       font-size: clamp(30px, 2.45vw, 43px);
       font-weight: 500;
       letter-spacing: -0.045em;
@@ -669,7 +682,7 @@ const investigations = [
     .app-banner__intro {
       max-width: 31ch;
       color: var(--sand-muted);
-      font-family: "Montserrat", system-ui, sans-serif;
+      font-family: "Inter", system-ui, sans-serif;
       font-size: clamp(14px, 1.3vw, 17px);
       line-height: 1.55;
     }
@@ -732,7 +745,7 @@ const investigations = [
     }
 
     .app-banner__store strong {
-      font-family: "Montserrat", system-ui, sans-serif;
+      font-family: "Inter", system-ui, sans-serif;
       font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.01em;
@@ -808,7 +821,7 @@ const investigations = [
     }
 
     .hero-slide h2 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-size: clamp(42px, 6.8vw, 88px);
       line-height: 0.94;
@@ -1095,7 +1108,7 @@ const investigations = [
     }
 
     .home-intro h1 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-size: clamp(48px, 7vw, 86px);
       margin: 10px 0 18px;
@@ -1401,7 +1414,7 @@ const investigations = [
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: sepia(0.12) saturate(0.98) hue-rotate(-5deg) brightness(1.06) contrast(1.08);
+      filter: grayscale(1) brightness(1.08) contrast(1.08);
       mix-blend-mode: multiply;
       opacity: 0.9;
     }
@@ -1429,7 +1442,7 @@ const investigations = [
       font-weight: 500;
     }
     .meta-name {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
       font-size: clamp(26px, 3vw, 36px);
       line-height: 1;
@@ -1442,7 +1455,7 @@ const investigations = [
     }
     .founder-content { max-width: 720px; }
     .founder-title {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-style: italic;
       font-weight: 500;
       font-size: clamp(26px, 3.4vw, 44px);
@@ -1455,7 +1468,7 @@ const investigations = [
       .founder-title { white-space: normal; }
     }
     .founder-lead {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-style: italic;
       font-weight: 500;
       font-size: clamp(22px, 2.2vw, 28px);
@@ -1487,7 +1500,7 @@ const investigations = [
       font-style: italic;
       font-weight: 500;
       color: var(--ink);
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-size: 1.08em;
     }
     .founder-manifesto {
@@ -1497,7 +1510,7 @@ const investigations = [
       max-width: 640px;
       background: linear-gradient(180deg, rgba(248, 241, 231, 0.55), rgba(248, 241, 231, 0.32));
       border-radius: 10px;
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-style: italic;
       font-size: clamp(20px, 2vw, 26px);
       line-height: 1.42;
@@ -1519,7 +1532,7 @@ const investigations = [
     .manifesto-intro {
       margin-bottom: 8px;
       font-style: normal;
-      font-family: "Montserrat", sans-serif;
+      font-family: "Inter", system-ui, sans-serif;
       font-size: 11px;
       letter-spacing: 0.32em;
       text-transform: uppercase;
@@ -1573,7 +1586,7 @@ const investigations = [
     .investigation-item:last-child { border-bottom: 1px solid var(--line); }
     .investigation-item:hover { padding-left: 12px; }
     .investigation-num {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-size: 44px;
       font-weight: 500;
       color: var(--terracotta);
@@ -1581,7 +1594,7 @@ const investigations = [
       letter-spacing: -0.02em;
     }
     .investigation-item h3 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
       font-size: clamp(20px, 2.2vw, 26px);
       line-height: 1.2;
@@ -1612,7 +1625,7 @@ const investigations = [
     }
     .vortex-eyebrow { color: var(--terracotta); }
     .vortex h2 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-style: italic;
       font-size: clamp(34px, 4.4vw, 54px);
@@ -1702,7 +1715,7 @@ const investigations = [
     .vision-wrap { max-width: 720px; margin: 0 auto; }
     .vision-eyebrow { color: var(--terracotta); }
     .vision-title {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-style: italic;
       font-size: clamp(34px, 4.6vw, 54px);
@@ -1719,7 +1732,7 @@ const investigations = [
       font-weight: 600;
     }
     .vision-close em {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-style: italic;
       font-weight: 600;
       color: var(--terracotta);
@@ -1763,7 +1776,7 @@ const investigations = [
       transform: translate(-50%, -55%);
       font-size: 56px;
       color: var(--ink);
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       opacity: 0;
       animation: fadeIn 1.2s ease 1.2s forwards;
     }
@@ -1802,6 +1815,260 @@ const investigations = [
       [data-tw="char"]:not(.tw-ready) { visibility: visible; }
       [data-tw="char"].tw-typing::after { display: none; }
     }
+
+    /* Contemporary black edition */
+    .hero--home.hero-carousel {
+      background: #050505;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-slide__veil {
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.44)),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.36), transparent 50%, rgba(0, 0, 0, 0.16));
+    }
+
+    .hero-slide__media,
+    .hero-slide--app .app-banner__visual img {
+      filter: grayscale(1);
+    }
+
+    .app-banner {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 1px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        #080808;
+      background-size: 48px 48px;
+      box-shadow: none;
+      color: #f2f2ef;
+    }
+
+    .app-banner::before {
+      display: none;
+    }
+
+    .app-banner__header,
+    .app-banner__footer {
+      font-family: var(--mono);
+      color: #858581;
+    }
+
+    .app-banner__eyebrow,
+    .app-banner__intro,
+    .app-banner__coordinates,
+    .app-banner__store small,
+    .app-banner__store svg,
+    .app-banner__visual figcaption {
+      color: #90908b;
+    }
+
+    .hero-slide--app .app-banner h2 {
+      font-family: var(--display);
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      color: #f2f2ef;
+    }
+
+    .hero-slide--app .app-banner h2 em {
+      color: var(--terracotta);
+      font-style: normal;
+    }
+
+    .app-banner__visual-frame,
+    .app-banner__store {
+      border-radius: 1px;
+      box-shadow: none;
+    }
+
+    .app-banner__store {
+      background: transparent;
+      color: #f2f2ef;
+    }
+
+    .app-banner__store:hover {
+      border-color: var(--terracotta);
+      background: var(--terracotta);
+      color: #080808;
+      transform: none;
+    }
+
+    .hero-carousel__arrow,
+    .hero-carousel__dot {
+      border-radius: 1px;
+    }
+
+    .hero-carousel__arrow {
+      background: #080808;
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #f2f2ef;
+    }
+
+    .hero-carousel__dot {
+      width: 22px;
+      height: 3px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-carousel__dot.is-active {
+      background: var(--terracotta);
+    }
+
+    .hero-slide__placeholder[disabled] {
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(0, 0, 0, 0.34);
+      color: #f2f2ef;
+    }
+
+    .home-intro {
+      max-width: var(--max);
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .home-intro h1 {
+      max-width: 10ch;
+      font-size: clamp(64px, 10vw, 142px);
+      font-weight: 700;
+      line-height: 0.82;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+    }
+
+    .home-intro h1 strong {
+      color: var(--terracotta);
+    }
+
+    .home-intro .section-lead {
+      max-width: 60ch;
+      margin-left: auto;
+    }
+
+    .info-card--feature {
+      border-radius: 1px;
+      background: #0d0d0d;
+      box-shadow: none;
+    }
+
+    .info-card--feature:hover {
+      border-color: rgba(201, 87, 78, 0.72);
+      box-shadow: none;
+      transform: translateY(-4px);
+    }
+
+    .feature-art,
+    .feature-art__magazine,
+    .feature-art__space {
+      border-radius: 0;
+      background: #080808;
+    }
+
+    .feature-tag,
+    .feature-status,
+    .feature-button {
+      font-family: var(--mono);
+    }
+
+    .founder {
+      background: #050505;
+      border-block: 1px solid var(--line);
+    }
+
+    .founder::before,
+    .portrait-glow {
+      display: none;
+    }
+
+    .portrait-frame,
+    .founder-manifesto {
+      border-radius: 1px;
+      box-shadow: none;
+    }
+
+    .founder-portrait:hover .portrait-frame {
+      transform: none;
+    }
+
+    .portrait-frame img,
+    .founder-portrait:hover .portrait-frame img {
+      -webkit-filter: url("#mandeep-brand-red") !important;
+      filter: url("#mandeep-brand-red") !important;
+      mix-blend-mode: normal;
+      opacity: 1;
+    }
+
+    .founder-manifesto {
+      border: 1px solid var(--line);
+      background: #101010;
+    }
+
+    .founder-title,
+    .founder-lead,
+    .founder-content p em,
+    .manifesto-intro,
+    .manifesto-line,
+    .investigation-item h3,
+    .vortex h2,
+    .vision-title,
+    .vision-close,
+    .om-symbol {
+      font-family: var(--display);
+      font-style: normal;
+    }
+
+    .founder-title,
+    .vortex h2,
+    .vision-title {
+      font-weight: 600;
+      letter-spacing: -0.055em;
+    }
+
+    .investigation-num {
+      color: var(--terracotta);
+      font-family: var(--mono);
+      font-size: clamp(18px, 2vw, 26px);
+    }
+
+    .vortex {
+      background: #050505;
+      border-block: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .vortex h2 {
+      color: var(--ink);
+    }
+
+    .ring {
+      border-color: rgba(201, 87, 78, 0.22);
+    }
+
+    .portal-card,
+    .vision {
+      border: 1px solid var(--line);
+      border-radius: 1px;
+      background: #0d0d0d;
+    }
+
+    .vision {
+      border-right: 0;
+      border-left: 0;
+    }
+
+    .about-cta {
+      background: var(--terracotta);
+      color: #080808;
+    }
+
+    .about-cta:hover {
+      background: var(--ink);
+      color: #080808;
+    }
+
   </style>
 
   <script is:inline>

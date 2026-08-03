@@ -1,28 +1,12 @@
 ---
 const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
-import { assetPath } from "../utils/paths";
 ---
 
 <aside class="global-player" data-global-player transition:persist="global-player">
   <div class="global-player__inner">
     <div class="global-player__artifact">
-      <img
-        class="global-player__artifact-image"
-        src={assetPath("/assets/live-player-frame.png")}
-        alt=""
-        aria-hidden="true"
-      />
       <div class="global-player__artifact-content">
-        <div class="global-player__control-cluster">
-          <div class="global-player__signal" aria-hidden="true">
-            <span class="global-player__signal-ring"></span>
-            <span class="global-player__signal-ring"></span>
-            <span class="global-player__signal-ring"></span>
-            <span class="global-player__signal-ring"></span>
-            <span class="global-player__signal-core"></span>
-          </div>
-          <span class="sr-only" data-player-status aria-live="polite">Ready to play.</span>
-        </div>
+        <span class="global-player__station" aria-hidden="true">RT / 20.21° N</span>
 
         <div class="global-player__display">
           <div class="global-player__now-playing">
@@ -38,8 +22,9 @@ import { assetPath } from "../utils/paths";
 
         <span class="global-player__eyebrow">
           <span class="global-player__live-dot" aria-hidden="true"></span>
-          <span class="global-player__eyebrow-label">On air</span>
+          <span class="global-player__eyebrow-label">Live transmission</span>
         </span>
+        <span class="sr-only" data-player-status aria-live="polite">Ready to play.</span>
       </div>
     </div>
 

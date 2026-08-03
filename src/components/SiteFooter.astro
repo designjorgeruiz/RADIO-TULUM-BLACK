@@ -91,7 +91,7 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
 <style>
   .footer-modal-trigger {
     background: none;
-    border: 1px solid rgba(241, 231, 217, 0.26);
+    border: 1px solid var(--line);
     cursor: pointer;
     font-size: inherit;
     font-family: inherit;
@@ -104,8 +104,8 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
   }
 
   .footer-modal-trigger:hover {
-    color: var(--sand, #f1e7d9);
-    border-color: rgba(241, 231, 217, 0.46);
-    background: rgba(241, 231, 217, 0.06);
+    color: #080808;
+    border-color: var(--terracotta);
+    background: var(--terracotta);
   }
 </style>

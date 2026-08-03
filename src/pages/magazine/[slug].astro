@@ -29,7 +29,7 @@ const next = articles[(idx + 1) % articles.length];
   ) : (
     <>
       <section
-        class="page-hero"
+        class="page-hero page-hero--image"
         style={`background-image: url('${article.hero}'); background-position: ${article.heroPosition ?? "center 35%"};`}
       ></section>
 
@@ -232,7 +232,7 @@ const next = articles[(idx + 1) % articles.length];
 
   .mag-index {
     display: block;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Space Grotesk", sans-serif;
     font-style: italic;
     font-size: 16px;
     color: var(--terracotta);
@@ -248,7 +248,7 @@ const next = articles[(idx + 1) % articles.length];
   }
 
   .ma-head h1 {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Space Grotesk", sans-serif;
     font-weight: 500;
     font-size: clamp(40px, 5.6vw, 64px);
     line-height: 0.98;
@@ -274,7 +274,7 @@ const next = articles[(idx + 1) % articles.length];
     color: var(--ink);
   }
   .ma-text:first-child::first-letter {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Space Grotesk", sans-serif;
     font-size: 4.2em;
     line-height: 0.8;
     float: left;
@@ -288,7 +288,7 @@ const next = articles[(idx + 1) % articles.length];
     text-align: center;
   }
   .ma-quote p {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Space Grotesk", sans-serif;
     font-style: italic;
     font-size: clamp(22px, 3vw, 32px);
     line-height: 1.35;
@@ -297,7 +297,7 @@ const next = articles[(idx + 1) % articles.length];
   .ma-quote cite {
     display: block;
     margin-top: 14px;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", system-ui, sans-serif;
     font-style: normal;
     font-size: 10px;
     letter-spacing: 0.3em;
@@ -332,10 +332,10 @@ const next = articles[(idx + 1) % articles.length];
     margin-bottom: 12px;
     break-inside: avoid;
     cursor: zoom-in;
-    filter: saturate(0.94);
+    filter: grayscale(1);
     transition: filter 0.4s ease, opacity 0.4s ease;
   }
-  .ma-gallery-grid img:hover { filter: saturate(1.08); }
+  .ma-gallery-grid img:hover { filter: grayscale(1); }
 
   /* ── Video ──────────────────────────────────── */
   .ma-video { margin: 0 auto clamp(40px, 5vw, 64px); max-width: 900px; }
@@ -365,7 +365,7 @@ const next = articles[(idx + 1) % articles.length];
     margin-bottom: 8px;
   }
   .ma-nav-title {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Space Grotesk", sans-serif;
     font-size: clamp(22px, 3vw, 32px);
     line-height: 1.1;
     transition: color 0.3s ease;

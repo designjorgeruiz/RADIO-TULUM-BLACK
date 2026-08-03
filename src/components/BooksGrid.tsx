@@ -12,23 +12,23 @@ import { withBase } from '../utils/paths'
 // ─── Category palette ──────────────────────────────────────────────────────────
 
 const CAT_ACCENT: Record<string, string> = {
-  Philosophy:      '#8b735b',
-  Music:           '#76513e',
-  Ecology:         '#6f6650',
-  Literature:      '#866448',
-  Anthropology:    '#806344',
-  'Art & Culture': '#967950',
-  Consciousness:   '#69564a',
+  Philosophy:      '#c9574e',
+  Music:           '#c9574e',
+  Ecology:         '#c9574e',
+  Literature:      '#c9574e',
+  Anthropology:    '#c9574e',
+  'Art & Culture': '#c9574e',
+  Consciousness:   '#c9574e',
 }
 
 const CAT_SPINE: Record<string, [string, string]> = {
-  Philosophy:      ['#211b16', '#3a3028'],
-  Music:           ['#261914', '#4e3529'],
-  Ecology:         ['#201e18', '#3f3a2f'],
-  Literature:      ['#271c14', '#4c3728'],
-  Anthropology:    ['#21170f', '#3d2c1d'],
-  'Art & Culture': ['#17130f', '#2b241e'],
-  Consciousness:   ['#211a17', '#3d302b'],
+  Philosophy:      ['#080808', '#202020'],
+  Music:           ['#0b0b0b', '#272727'],
+  Ecology:         ['#050505', '#181818'],
+  Literature:      ['#101010', '#303030'],
+  Anthropology:    ['#080808', '#242424'],
+  'Art & Culture': ['#050505', '#1b1b1b'],
+  Consciousness:   ['#0d0d0d', '#292929'],
 }
 
 const ALL_CATS = [
@@ -66,8 +66,8 @@ function BookCard({
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
   const [hovered, setHovered] = useState(false)
-  const accent = CAT_ACCENT[book.category] ?? '#806344'
-  const [base, alt] = CAT_SPINE[book.category] ?? ['#21170f', '#3d2c1d']
+  const accent = CAT_ACCENT[book.category] ?? '#c9574e'
+  const [base, alt] = CAT_SPINE[book.category] ?? ['#080808', '#202020']
 
   return (
     <motion.article
@@ -100,14 +100,14 @@ function BookCard({
         animate={{
           y: hovered ? -7 : 0,
           boxShadow: hovered
-            ? `0 22px 52px rgba(33, 27, 22,0.2), 0 6px 14px rgba(33, 27, 22,0.1)`
-            : `0 5px 18px rgba(33, 27, 22,0.11), 0 2px 5px rgba(33, 27, 22,0.07)`,
+            ? `0 0 0 1px rgba(201, 87, 78,0.72)`
+            : `0 0 0 1px rgba(255,255,255,0.14)`,
         }}
         transition={{ type: 'spring', stiffness: 330, damping: 26 }}
         style={{
           position: 'relative',
           aspectRatio: '2 / 3',
-          borderRadius: 3,
+          borderRadius: 1,
           overflow: 'hidden',
           background: `linear-gradient(155deg, ${base}, ${alt})`,
           borderTop: `2.5px solid ${accent}`,
@@ -142,17 +142,17 @@ function BookCard({
           >
             <div style={{ width: 20, height: 1.5, background: accent, opacity: 0.55 }}/>
             <span style={{
-              fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic',
+              fontFamily: '"Space Grotesk", sans-serif', fontStyle: 'normal',
               fontSize: 13, fontWeight: 600, lineHeight: 1.3,
-              color: 'rgba(240,224,200,0.86)', letterSpacing: '0.01em',
+              color: 'rgba(242,242,239,0.86)', letterSpacing: '0.01em',
             }}>
               {book.title}
             </span>
             <div style={{ width: 20, height: 1.5, background: accent, opacity: 0.55 }}/>
             <span style={{
-              fontFamily: '"Montserrat", sans-serif', fontSize: 8,
+              fontFamily: '"Inter", system-ui, sans-serif', fontSize: 8,
               letterSpacing: '0.18em', textTransform: 'uppercase',
-              color: 'rgba(200,178,145,0.45)', fontWeight: 500,
+              color: 'rgba(242,242,239,0.45)', fontWeight: 500,
             }}>
               {book.author}
             </span>
@@ -170,15 +170,15 @@ function BookCard({
               style={{
                 position: 'absolute', inset: 0,
                 background:
-                  'linear-gradient(0deg,rgba(14,11,8,0.68) 0%,rgba(14,11,8,0.2) 42%,transparent 68%)',
+                  'linear-gradient(0deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.22) 42%,transparent 68%)',
                 display: 'flex', alignItems: 'flex-end',
                 justifyContent: 'center', padding: 14,
               }}
             >
               <span style={{
-                fontFamily: '"Montserrat", sans-serif', fontSize: 8,
+                fontFamily: '"Inter", system-ui, sans-serif', fontSize: 8,
                 letterSpacing: '0.3em', textTransform: 'uppercase',
-                color: 'rgba(240,224,200,0.9)', fontWeight: 600,
+                color: 'rgba(242,242,239,0.9)', fontWeight: 600,
               }}>
                 Ver detalles
               </span>
@@ -190,23 +190,23 @@ function BookCard({
       {/* Meta */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         <span style={{
-          fontFamily: '"Montserrat", sans-serif', fontSize: 8.5,
+          fontFamily: '"Inter", system-ui, sans-serif', fontSize: 8.5,
           letterSpacing: '0.3em', textTransform: 'uppercase',
           fontWeight: 700, color: accent,
         }}>
           {book.category}
         </span>
         <h3 style={{
-          fontFamily: '"Cormorant Garamond", serif', fontSize: 17,
+          fontFamily: '"Space Grotesk", sans-serif', fontSize: 17,
           fontWeight: 600, lineHeight: 1.2, color: 'var(--ink)',
           margin: 0, letterSpacing: '0.01em',
           transition: 'color 0.18s',
-          ...(hovered ? { color: 'var(--brown-deep)' } : {}),
+          ...(hovered ? { color: 'var(--terracotta)' } : {}),
         }}>
           {book.title}
         </h3>
         <p style={{
-          fontFamily: '"Montserrat", sans-serif', fontSize: 11,
+          fontFamily: '"Inter", system-ui, sans-serif', fontSize: 11,
           color: 'var(--ink-soft)', margin: 0, lineHeight: 1.45,
         }}>
           {book.author}
@@ -221,8 +221,8 @@ function BookCard({
 
 function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
   const [failed, setFailed] = useState(false)
-  const accent = CAT_ACCENT[book.category] ?? '#806344'
-  const [base] = CAT_SPINE[book.category] ?? ['#21170f']
+  const accent = CAT_ACCENT[book.category] ?? '#c9574e'
+  const [base] = CAT_SPINE[book.category] ?? ['#080808']
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -242,7 +242,7 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
       transition={{ duration: 0.22 }}
       style={{
         position: 'fixed', inset: 0, zIndex: 200,
-        background: 'rgba(18,14,10,0.72)',
+        background: 'rgba(0,0,0,0.82)',
         backdropFilter: 'blur(14px) saturate(0.8)',
         display: 'flex', alignItems: 'center',
         justifyContent: 'center', padding: 24,
@@ -259,17 +259,17 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
           position: 'relative',
           background: 'var(--sand)',
           border: '1px solid var(--line)',
-          borderRadius: 4,
+          borderRadius: 1,
           padding: '44px 36px 40px',
           maxWidth: 560, width: '100%',
           display: 'flex', gap: 32, alignItems: 'flex-start',
-          boxShadow: '0 40px 80px rgba(23, 19, 15,0.22), 0 8px 20px rgba(23, 19, 15,0.1)',
+          boxShadow: 'none',
         }}
       >
         {/* Accent top strip */}
         <div style={{
           position: 'absolute', top: 0, left: 0, right: 0, height: 3,
-          background: accent, borderRadius: '4px 4px 0 0',
+          background: accent,
         }}/>
 
         {/* Close button */}
@@ -280,7 +280,7 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
             position: 'absolute', top: 14, right: 14,
             background: 'none', border: 'none', cursor: 'pointer',
             color: 'var(--ink-soft)', fontSize: 17, lineHeight: 1,
-            padding: '5px 7px', borderRadius: 3,
+            padding: '5px 7px', borderRadius: 1,
             transition: 'color 0.15s, background 0.15s',
           }}
           onMouseEnter={e => {
@@ -298,10 +298,10 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
         {/* Cover */}
         <div style={{
           flexShrink: 0, width: 116, aspectRatio: '2/3',
-          borderRadius: 2, overflow: 'hidden',
+          borderRadius: 1, overflow: 'hidden',
           background: `linear-gradient(155deg, ${base}, ${base}cc)`,
           borderTop: `3px solid ${accent}`,
-          boxShadow: '-4px 10px 30px rgba(33, 27, 22,0.2)',
+          boxShadow: '0 0 0 1px rgba(255,255,255,0.14)',
         }}>
           {!failed ? (
             <img
@@ -319,8 +319,8 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
             }}>
               <div style={{ width: 18, height: 1, background: accent, opacity: 0.5 }}/>
               <span style={{
-                fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic',
-                fontSize: 11, fontWeight: 600, color: 'rgba(240,220,195,0.8)',
+                fontFamily: '"Space Grotesk", sans-serif', fontStyle: 'normal',
+                fontSize: 11, fontWeight: 600, color: 'rgba(242,242,239,0.8)',
                 lineHeight: 1.3,
               }}>
                 {book.title}
@@ -333,21 +333,21 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
         {/* Book info */}
         <div style={{ flex: 1, paddingTop: 2 }}>
           <span style={{
-            fontFamily: '"Montserrat", sans-serif', fontSize: 8.5,
+            fontFamily: '"Inter", system-ui, sans-serif', fontSize: 8.5,
             letterSpacing: '0.32em', textTransform: 'uppercase',
             fontWeight: 700, color: accent, display: 'block', marginBottom: 10,
           }}>
             {book.category}
           </span>
           <h2 style={{
-            fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic',
+            fontFamily: '"Space Grotesk", sans-serif', fontStyle: 'normal',
             fontSize: 27, fontWeight: 600, lineHeight: 1.15,
             color: 'var(--ink)', margin: '0 0 7px', letterSpacing: '0.01em',
           }}>
             {book.title}
           </h2>
           <p style={{
-            fontFamily: '"Montserrat", sans-serif', fontSize: 12,
+            fontFamily: '"Inter", system-ui, sans-serif', fontSize: 12,
             color: 'var(--ink-soft)', margin: '0 0 18px', letterSpacing: '0.04em',
           }}>
             {book.author}
@@ -357,8 +357,8 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
             width: 34, height: 1, background: accent, opacity: 0.35, marginBottom: 18,
           }}/>
           <p style={{
-            fontFamily: '"Cormorant Garamond", serif', fontSize: 15,
-            color: 'var(--ink-soft)', lineHeight: 1.72, fontStyle: 'italic', margin: 0,
+            fontFamily: '"Space Grotesk", sans-serif', fontSize: 15,
+            color: 'var(--ink-soft)', lineHeight: 1.72, fontStyle: 'normal', margin: 0,
           }}>
             Un libro de la biblioteca de Radio Tulum — elegido para pensadores, artistas y los eternamente curiosos.
           </p>
@@ -397,14 +397,14 @@ function FilterBar({
             whileTap={{ scale: 0.95 }}
             style={{
               position: 'relative',
-              background: isActive ? 'var(--ink)' : 'transparent',
-              border: `1px solid ${isActive ? 'var(--ink)' : 'var(--line)'}`,
-              borderRadius: 999,
+              background: isActive ? 'var(--terracotta)' : 'transparent',
+              border: `1px solid ${isActive ? 'var(--terracotta)' : 'var(--line)'}`,
+              borderRadius: 1,
               padding: '7px 16px',
-              fontFamily: '"Montserrat", sans-serif',
+              fontFamily: '"Inter", system-ui, sans-serif',
               fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
               fontWeight: 600, cursor: 'pointer',
-              color: isActive ? 'var(--sand)' : 'var(--ink-soft)',
+              color: isActive ? '#080808' : 'var(--ink-soft)',
               transition: 'background 0.18s, color 0.18s, border-color 0.18s',
               display: 'flex', alignItems: 'center', gap: 6,
             }}
@@ -440,7 +440,7 @@ function SectionHeader() {
       style={{ marginBottom: 48 }}
     >
       <span style={{
-        fontFamily: '"Montserrat", sans-serif', fontSize: 9,
+        fontFamily: '"Inter", system-ui, sans-serif', fontSize: 9,
         letterSpacing: '0.42em', textTransform: 'uppercase',
         fontWeight: 700, color: 'var(--terracotta)',
         display: 'block', marginBottom: 10,
@@ -448,14 +448,14 @@ function SectionHeader() {
         The Collection
       </span>
       <h2 style={{
-        fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic',
-        fontSize: 36, fontWeight: 600, lineHeight: 1.15,
-        color: 'var(--ink)', margin: '0 0 12px', letterSpacing: '-0.01em',
+        fontFamily: '"Space Grotesk", sans-serif', fontStyle: 'normal',
+        fontSize: 48, fontWeight: 700, lineHeight: 0.95,
+        color: 'var(--ink)', margin: '0 0 16px', letterSpacing: '-0.055em',
       }}>
         Books that shaped our signal.
       </h2>
       <p style={{
-        fontFamily: '"Montserrat", sans-serif', fontSize: 13,
+        fontFamily: '"Inter", system-ui, sans-serif', fontSize: 13,
         color: 'var(--ink-soft)', lineHeight: 1.65, maxWidth: 540,
         margin: 0,
       }}>
@@ -480,7 +480,7 @@ function EmptyState({ category }: { category: string }) {
       }}
     >
       <p style={{
-        fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic',
+        fontFamily: '"Space Grotesk", sans-serif', fontStyle: 'normal',
         fontSize: 20, color: 'var(--ink-soft)', opacity: 0.5,
       }}>
         No titles in <em>{category}</em> yet.
@@ -535,7 +535,7 @@ export default function BooksGrid() {
               exit={{ opacity: 0, x: 6 }}
               transition={{ duration: 0.22 }}
               style={{
-                fontFamily: '"Montserrat", sans-serif', fontSize: 9.5,
+                fontFamily: '"Inter", system-ui, sans-serif', fontSize: 9.5,
                 letterSpacing: '0.22em', textTransform: 'uppercase',
                 color: 'var(--ink-soft)', opacity: 0.45,
                 margin: '0 0 28px',

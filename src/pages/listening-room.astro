@@ -40,7 +40,7 @@ import { assetPath } from "../utils/paths";
     display: grid;
     place-items: center;
     overflow: clip;
-    background: #0c0908;
+    background: #050505;
   }
 
   .listening-room-hero__media,
@@ -60,8 +60,7 @@ import { assetPath } from "../utils/paths";
 
   .listening-room-hero__overlay {
     background:
-      linear-gradient(180deg, rgba(5, 4, 4, 0.54) 0%, rgba(5, 4, 4, 0.22) 24%, rgba(5, 4, 4, 0.7) 100%),
-      radial-gradient(circle at 50% 45%, rgba(118, 81, 62, 0.16) 0%, rgba(12, 9, 8, 0) 38%);
+      linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.2) 24%, rgba(0, 0, 0, 0.82) 100%);
   }
 
   .listening-room-hero__content {
@@ -69,7 +68,7 @@ import { assetPath } from "../utils/paths";
     z-index: 1;
     width: min(100% - 40px, 760px);
     text-align: center;
-    color: var(--sand);
+    color: #f2f2ef;
     padding: clamp(54px, 8vw, 84px) 0 clamp(42px, 7vw, 64px);
   }
 
@@ -80,25 +79,27 @@ import { assetPath } from "../utils/paths";
     letter-spacing: 0.34em;
     text-transform: uppercase;
     font-weight: 700;
-    color: rgba(241, 231, 217, 0.72);
+    color: var(--terracotta);
   }
 
   .listening-room-hero h1 {
-    font-family: "Cormorant Garamond", serif;
-    font-weight: 500;
-    font-style: italic;
+    font-family: var(--display);
+    font-weight: 700;
+    font-style: normal;
     font-size: clamp(52px, 9vw, 112px);
     line-height: 0.92;
     margin: 0 0 16px;
-    color: var(--sand-light);
+    color: #f2f2ef;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
   }
 
   .listening-room-hero__lead {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--display);
     font-size: clamp(28px, 4vw, 42px);
     line-height: 1.05;
     margin: 0 0 18px;
-    color: var(--sand-muted);
+    color: #b4b4af;
   }
 
   .listening-room-hero__body {
@@ -106,7 +107,7 @@ import { assetPath } from "../utils/paths";
     margin: 0 auto;
     font-size: clamp(15px, 1.6vw, 18px);
     line-height: 1.7;
-    color: rgba(241, 231, 217, 0.82);
+    color: #a2a29d;
   }
 
   @media (max-width: 640px) {

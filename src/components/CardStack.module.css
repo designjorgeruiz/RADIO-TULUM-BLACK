@@ -14,7 +14,7 @@
 }
 
 .stage:focus-visible {
-  outline: 2px solid var(--terracotta, #76513e);
+  outline: 2px solid var(--terracotta, #c9574e);
   outline-offset: 8px;
 }
 
@@ -70,7 +70,7 @@
     0 8px 18px -8px rgba(33, 27, 22, 0.22);
   will-change: transform;
   user-select: none;
-  background: var(--sand-deep, #ddcbb2);
+  background: var(--sand-deep, #1b1b1b);
   contain: layout paint;
 }
 
@@ -100,11 +100,11 @@
   width: 100%;
   align-items: center;
   justify-content: center;
-  background: var(--sand-deep, #ddcbb2);
+  background: var(--sand-deep, #1b1b1b);
   font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ink-soft, #55483d);
+  color: var(--ink-soft, #9a9a96);
 }
 
 .fanGradient {
@@ -131,7 +131,7 @@
 }
 
 .fanTitle {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 28px;
   font-weight: 600;
   color: var(--sand-light);
@@ -194,19 +194,19 @@
 }
 .dot:hover { background: rgba(33, 27, 22, 0.55); }
 .dotActive {
-  background: var(--terracotta, #76513e);
+  background: var(--terracotta, #c9574e);
   transform: scale(1.2);
 }
-.dotActive:hover { background: var(--terracotta, #76513e); }
+.dotActive:hover { background: var(--terracotta, #c9574e); }
 
 .dotLink {
-  color: var(--ink-soft, #55483d);
+  color: var(--ink-soft, #9a9a96);
   transition: color 0.2s ease;
   display: inline-flex;
   align-items: center;
   margin-left: 4px;
 }
-.dotLink:hover { color: var(--terracotta, #76513e); }
+.dotLink:hover { color: var(--terracotta, #c9574e); }
 
 .icon { height: 16px; width: 16px; }
 
@@ -217,7 +217,7 @@
   font-size: 10px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--ink-soft, #55483d);
+  color: var(--ink-soft, #9a9a96);
   opacity: 0.65;
   font-weight: 600;
 }

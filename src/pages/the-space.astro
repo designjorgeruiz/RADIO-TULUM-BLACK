@@ -277,7 +277,7 @@ const facts = [
     }
 
     .space-hero h1 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-style: italic;
       font-size: clamp(56px, 9.5vw, 116px);
@@ -353,7 +353,7 @@ const facts = [
     }
 
     .space-verb {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-style: italic;
       font-weight: 500;
       font-size: clamp(20px, 2.4vw, 30px);
@@ -383,7 +383,7 @@ const facts = [
     }
 
     .space-intro-title {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-style: italic;
       font-size: clamp(38px, 4.8vw, 62px);
@@ -397,7 +397,7 @@ const facts = [
     }
 
     .space-intro-copy em {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-style: italic;
       font-weight: 500;
       color: var(--ink);
@@ -423,7 +423,7 @@ const facts = [
     }
 
     .space-fact dd {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-size: clamp(34px, 4vw, 52px);
       line-height: 1;
@@ -456,7 +456,7 @@ const facts = [
     .space-item:hover { padding-left: 14px; }
 
     .space-num {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-size: clamp(40px, 4.6vw, 64px);
       font-weight: 500;
       line-height: 0.9;
@@ -483,7 +483,7 @@ const facts = [
     }
 
     .space-item-main h3 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
       font-size: clamp(28px, 3.2vw, 40px);
       line-height: 1.05;
@@ -589,7 +589,7 @@ const facts = [
     .space-events-eyebrow { color: var(--terracotta); }
 
     .space-events h2 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-style: italic;
       font-size: clamp(40px, 5.6vw, 68px);
@@ -618,7 +618,7 @@ const facts = [
     }
 
     .space-event-types li {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-style: italic;
       font-weight: 500;
       font-size: clamp(20px, 2.6vw, 30px);
@@ -754,7 +754,7 @@ const facts = [
     }
 
     .space-service-card h4 {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 600;
       font-size: 24px;
       line-height: 1.1;
@@ -775,7 +775,7 @@ const facts = [
     .space-final .section-eyebrow { color: var(--terracotta); }
 
     .space-final-title {
-      font-family: "Cormorant Garamond", serif;
+      font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-style: italic;
       font-size: clamp(38px, 5vw, 60px);
@@ -867,11 +867,136 @@ const facts = [
         height: clamp(360px, 68svh, 520px);
         min-height: 360px;
       }
-      .space-hero-card { margin-top: -36px; margin-bottom: 20px; border-radius: 18px 18px 0 0; }
+      .space-hero-card { margin-top: -36px; margin-bottom: 20px; border-radius: 1px; }
       .space-item:hover { padding-left: 0; }
       .space-equipment-list { columns: 1; }
       .space-services-cards { grid-template-columns: 1fr; }
       .space-event-types li:not(:last-child)::after { margin-left: 10px; }
+    }
+
+    /* Contemporary black edition */
+    .space-hero,
+    .space-verbs,
+    .space-index-band,
+    .space-addons {
+      background: var(--sand);
+    }
+
+    .space-hero-card {
+      border: 1px solid var(--line);
+      border-radius: 1px;
+      background: rgba(8, 8, 8, 0.96);
+      box-shadow: none;
+      text-align: center;
+    }
+
+    .space-hero .cta-row {
+      justify-content: center;
+    }
+
+    .space-hero h1,
+    .space-verb,
+    .space-intro-title,
+    .space-intro-copy em,
+    .space-fact dd,
+    .space-num,
+    .space-item-main h3,
+    .space-events h2,
+    .space-event-types li,
+    .space-service-card h4,
+    .space-final-title {
+      font-family: var(--display);
+      font-style: normal;
+    }
+
+    .space-hero h1,
+    .space-events h2,
+    .space-final-title {
+      font-weight: 700;
+      letter-spacing: -0.065em;
+      text-transform: uppercase;
+    }
+
+    .space-verbs {
+      padding: 22px 0;
+    }
+
+    .space-verb {
+      font-family: var(--mono);
+      font-size: clamp(11px, 1.2vw, 14px);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .space-index-band {
+      border-block: 1px solid var(--line);
+    }
+
+    .space-num {
+      color: #363632;
+      font-family: var(--mono);
+      font-size: clamp(24px, 3vw, 42px);
+      -webkit-text-stroke: 0;
+    }
+
+    .soon-pill,
+    .space-buyout,
+    .space-service-card,
+    .space-amenities li {
+      border-radius: 1px;
+    }
+
+    .space-events {
+      background: #050505;
+      color: var(--ink);
+      border-block: 1px solid var(--line);
+    }
+
+    .space-events-glow {
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .space-events h2,
+    .space-events-lead,
+    .space-event-types li,
+    .space-buyout p,
+    .space-buyout strong,
+    .space-events-secondary {
+      color: var(--ink);
+    }
+
+    .space-buyout,
+    .space-service-card {
+      border: 1px solid var(--line);
+      background: #0d0d0d;
+      box-shadow: none;
+    }
+
+    .space-service-card:hover {
+      border-color: rgba(201, 87, 78, 0.7);
+      box-shadow: none;
+    }
+
+    .space-events-cta {
+      background: var(--terracotta);
+      color: #080808;
+    }
+
+    .space-events-cta:hover {
+      background: var(--ink);
+      color: #080808;
+    }
+
+    .space-events-secondary {
+      border-color: var(--line);
+    }
+
+    .space-addons {
+      border-bottom: 1px solid var(--line);
     }
 
     /* ═══ Reduced motion ═══ */
