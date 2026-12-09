@@ -1,0 +1,13 @@
+---
+import { withBase } from "../utils/paths";
+
+type Crumb = { label: string; href?: string };
+const { items } = Astro.props as { items: Crumb[] };
+---
+<nav class="rt-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {[{ label: "Home", href: "/" }, ...items].map((item) => (
+      <li>{item.href ? <a href={withBase(item.href)}>{item.label}</a> : <span aria-current="page">{item.label}</span>}</li>
+    ))}
+  </ol>
+</nav>

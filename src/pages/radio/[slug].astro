@@ -1,0 +1,13 @@
+---
+import ContentDetail from "../../components/ContentDetail.astro";
+import { published } from "../../data/ecosystem";
+import type { ContentEntry } from "../../data/content-model";
+
+export function getStaticPaths() {
+  return published.filter((entry) => entry.href === `/radio/${entry.slug}`).map((entry) => ({
+    params: { slug: entry.slug }, props: { entry }
+  }));
+}
+const { entry } = Astro.props as { entry: ContentEntry };
+---
+<ContentDetail entry={entry} />

@@ -1,0 +1,98 @@
+---
+type SectionLink = { id: string; label: string };
+
+const { label, items } = Astro.props as { label: string; items: SectionLink[] };
+---
+<nav class="section-nav" data-section-nav aria-label={`${label} sections`}>
+  <div class="section-nav__inner">
+    <div class="section-nav__context" aria-hidden="true">
+      <span>{label}</span>
+      <span class="section-nav__location" data-section-location>Overview</span>
+    </div>
+    <ul class="section-nav__links" data-section-links>
+      {items.map(({ id, label: itemLabel }) => (
+        <li><a href={`#${id}`}>{itemLabel}</a></li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  function initSectionNav() {
+    cleanup?.();
+    const nav = document.querySelector<HTMLElement>("[data-section-nav]");
+    if (!nav) return;
+
+    const links = nav.querySelector<HTMLElement>("[data-section-links]")!;
+    const locationLabel = nav.querySelector<HTMLElement>("[data-section-location]")!;
+    const stops = [...links.querySelectorAll<HTMLAnchorElement>("a")].flatMap((link) => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return [];
+      target.classList.add("section-nav-target");
+      return [{ link, target }];
+    });
+
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const styles = document.documentElement.style;
+    let active: HTMLAnchorElement | undefined;
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const threshold = (header?.offsetHeight ?? 0) + nav!.offsetHeight + 28;
+      const next = stops.findLast(({ target }) => target.getBoundingClientRect().top <= threshold)?.link;
+      if (next === active) return;
+
+      active?.removeAttribute("aria-current");
+      active = next;
+      locationLabel.textContent = active?.textContent?.trim() || "Overview";
+      if (!active) return;
+
+      active.setAttribute("aria-current", "location");
+      const rail = links.getBoundingClientRect();
+      const tab = active.getBoundingClientRect();
+      if (tab.right > rail.right) links.scrollLeft += tab.right - rail.right + 6;
+      else if (tab.left < rail.left) links.scrollLeft -= rail.left - tab.left + 6;
+    }
+
+    function queueUpdate() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function measure() {
+      styles.setProperty("--rt-header-height", `${header?.offsetHeight ?? 0}px`);
+      styles.setProperty("--rt-section-nav-height", `${nav!.offsetHeight}px`);
+      queueUpdate();
+    }
+
+    const sizeObserver = new ResizeObserver(measure);
+    if (header) sizeObserver.observe(header);
+    sizeObserver.observe(nav);
+    window.addEventListener("scroll", queueUpdate, { passive: true });
+    window.addEventListener("hashchange", queueUpdate);
+    measure();
+
+    // Align deep links on first load after the sticky bars have been measured.
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.closest(".section-nav-target") && target.getBoundingClientRect().top < (header?.offsetHeight ?? 0) + nav.offsetHeight) {
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    }
+
+    cleanup = () => {
+      window.removeEventListener("scroll", queueUpdate);
+      window.removeEventListener("hashchange", queueUpdate);
+      sizeObserver.disconnect();
+      cancelAnimationFrame(frame);
+      styles.removeProperty("--rt-header-height");
+      styles.removeProperty("--rt-section-nav-height");
+      cleanup = undefined;
+    };
+  }
+
+  document.addEventListener("astro:page-load", initSectionNav);
+  document.addEventListener("astro:before-swap", () => cleanup?.());
+</script>

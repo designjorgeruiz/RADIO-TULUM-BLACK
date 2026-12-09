@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentLinks from "./ContentLinks.astro";
+import ContentMedia from "./ContentMedia.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import { contentKinds, relatedEntries, publishedEntry } from "../data/ecosystem";
+import type { ContentEntry } from "../data/content-model";
+import { withBase } from "../utils/paths";
+
+const { entry } = Astro.props as { entry: ContentEntry };
+const related = relatedEntries(entry.id);
+const hosts = (entry.relationships ?? []).filter(({ kind }) => kind === "host").map(({ target }) => publishedEntry(target));
+const episodes = related.filter(({ kind }) => kind === "episode" || (kind === "performance" && entry.kind === "series"));
+const recommendations = related.filter((item) => item.href !== entry.href && !episodes.includes(item) && !hosts.includes(item));
+const sessionDate = entry.date && /^\d{4}-\d{2}-\d{2}$/.test(entry.date);
+const parent = entry.kind === "record"
+  ? [{ label: "Shop", href: "/shop" }, { label: "Record Store", href: "/vinyls" }]
+  : [{ label: "Radio", href: entry.kind === "series" ? `/radio#${entry.radioCategory}` : "/radio" }];
+---
+<BaseLayout title={entry.seo?.title ?? entry.title} description={entry.seo?.description ?? entry.description ?? `${entry.title} in the Radio Tulum archive.`} image={entry.cover}>
+  <main>
+    <section class="page-intro">
+      <div class="page-intro-inner">
+        <Breadcrumbs items={[...parent, { label: entry.title }]} />
+        <span class="section-eyebrow">{entry.kind === "series" ? (entry.status === "current" ? "Current radio" : "Radio archive") : contentKinds[entry.kind]}</span>
+        <h1>{entry.title}</h1>
+        {entry.description && <p>{entry.description}</p>}
+        {hosts.map((host) => host && <p>Hosted by {host.href ? <a href={withBase(host.href)}>{host.title}</a> : host.title}</p>)}
+        {sessionDate ? <p><time datetime={entry.date}>{entry.date}</time></p> : entry.year && <p>{entry.year}</p>}
+        {entry.kind === "series" && entry.status === "current" && <a class="button-link" href="#listen" data-live-cta>Listen to Radio Tulum live</a>}
+      </div>
+    </section>
+    {entry.cover && <figure class="rt-content-cover"><img src={entry.cover} alt={entry.coverAlt ?? ""} decoding="async" /></figure>}
+    {entry.kind === "record" && (
+      <section class="section rt-chapter" aria-label="Release details">
+        <dl>
+          {entry.artist && <><dt>Artist</dt><dd>{entry.artist}</dd></>}
+          {entry.releaseYear && <><dt>Release year</dt><dd>{entry.releaseYear}</dd></>}
+          {entry.genre && <><dt>Genre</dt><dd>{entry.genre}</dd></>}
+          {entry.label && <><dt>Label</dt><dd>{entry.label}</dd></>}
+          <dt>Availability</dt><dd>{{ collection_only: "Collection only", listen: "Available to listen", purchase: "Available to buy", unconfirmed: "Availability unconfirmed" }[entry.availability]}</dd>
+          {entry.availability === "purchase" && entry.price && <><dt>Price</dt><dd>{new Intl.NumberFormat("en", { style: "currency", currency: entry.price.currency }).format(entry.price.amount)}</dd></>}
+        </dl>
+      </section>
+    )}
+    {entry.media?.length ? <section class="section rt-chapter" aria-label="Media"><ContentMedia items={entry.media} /></section> : null}
+    {episodes.length > 0 && (
+      <section class="section rt-chapter">
+        <h2 class="section-title">Episodes and performances</h2>
+        <ul class="rt-plain-list rt-episodes">
+          {episodes.map((episode) => (
+            <li id={episode.slug}>
+              {episode.href && !episode.href.startsWith(`${entry.href}#`) ? <a class="rt-inline-link" href={withBase(episode.href)}>{episode.title}</a> : episode.title}
+              {episode.date && <p>{episode.date}</p>}
+              {episode.description && <p>{episode.description}</p>}
+              {episode.media?.length ? <ContentMedia items={episode.media} /> : null}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {recommendations.length > 0 && (
+      <section class="section rt-chapter">
+        <h2 class="section-title">Related content</h2>
+        <ContentLinks entries={recommendations} />
+        {recommendations.some((item) => !item.href) && <ul class="rt-plain-list">{recommendations.filter((item) => !item.href).map((item) => <li>{contentKinds[item.kind]} · {item.title}</li>)}</ul>}
+      </section>
+    )}
+  </main>
+</BaseLayout>

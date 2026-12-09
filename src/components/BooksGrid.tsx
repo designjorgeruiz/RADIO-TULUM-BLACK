@@ -150,7 +150,7 @@ function BookCard({
             </span>
             <div style={{ width: 20, height: 1.5, background: accent, opacity: 0.55 }}/>
             <span style={{
-              fontFamily: '"Inter", system-ui, sans-serif', fontSize: 8,
+              fontFamily: 'var(--body)', fontSize: 8,
               letterSpacing: '0.18em', textTransform: 'uppercase',
               color: 'rgba(242,242,239,0.45)', fontWeight: 500,
             }}>
@@ -176,7 +176,7 @@ function BookCard({
               }}
             >
               <span style={{
-                fontFamily: '"Inter", system-ui, sans-serif', fontSize: 8,
+                fontFamily: 'var(--body)', fontSize: 8,
                 letterSpacing: '0.3em', textTransform: 'uppercase',
                 color: 'rgba(242,242,239,0.9)', fontWeight: 600,
               }}>
@@ -190,7 +190,7 @@ function BookCard({
       {/* Meta */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         <span style={{
-          fontFamily: '"Inter", system-ui, sans-serif', fontSize: 8.5,
+          fontFamily: 'var(--body)', fontSize: 8.5,
           letterSpacing: '0.3em', textTransform: 'uppercase',
           fontWeight: 700, color: accent,
         }}>
@@ -206,7 +206,7 @@ function BookCard({
           {book.title}
         </h3>
         <p style={{
-          fontFamily: '"Inter", system-ui, sans-serif', fontSize: 11,
+          fontFamily: 'var(--body)', fontSize: 11,
           color: 'var(--ink-soft)', margin: 0, lineHeight: 1.45,
         }}>
           {book.author}
@@ -333,7 +333,7 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
         {/* Book info */}
         <div style={{ flex: 1, paddingTop: 2 }}>
           <span style={{
-            fontFamily: '"Inter", system-ui, sans-serif', fontSize: 8.5,
+            fontFamily: 'var(--body)', fontSize: 8.5,
             letterSpacing: '0.32em', textTransform: 'uppercase',
             fontWeight: 700, color: accent, display: 'block', marginBottom: 10,
           }}>
@@ -347,7 +347,7 @@ function BookModal({ book, onClose }: { book: BookData; onClose: () => void }) {
             {book.title}
           </h2>
           <p style={{
-            fontFamily: '"Inter", system-ui, sans-serif', fontSize: 12,
+            fontFamily: 'var(--body)', fontSize: 12,
             color: 'var(--ink-soft)', margin: '0 0 18px', letterSpacing: '0.04em',
           }}>
             {book.author}
@@ -401,7 +401,7 @@ function FilterBar({
               border: `1px solid ${isActive ? 'var(--terracotta)' : 'var(--line)'}`,
               borderRadius: 1,
               padding: '7px 16px',
-              fontFamily: '"Inter", system-ui, sans-serif',
+              fontFamily: 'var(--body)',
               fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
               fontWeight: 600, cursor: 'pointer',
               color: isActive ? '#080808' : 'var(--ink-soft)',
@@ -440,7 +440,7 @@ function SectionHeader() {
       style={{ marginBottom: 48 }}
     >
       <span style={{
-        fontFamily: '"Inter", system-ui, sans-serif', fontSize: 9,
+        fontFamily: 'var(--body)', fontSize: 9,
         letterSpacing: '0.42em', textTransform: 'uppercase',
         fontWeight: 700, color: 'var(--terracotta)',
         display: 'block', marginBottom: 10,
@@ -455,7 +455,7 @@ function SectionHeader() {
         Books that shaped our signal.
       </h2>
       <p style={{
-        fontFamily: '"Inter", system-ui, sans-serif', fontSize: 13,
+        fontFamily: 'var(--body)', fontSize: 13,
         color: 'var(--ink-soft)', lineHeight: 1.65, maxWidth: 540,
         margin: 0,
       }}>
@@ -535,7 +535,7 @@ export default function BooksGrid() {
               exit={{ opacity: 0, x: 6 }}
               transition={{ duration: 0.22 }}
               style={{
-                fontFamily: '"Inter", system-ui, sans-serif', fontSize: 9.5,
+                fontFamily: 'var(--body)', fontSize: 9.5,
                 letterSpacing: '0.22em', textTransform: 'uppercase',
                 color: 'var(--ink-soft)', opacity: 0.45,
                 margin: '0 0 28px',

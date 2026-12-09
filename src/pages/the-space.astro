@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { site, spaceEquipment, spaceEventTypes, spaceExperiences, spaceProServices } from "../data/site";
-import { assetPath } from "../utils/paths";
+import { assetPath, withBase } from "../utils/paths";
 
 const verbs = ["Stay", "Create", "Work", "Record", "Eat", "Drink", "Relax", "Host", "Connect"];
 
@@ -15,7 +16,7 @@ const facts = [
 
 <BaseLayout
   title="The Space"
-  description="The Space is Radio Tulum's creative campus in Tulum Town — a boutique hotel, artist residency, restaurant and bar, coworking, pool, boutique, and private event venue built around an independent radio station."
+  description="Radio Tulum’s cultural house in Tulum Town brings together four guest rooms, Salón, courtyard, studio, kitchen, cinema and live radio."
   image={assetPath("/assets/the-space-hero-collage.webp")}
 >
   <!-- ─── HERO ─────────────────────────────────────────── -->
@@ -40,8 +41,8 @@ const facts = [
         ))}
       </p>
       <p class="space-hero-lead hero-seq">
-        More than a hotel — a home for the frequency. A boutique stay, artist residency, kitchen,
-        pool, and stage where hospitality and broadcasting share the same walls.
+        Radio Tulum’s cultural house brings together four guest rooms, Salón, a courtyard, kitchen
+        and studio. Broadcasts, screenings, performances and gatherings share the same address.
       </p>
       <div class="cta-row center-row hero-seq">
         <a href={site.hotelUrl} class="hero-cta" target="_blank" rel="noopener">Book your stay</a>
@@ -50,6 +51,10 @@ const facts = [
     </div>
   </section>
 
+  <SectionNav label="The Space" items={[
+    { id: "about-the-space", label: "About" }, { id: "spaces", label: "Rooms & Spaces" },
+    { id: "culture", label: "Culture" }, { id: "private-events", label: "Private Events" }
+  ]} />
   <!-- ─── VERB MARQUEE ─────────────────────────────────── -->
   <div class="space-verbs" aria-hidden="true">
     <div class="space-verbs-track">
@@ -64,7 +69,7 @@ const facts = [
   </div>
 
   <!-- ─── INTRO ────────────────────────────────────────── -->
-  <section class="section space-intro sr">
+  <section class="section space-intro sr" id="about-the-space">
     <div class="space-intro-grid">
       <div>
         <span class="section-eyebrow">The idea</span>
@@ -94,10 +99,10 @@ const facts = [
   </section>
 
   <!-- ─── EXPERIENCES INDEX ────────────────────────────── -->
-  <section class="space-index-band">
+  <section class="space-index-band" id="spaces">
     <div class="section space-index sr">
       <span class="section-eyebrow">The experiences</span>
-      <h2 class="section-title">Six ways to move through the house.</h2>
+      <h2 class="section-title">Inside the house</h2>
       <p class="section-lead">
         Every space is an instrument in the same composition — stay in one, or let the whole
         property play for you.
@@ -105,7 +110,7 @@ const facts = [
 
       <ol class="space-list">
         {spaceExperiences.map((item, i) => (
-          <li class:list={["space-item", { "is-soon": item.comingSoon }]}>
+          <li id={item.title === "Recording Studio" ? "recording-studio" : undefined} class:list={["space-item", { "is-soon": item.comingSoon }]}>
             <span class="space-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             <div class="space-item-main">
               <span class="space-item-eyebrow">
@@ -131,6 +136,16 @@ const facts = [
           <button class="button-link secondary" data-open-modal="contact">Reserve a space</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section rt-chapter" id="culture" aria-labelledby="culture-at-the-space">
+    <h2 class="section-title" id="culture-at-the-space">Culture at The Space</h2>
+    <div class="rt-editorial-grid">
+      <article id="salon"><h3>Salón</h3><p>Poetry, conversation and cultural gatherings.</p><a class="rt-inline-link" href={withBase("/magazine/poetry-slam")}>Poetry at the Salón</a></article>
+      <article><h3>Courtyard &amp; Kitchen</h3><p>Tables, food and an open-air setting for music and gatherings.</p><a class="rt-inline-link" href={withBase("/magazine/the-kitchen")}>From the kitchen</a></article>
+      <article><h3>Radio &amp; Live Performances</h3><p>Broadcasts and performances from the house and across Tulum.</p><a class="rt-inline-link" href={withBase("/radio#live")}>Explore live performances</a></article>
+      <article><h3>Cinema &amp; Cultural Events</h3><p>Screenings and events draw people together around film and ideas.</p><a class="rt-inline-link" href={withBase("/magazine/cinema-nights")}>Cinema Nights</a></article>
     </div>
   </section>
 
@@ -280,7 +295,7 @@ const facts = [
       font-family: "Space Grotesk", sans-serif;
       font-weight: 500;
       font-style: italic;
-      font-size: clamp(56px, 9.5vw, 116px);
+      font-size: var(--rt-page-heading-size);
       line-height: 0.94;
       letter-spacing: -0.015em;
       color: var(--ink);
@@ -922,7 +937,7 @@ const facts = [
     }
 
     .space-verb {
-      font-family: var(--mono);
+      font-family: var(--body);
       font-size: clamp(11px, 1.2vw, 14px);
       font-weight: 500;
       letter-spacing: 0.12em;
@@ -935,7 +950,7 @@ const facts = [
 
     .space-num {
       color: #363632;
-      font-family: var(--mono);
+      font-family: var(--body);
       font-size: clamp(24px, 3vw, 42px);
       -webkit-text-stroke: 0;
     }

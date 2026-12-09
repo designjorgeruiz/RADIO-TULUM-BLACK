@@ -1,14 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { assetPath } from "../utils/paths";
+import ContentLinks from "../components/ContentLinks.astro";
+import EventListings from "../components/EventListings.astro";
+import SectionNav from "../components/SectionNav.astro";
+import { collection, listeningFormats, relatedEntries } from "../data/ecosystem";
+import { assetPath, withBase } from "../utils/paths";
+
+const recordLinks = relatedEntries(collection.id).filter((entry) => entry.kind === "record");
+const roomLinks = relatedEntries("place:listening-room");
+const radioLinks = roomLinks.filter((entry) => entry.kind === "series");
+const storyLinks = roomLinks.filter((entry) => entry.kind === "story");
 ---
 
 <BaseLayout
   title="The Listening Room"
-  description="A new way of listening is coming soon from Radio Tulum."
-  robots="noindex,nofollow"
+  description="A room for physical records, collective listening and conversations at Radio Tulum."
   image={assetPath("/assets/listening-room-hero.webp")}
-  footerVariant="none"
 >
   <section class="listening-room-hero">
     <div class="listening-room-hero__media">
@@ -23,12 +30,46 @@ import { assetPath } from "../utils/paths";
     <div class="listening-room-hero__overlay"></div>
 
     <div class="listening-room-hero__content">
-      <span class="listening-room-hero__eyebrow">Coming soon</span>
-      <h1>The Listening Room</h1>
-      <p class="listening-room-hero__lead">A new way of listening.</p>
-      <p class="listening-room-hero__body">
-        Deep listening, intimate sessions, and a curated frequency in a room built for the music.
-      </p>
+      <h1>The Listening Room at Radio Tulum</h1>
+      <p class="listening-room-hero__lead">Music has never been easier to access.<br />Listening is another question.</p>
+      <p class="listening-room-hero__body">Listen first. Talk afterwards.</p>
+    </div>
+  </section>
+  <SectionNav label="Listening Room" items={[
+    { id: "collection", label: "Collection" }, { id: "sessions", label: "Listening Sessions" },
+    { id: "upcoming-sessions", label: "Schedule" }, { id: "featured-records", label: "Featured Records" }
+  ]} />
+  <section class="section rt-chapter" aria-label="Introduction">
+    <p class="section-lead">The Listening Room makes time for music as a shared activity. Physical records guide sessions and conversations about what people hear.</p>
+  </section>
+  <section class="section rt-chapter" id="collection">
+    <h2 class="section-title">{collection.title}</h2>
+    <p>{collection.description}</p>
+    <a href={withBase("/people/the-deep")} class="rt-inline-link">Meet The Deep</a>
+  </section>
+  <section class="section rt-chapter" id="sessions">
+    <h2 class="section-title">Listening Sessions</h2>
+    <p>These listening formats are in development. Confirmed sessions appear in the schedule below.</p>
+    <div class="rt-editorial-grid">
+      {listeningFormats.map((format) => <article>
+        <h3>{format.title}</h3><p>{format.description}</p>
+        {"href" in format && format.href && <a class="rt-inline-link" href={withBase(format.href)}>Explore the radio programme</a>}
+      </article>)}
+    </div>
+  </section>
+  <section class="section rt-chapter" id="upcoming-sessions">
+    <h2 class="section-title">Upcoming Sessions</h2>
+    <EventListings sessions />
+  </section>
+  <section class="section rt-chapter" id="featured-records">
+    <h2 class="section-title">Featured Records</h2>
+    {recordLinks.length ? <ContentLinks entries={recordLinks} /> : <p>Individual selections will be announced with the listening sessions.</p>}
+    <a class="rt-inline-link" href={withBase("/vinyls")}>Explore the Record Store</a>
+  </section>
+  <section class="section rt-chapter">
+    <div class="rt-editorial-grid">
+      <article><h2>Related Radio Programmes</h2><ContentLinks entries={radioLinks} /></article>
+      <article><h2>Related Magazine Stories</h2><ContentLinks entries={storyLinks} /></article>
     </div>
   </section>
 </BaseLayout>
@@ -36,7 +77,7 @@ import { assetPath } from "../utils/paths";
 <style>
   .listening-room-hero {
     position: relative;
-    height: calc(100svh - 122px);
+    min-height: max(480px, calc(100svh - 122px));
     display: grid;
     place-items: center;
     overflow: clip;
@@ -86,12 +127,13 @@ import { assetPath } from "../utils/paths";
     font-family: var(--display);
     font-weight: 700;
     font-style: normal;
-    font-size: clamp(52px, 9vw, 112px);
+    font-size: var(--rt-page-heading-size);
     line-height: 0.92;
     margin: 0 0 16px;
     color: #f2f2ef;
     letter-spacing: -0.07em;
     text-transform: uppercase;
+    overflow-wrap: anywhere;
   }
 
   .listening-room-hero__lead {
@@ -112,7 +154,7 @@ import { assetPath } from "../utils/paths";
 
   @media (max-width: 640px) {
     .listening-room-hero {
-      height: calc(100svh - 116px);
+      min-height: max(440px, calc(100svh - 116px));
     }
 
     .listening-room-hero__content {

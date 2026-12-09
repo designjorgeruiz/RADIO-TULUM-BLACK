@@ -1,0 +1,11 @@
+# Content needed from Radio Tulum
+
+- **Current Radio:** Confirm current broadcast cadence and time zone. Supply the Center of Gravity host, original artwork, synopsis, episode list and approved audio/video. Share the Journey, Jazz Night and Crate episode registers with approved media, dates and credits. For Jazz Night, include performers, instruments and any set lists.
+- **1959 and listening programmes:** Confirm programme names, source copies, rights, sessions and individual records before announcing availability. Provide approved artwork and text for any radio or Magazine edition.
+- **Original series:** Provide original programme and episode inventories, guests, host credits, descriptions, dates, artwork and surviving recordings. Prioritize Journey, Artist ID, Identity, For the Record, Happy News and Radio Tulum Talks.
+- **Performances:** Supply original recordings, photographs, credits, flyers, locations and dates. Priority artists include Bolé, Los Sonex, Snowapple, Brother and Sister, Vanessa Emperatriz, Ayan, Yan Rhodes / Organic Monster, Boom Orchestra, Cuervo Cuervo, Gabo Gonzalez, Thomas Aristemunio, Peter DiStefano and Mad Professor. Confirm spelling, artist identities and whether each piece documents a live performance, guest appearance, DJ set or broadcast.
+- **Events and listening sessions:** Provide confirmed start and end times with UTC offset, venue, public listing copy, RSVP/booking URL if applicable, status, and related programme or artist.
+- **Timeline and Magazine:** Provide primary records and cleared photographs for The First Address, Dhaba, 2018 programming and Seven Days a Week. Supply approved copy, bylines, images, rights and stories for the draft editorial list in the inventory.
+- **Records:** Provide exportable inventory and permission to display artwork. Include artist, title, release year, genre, label, pressing where relevant, cover, collection, availability and approved price/currency for sale items. Supply collection and listening rights separately from stock.
+- **The Space:** Confirm studio readiness and specifications, venue credits and any updates to hotel and private-event booking instructions.
+- **Correspondence:** Keep private letters in private storage. Supply only cleared public excerpts and explicit permission from the relevant parties for each proposed item.

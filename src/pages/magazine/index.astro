@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MagLangToggle from "../../components/MagLangToggle.astro";
+import SectionNav from "../../components/SectionNav.astro";
 import { articles, featuredArticle, otherArticles, sections } from "../../data/magazine";
 import { assetPath, withBase } from "../../utils/paths";
 
@@ -12,7 +13,7 @@ const grouped = sections
       (article) => article.section === section.key && article.format !== "artist-profile"
     ),
   }))
-  .filter((section) => section.items.length > 0);
+  .filter((section) => section.items.length > 0 || section.key === "investigations");
 const magazineFallbackImage = assetPath(
   "/assets/source-site/uploads/8/1/1/6/81161752/main-poster.webp"
 );
@@ -40,10 +41,11 @@ const magazineFallbackImage = assetPath(
     </div>
   </section>
 
-  <section class="artist-editorial">
+  <SectionNav label="Magazine" items={sections.map((section) => ({ id: section.key, label: section.label.en }))} />
+  <section class="artist-editorial" id="portraits">
     <div class="artist-editorial-head">
       <span class="section-eyebrow">
-        <span class="t-en">Artist features</span>
+        <span class="t-en">Portraits</span>
         <span class="t-es">Perfiles de artistas</span>
       </span>
       <h2>
@@ -189,15 +191,16 @@ const magazineFallbackImage = assetPath(
     </div>
 
     {grouped.map((section) => (
-      <div class="mag-section">
+      <div class="mag-section" id={section.key}>
         <div class="mag-section-head">
           <h3 class="mag-section-title">
             <span class="t-en">{section.label.en}</span>
             <span class="t-es">{section.label.es}</span>
           </h3>
-          <span class="mag-section-count">{section.items.length}</span>
+          {section.items.length > 0 && <span class="mag-section-count">{section.items.length}</span>}
         </div>
 
+        {section.key === "investigations" && <p>Explore the station’s research threads through <a class="rt-inline-link" href={withBase("/#investigations")}>its ongoing investigations</a> and <a class="rt-inline-link" href={withBase("/radio/identity")}>the Identity archive</a>.</p>}
         <div class="mag-accordion">
           {section.items.map((article) => {
             const triggerId = `mag-stripe-${article.slug}-trigger`;
@@ -823,7 +826,7 @@ const magazineFallbackImage = assetPath(
 
   .mag-stripe__index {
     color: var(--terracotta);
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
   }
 
   .mag-stripe__title {

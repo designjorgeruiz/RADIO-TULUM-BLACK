@@ -1,0 +1,7 @@
+---
+import ContentDetail from "../../components/ContentDetail.astro";
+import { publishedEntry } from "../../data/ecosystem";
+
+const entry = publishedEntry("person:the-deep")!;
+---
+<ContentDetail entry={entry} />

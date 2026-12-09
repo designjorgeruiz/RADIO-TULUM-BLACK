@@ -1,17 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionNav from "../components/SectionNav.astro";
+import { collection } from "../data/ecosystem";
 import { assetPath, withBase } from "../utils/paths";
 
 const staffPicks = [
   {
     number: "01",
-    title: "Vinyls",
+    title: "Records",
     type: "Records",
     scope: "Curated selections",
-    status: "Catalog pending",
+    status: "Explore the collection",
     image: assetPath("/assets/shop/radio-tulum-vinyls-card-2026-07.jpg"),
     href: withBase("/vinyls"),
-    action: "View catalog"
+    action: "Explore Record Store"
   },
   {
     number: "02",
@@ -28,7 +30,7 @@ const staffPicks = [
     title: "Art editions",
     type: "Prints",
     scope: "Archive-led",
-    status: "Limited runs",
+    status: "Editorial archive",
     image: assetPath("/assets/shop/radio-tulum-art-editions-card-2026-07.jpg"),
     href: withBase("/magazine"),
     action: "View archive"
@@ -99,6 +101,10 @@ const staffPicks = [
       </figure>
     </section>
 
+    <SectionNav label="Shop" items={[
+      { id: "staff-picks", label: "Staff Picks" }, { id: "record-store", label: "Record Store" },
+      { id: "release-notes", label: "Release Notes" }
+    ]} />
     <section class="staff-picks" id="staff-picks" aria-labelledby="staff-picks-title">
       <div class="staff-picks__inner">
         <header class="staff-picks__head">
@@ -179,7 +185,16 @@ const staffPicks = [
       </div>
     </section>
 
-    <section class="shop-release" aria-labelledby="release-title">
+    <section class="section rt-chapter" id="record-store" aria-labelledby="record-store-title">
+      <h2 class="section-title" id="record-store-title">Record Store</h2>
+      <p>{collection.description}</p>
+      <nav class="rt-subnav" aria-label="Explore the records">
+        <a href={withBase("/vinyls")}>Explore records</a>
+        <a href={withBase("/listening-room#collection")}>The Collection of The Deep</a>
+        <a href={withBase("/radio/a-crate-full-of-records")}>A Crate Full of Records</a>
+      </nav>
+    </section>
+    <section class="shop-release" id="release-notes" aria-labelledby="release-title">
       <div class="shop-release__number" aria-hidden="true">RT / 01</div>
       <div class="shop-release__copy">
         <span class="shop-eyebrow shop-eyebrow--light">Release correspondence</span>
@@ -201,7 +216,7 @@ const staffPicks = [
     --shop-brown-soft: #92928d;
     --shop-red: #c9574e;
     --shop-line: rgba(255, 255, 255, 0.16);
-    overflow: hidden;
+    overflow: clip;
     background: var(--shop-paper);
     color: var(--shop-brown);
   }
@@ -222,7 +237,7 @@ const staffPicks = [
     grid-template-columns: 1fr 1fr 1fr;
     gap: 20px;
     border-bottom: 1px solid var(--shop-line);
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
     font-size: 9px;
     font-weight: 500;
     letter-spacing: 0.16em;
@@ -250,7 +265,7 @@ const staffPicks = [
     max-width: 10ch;
     margin-top: 48px;
     font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(64px, 9vw, 124px);
+    font-size: var(--rt-page-heading-size);
     font-weight: 700;
     line-height: 0.82;
     letter-spacing: -0.07em;
@@ -259,7 +274,7 @@ const staffPicks = [
 
   .shop-hero__intro > p {
     max-width: 680px;
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: var(--body);
     font-size: clamp(16px, 1.5vw, 20px);
     line-height: 1.62;
     color: var(--shop-brown-soft);
@@ -280,10 +295,10 @@ const staffPicks = [
     justify-content: center;
     gap: 11px;
     border: 1px solid var(--shop-brown);
-    border-radius: 1px;
+    border-radius: var(--control-radius);
     background: transparent;
     color: var(--shop-brown);
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 0.13em;
@@ -333,7 +348,7 @@ const staffPicks = [
     border: 1px solid var(--shop-line);
     color: var(--shop-cream);
     backdrop-filter: blur(8px);
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
     font-size: 8px;
     letter-spacing: 0.12em;
     line-height: 1.4;
@@ -356,7 +371,7 @@ const staffPicks = [
 
   .shop-eyebrow {
     display: block;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 0.17em;
@@ -369,7 +384,7 @@ const staffPicks = [
   .shop-release h2 {
     margin-top: 12px;
     font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(48px, 6vw, 82px);
+    font-size: var(--rt-section-heading-size);
     font-weight: 700;
     line-height: 0.9;
     letter-spacing: -0.055em;
@@ -452,7 +467,7 @@ const staffPicks = [
     justify-content: space-between;
     gap: 12px;
     border-bottom: 1px solid var(--shop-line);
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
     line-height: 1;
   }
 
@@ -490,7 +505,7 @@ const staffPicks = [
   .staff-card__specs dt,
   .staff-card__specs small {
     color: var(--shop-brown-soft);
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
     font-size: 7px;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -502,7 +517,7 @@ const staffPicks = [
   .staff-card__specs b {
     margin: 0;
     color: var(--shop-cream);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: var(--body);
     font-size: 10px;
     font-weight: 500;
     line-height: 1.35;
@@ -515,7 +530,7 @@ const staffPicks = [
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--shop-line);
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
     font-size: 8px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -551,7 +566,7 @@ const staffPicks = [
     display: flex;
     align-items: center;
     border-right: 1px solid var(--shop-line);
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--body);
     font-size: 12px;
     letter-spacing: 0.15em;
     color: var(--shop-red);
@@ -617,7 +632,7 @@ const staffPicks = [
     }
 
     .shop-hero__intro > p {
-      font-size: 23px;
+      font-size: 1rem;
     }
 
     .shop-hero h1 {
@@ -634,7 +649,7 @@ const staffPicks = [
     }
 
     .staff-picks__head h2 {
-      font-size: 48px;
+      font-size: var(--rt-section-heading-size);
     }
 
     .staff-picks__grid {

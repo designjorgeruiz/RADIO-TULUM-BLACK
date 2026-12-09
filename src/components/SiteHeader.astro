@@ -1,7 +1,7 @@
 ---
 import GlobalPlayer from "./GlobalPlayer.astro";
 import { site } from "../data/site";
-import { stripBase, withBase } from "../utils/paths";
+import { assetPath, stripBase, withBase } from "../utils/paths";
 
 const { currentPath } = Astro.props as { currentPath: string };
 const normalizedCurrentPath = stripBase(currentPath);
@@ -15,25 +15,32 @@ const isActive = (href: string) => {
     return normalizedCurrentPath === "/";
   }
 
+  if (href === "/shop" && /^\/(library|vinyls)(\/|$)/.test(normalizedCurrentPath)) return true;
+  if (href === "/radio" && /^\/people(\/|$)/.test(normalizedCurrentPath)) return true;
   return normalizedCurrentPath === href || normalizedCurrentPath.startsWith(`${href}/`);
 };
+const currentSection = site.nav.find((item) => item.href && isActive(item.href));
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="nav-bar">
     <div class="nav-wrap">
       <a href={withBase("/")} class="brand" aria-label="Radio Tulum home">
-        <span class="brand-wordmark brand-wordmark--header" aria-hidden="true"></span>
+        <span class="brand-wordmark brand-wordmark--header" style={`--wordmark-image: url("${assetPath("/assets/radio-tulum-navbar-logo.png")}")`} aria-hidden="true"></span>
         <span class="sr-only">Radio Tulum Hear the Love</span>
       </a>
-      <button
+      <div class="nav-mobile">
+        {currentSection && <span class="nav-mobile__location">{currentSection.label}</span>}
+        <button
         class="nav-toggle"
-        aria-label="Toggle menu"
-        onclick="document.getElementById('navlinks')?.classList.toggle('open')"
-      >
-        ☰
-      </button>
-      <ul class="nav-links" id="navlinks">
+        type="button"
+        aria-controls="navlinks"
+        aria-expanded="false"
+        data-nav-toggle
+        ><span>Menu</span><i aria-hidden="true"></i></button>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navlinks">
         {
           site.nav.map((item) =>
             item.modal ? (
@@ -42,11 +49,12 @@ const isActive = (href: string) => {
                   {item.label}
                 </button>
               </li>
-            ) : (
+            ) : item.href && (
               <li>
                 <a
                   href={withBase(item.href)}
-                  class={isActive(item.href ?? "") ? "active" : undefined}
+                  class={isActive(item.href) ? "active" : undefined}
+                  aria-current={normalizedCurrentPath.replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : isActive(item.href) ? "location" : undefined}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener" : undefined}
                 >
@@ -56,10 +64,41 @@ const isActive = (href: string) => {
             )
           )
         }
-      </ul>
+        </ul>
+      </nav>
     </div>
   </div>
   <div class="header-player" id="listen">
     <GlobalPlayer />
   </div>
 </header>
+
+<script>
+  function initMainNavigation() {
+    const header = document.querySelector<HTMLElement>("[data-site-header]");
+    const button = header?.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+    const menu = header?.querySelector<HTMLElement>("#navlinks");
+    if (!header || !button || !menu || button.dataset.bound) return;
+    button.dataset.bound = "true";
+
+    function setOpen(open: boolean) {
+      button!.setAttribute("aria-expanded", String(open));
+      menu!.classList.toggle("open", open);
+    }
+
+    button.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+    });
+    header.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu.classList.contains("open")) return;
+      setOpen(false);
+      button.focus();
+    });
+    header.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) setOpen(false);
+    });
+  }
+
+  document.addEventListener("astro:page-load", initMainNavigation);
+</script>

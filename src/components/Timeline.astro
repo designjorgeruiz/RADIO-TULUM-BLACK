@@ -1,0 +1,24 @@
+---
+import ContentLinks from "./ContentLinks.astro";
+import { publishedEntry, timeline } from "../data/ecosystem";
+import type { ContentEntry } from "../data/content-model";
+---
+<section class="section rt-chapter" id="timeline" aria-labelledby="timeline-title">
+  <header>
+    <span class="section-eyebrow">2015 to 2027</span>
+    <h2 class="section-title" id="timeline-title">Timeline</h2>
+    <p>Radio, music, film and gatherings continued to grow alongside one another.</p>
+  </header>
+  <ol class="rt-timeline">
+    {timeline.map((chapter) => (
+      <li>
+        <details>
+          <summary><span>{chapter.period}</span><strong>{chapter.title}</strong>{chapter.future && <small> · Vision</small>}</summary>
+          <p>{chapter.description}</p>
+          {chapter.photographs?.map((photo) => <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />)}
+          <ContentLinks entries={chapter.related.map(publishedEntry).filter((entry): entry is ContentEntry => Boolean(entry))} />
+        </details>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -39,47 +39,40 @@ const featuredArtists = articles
         featuredArtists.map((artist, index) => {
           const panelId = `artist-channel-${artist.slug}`;
           const triggerId = `${panelId}-trigger`;
-          const isActive = false;
+          const nameId = `${panelId}-name`;
+          const actionId = `${panelId}-action`;
 
           return (
-            <article
-              class:list={["artist-channel", { "is-active": isActive }]}
-              data-artist-channel
-            >
-              <div
-                class="artist-channel__trigger"
-              >
-                <span class="artist-channel__number">
-                  <i aria-hidden="true"></i>
-                  CH {String(index + 1).padStart(2, "0")}
-                </span>
-                <span class="artist-channel__name">{artist.profile.name}</span>
-                <span class="artist-channel__live">
-                  <i aria-hidden="true"></i>
-                  Live at Radio Tulum
-                </span>
+            <article class="artist-channel" data-artist-channel>
+              <h3 class="artist-channel__heading">
                 <button
-                  class="artist-channel__control"
+                  class="artist-channel__trigger"
                   type="button"
                   id={triggerId}
-                  aria-label={`${isActive ? "Close" : "Open"} ${artist.profile.name} channel`}
+                  aria-labelledby={`${nameId} ${actionId}`}
                   aria-controls={panelId}
-                  aria-expanded={isActive ? "true" : "false"}
-                  data-artist-name={artist.profile.name}
+                  aria-expanded="false"
                   data-artist-trigger
                 >
-                  <span class="artist-channel__control-label">Select</span>
-                  <i aria-hidden="true"></i>
+                  <span class="artist-channel__number">CH {String(index + 1).padStart(2, "0")}</span>
+                  <span class="artist-channel__name" id={nameId}>{artist.profile.name}</span>
+                  <span class="artist-channel__live">Live at Radio Tulum</span>
+                  <span class="artist-channel__cue">
+                    <span id={actionId} data-artist-action>View session</span>
+                    <svg class="artist-channel__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
                 </button>
-              </div>
+              </h3>
 
               <div
                 class="artist-channel__panel"
                 id={panelId}
                 role="region"
-                aria-labelledby={triggerId}
-                aria-hidden={isActive ? "false" : "true"}
-                inert={!isActive}
+                aria-labelledby={nameId}
+                aria-hidden="true"
+                inert
                 data-artist-panel
               >
                 <div class="artist-channel__panel-clip">
@@ -100,7 +93,7 @@ const featuredArtists = articles
                     <div class="artist-channel__editorial">
                       <span class="artist-channel__signal">Signal locked · Archive transmission</span>
                       <p class="artist-channel__role">{artist.profile.role.en}</p>
-                      <h3>{artist.profile.live.title.en}</h3>
+                      <h4>{artist.profile.live.title.en}</h4>
                       <p class="artist-channel__description">{artist.profile.live.body.en}</p>
                       <div class="artist-channel__actions">
                         <a
@@ -163,13 +156,8 @@ const featuredArtists = articles
 
           channel.classList.toggle("is-active", isSelected);
           trigger?.setAttribute("aria-expanded", String(isSelected));
-          if (trigger) {
-            const artistName = trigger.dataset.artistName ?? "artist";
-            trigger.setAttribute(
-              "aria-label",
-              `${isSelected ? "Close" : "Open"} ${artistName} channel`
-            );
-          }
+          const label = trigger?.querySelector("[data-artist-action]");
+          if (label) label.textContent = isSelected ? "Hide session" : "View session";
           panel?.setAttribute("aria-hidden", String(!isSelected));
 
           if (panel) {

@@ -2,6 +2,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArtistFeaturePage from "../../components/ArtistFeaturePage.astro";
 import MagLangToggle from "../../components/MagLangToggle.astro";
+import ContentLinks from "../../components/ContentLinks.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { relatedEntries } from "../../data/ecosystem";
 import { articles, type Article } from "../../data/magazine";
 import { withBase } from "../../utils/paths";
 
@@ -17,6 +20,7 @@ const { article } = Astro.props as { article: Article };
 const idx = articles.findIndex((a) => a.slug === article.slug);
 const prev = articles[(idx - 1 + articles.length) % articles.length];
 const next = articles[(idx + 1) % articles.length];
+const related = relatedEntries(`story:${article.slug}`);
 ---
 
 <BaseLayout
@@ -24,6 +28,9 @@ const next = articles[(idx + 1) % articles.length];
   description={article.dek.en}
   image={article.hero}
 >
+  <div class="rt-breadcrumbs-band">
+    <Breadcrumbs items={[{ label: "Magazine", href: `/magazine#${article.section}` }, { label: article.title.en }]} />
+  </div>
   {article.format === "artist-profile" ? (
     <ArtistFeaturePage article={article} />
   ) : (
@@ -60,6 +67,7 @@ const next = articles[(idx + 1) % articles.length];
             <span class="t-en">{article.dek.en}</span>
             <span class="t-es">{article.dek.es}</span>
           </p>
+          {article.author && <p>By {article.author}</p>}
         </header>
 
         <div class="ma-body">
@@ -71,6 +79,12 @@ const next = articles[(idx + 1) % articles.length];
                   <span class="t-es">{block.es}</span>
                 </p>
               );
+            }
+            if (block.type === "audio") {
+              return <figure class="rt-detail-media">
+                <figcaption><span class="t-en">{block.caption.en}</span><span class="t-es">{block.caption.es}</span></figcaption>
+                <audio src={block.src} controls preload="none" aria-label={block.caption.en}></audio>
+              </figure>;
             }
             if (block.type === "quote") {
               return (
@@ -187,6 +201,7 @@ const next = articles[(idx + 1) % articles.length];
       </div>
     </>
   )}
+  {related.some((entry) => entry.href) && <section class="section rt-chapter"><h2 class="section-title">Related content</h2><ContentLinks entries={related} /></section>}
 </BaseLayout>
 
 <style>
@@ -297,7 +312,7 @@ const next = articles[(idx + 1) % articles.length];
   .ma-quote cite {
     display: block;
     margin-top: 14px;
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: var(--body);
     font-style: normal;
     font-size: 10px;
     letter-spacing: 0.3em;

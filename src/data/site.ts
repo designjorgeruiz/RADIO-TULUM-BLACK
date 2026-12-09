@@ -33,7 +33,7 @@ export const site = {
   },
   nav: [
     { href: "/", label: "Home" },
-    { href: "/radio-shows", label: "Shows" },
+    { href: "/radio", label: "Radio" },
     { href: "/the-space", label: "The Space" },
     { href: "/listening-room", label: "The Listening Room" },
     { href: "/shop", label: "Shop" },
@@ -52,7 +52,7 @@ export const homeHighlights: InfoCard[] = [
   {
     title: "Live radio",
     body: "Tune into the station through the live stream or the official Radio Tulum apps and stay close to the frequency.",
-    href: "/radio-shows",
+    href: "/radio",
     cta: "Listen now"
   },
   {

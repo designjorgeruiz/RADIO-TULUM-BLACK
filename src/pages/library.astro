@@ -1,27 +1,42 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BooksGrid from "../components/BooksGrid.tsx";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import SectionNav from "../components/SectionNav.astro";
+import { correspondence, librarySubjects } from "../data/ecosystem";
+import { assetPath, withBase } from "../utils/paths";
 ---
 
 <BaseLayout title="Library" description="A curated reading club for intellectuals, academics, and art lovers — presented by Radio Tulum.">
 
-  <section class="page-hero page-hero--image" style="background-image: url('/assets/library-banner.webp'); background-position: center;"></section>
+  <section class="page-hero page-hero--image" style={`background-image: url('${assetPath("/assets/library-banner.webp")}');`} aria-label="Radio Tulum library"></section>
 
   <section class="page-intro">
     <div class="page-intro-inner">
+      <Breadcrumbs items={[{ label: "Shop", href: "/shop" }, { label: "Library" }]} />
       <span class="section-eyebrow">Reading Club</span>
       <h1>Library</h1>
       <p>
         A living collection of books that inform, provoke, and expand the Radio Tulum frequency —
         chosen for thinkers, artists, and the endlessly curious.
       </p>
+      <p>{librarySubjects.join(" · ")}</p>
     </div>
   </section>
 
-  <section class="library-section">
+  <SectionNav label="Library" items={[
+    { id: "books", label: "Books" }, { id: "typewriter-correspondence", label: "Correspondence" }
+  ]} />
+  <section class="library-section" id="books">
     <div class="library-inner">
       <BooksGrid client:idle />
     </div>
+  </section>
+
+  <section class="section rt-chapter" id="typewriter-correspondence">
+    <h2 class="section-title">{correspondence.title}</h2>
+    <p>{correspondence.description}</p>
+    <a class="rt-inline-link" href={withBase("/magazine")}>Explore Magazine</a>
   </section>
 
 </BaseLayout>

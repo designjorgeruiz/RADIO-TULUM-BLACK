@@ -16,9 +16,10 @@ export type Block =
   | { type: "image"; src: string; caption?: Bi; wide?: boolean }
   | { type: "gallery"; images: { src: string; alt?: string }[]; caption?: Bi }
   | { type: "video"; src: string; poster?: string; caption?: Bi }
+  | { type: "audio"; src: string; caption: Bi }
   | { type: "youtube"; id: string; caption?: Bi };
 
-export type SectionKey = "artists" | "season" | "events" | "archive" | "design" | "food";
+export type SectionKey = "portraits" | "music" | "archive" | "investigations" | "tulum" | "analog";
 
 type ArticleBase = {
   slug: string;
@@ -28,6 +29,8 @@ type ArticleBase = {
   title: Bi;
   dek: Bi; // standfirst under the title
   date: string; // display date, e.g. "Summer 2017"
+  author?: string;
+  year?: number;
   hero: string;
   heroPosition?: string; // css background-position override
   cardImageNote?: Bi;
@@ -113,12 +116,12 @@ export type ArtistArticle = ArticleBase & {
 export type Article = ArchiveArticle | ArtistArticle;
 
 export const sections: { key: SectionKey; label: Bi }[] = [
-  { key: "artists", label: { en: "Artist Features", es: "Perfiles de artistas" } },
-  { key: "season", label: { en: "The Season", es: "La temporada" } },
-  { key: "events", label: { en: "Events", es: "Eventos" } },
+  { key: "portraits", label: { en: "Portraits", es: "Perfiles" } },
+  { key: "music", label: { en: "Music", es: "Música" } },
   { key: "archive", label: { en: "From the Archive", es: "Del archivo" } },
-  { key: "design", label: { en: "Design", es: "Diseño" } },
-  { key: "food", label: { en: "Food", es: "Cocina" } },
+  { key: "investigations", label: { en: "Investigations", es: "Investigaciones" } },
+  { key: "tulum", label: { en: "Tulum", es: "Tulum" } },
+  { key: "analog", label: { en: "The Analog Question", es: "La cuestión analógica" } },
 ];
 
 // ── Bohème 2017 gallery ──────────────────────────────────────
@@ -153,7 +156,7 @@ export const articles: Article[] = [
   {
     slug: "camilo-nu",
     number: "A01",
-    section: "artists",
+    section: "portraits",
     category: { en: "Artist Feature", es: "Perfil de artista" },
     title: { en: "Camilo Nu", es: "Camilo Nu" },
     dek: {
@@ -415,7 +418,7 @@ export const articles: Article[] = [
   {
     slug: "nacho-arimany",
     number: "A02",
-    section: "artists",
+    section: "portraits",
     category: { en: "Artist Feature", es: "Perfil de artista" },
     title: { en: "Nacho Arimany", es: "Nacho Arimany" },
     dek: {
@@ -726,21 +729,22 @@ export const articles: Article[] = [
   {
     slug: "summer-2026",
     number: "01",
-    section: "season",
+    section: "tulum",
     category: { en: "The Season", es: "La temporada" },
     title: { en: "Summer on the Frequency", es: "Verano en la frecuencia" },
     dek: {
-      en: "Cinema nights, live shows and a crate full of records — the flyers announcing what's happening right now at Radio Tulum, July 2026.",
-      es: "Noches de cine, shows en vivo y una caja llena de discos — los flyers que anuncian lo que está pasando ahora mismo en Radio Tulum, julio 2026.",
+      en: "Cinema nights, live shows and a crate full of records, as announced on Radio Tulum’s flyers from July 2026.",
+      es: "Noches de cine, shows en vivo y una caja llena de discos, anunciados en los flyers de Radio Tulum de julio de 2026.",
     },
     date: "July 2026",
+    year: 2026,
     hero: g("1yxKaLq6vXhpYqijtMLP5Ne6sxVRlDRIa"),
     featured: true,
     blocks: [
       {
         type: "text",
-        en: "A decade after Bohème, the station still announces itself the old way: with a flyer. This is the current season — the schedule for the week of July 10th to 14th, the cinema series, and the live radio salons at the Rabbit Hole.",
-        es: "Una década después de Bohème, la estación se sigue anunciando a la antigua: con un flyer. Esta es la temporada actual — la programación de la semana del 10 al 14 de julio, el ciclo de cine y los salones de radio en vivo en el Rabbit Hole.",
+        en: "In July 2026, the station kept announcing its events with flyers. The archive includes the schedule for July 10–14, the cinema series and the live radio salons at the Rabbit Hole.",
+        es: "En julio de 2026, la estación seguía anunciando sus eventos con flyers. El archivo incluye la programación del 10 al 14 de julio, el ciclo de cine y los salones de radio en vivo en el Rabbit Hole.",
       },
       {
         type: "gallery",
@@ -762,7 +766,7 @@ export const articles: Article[] = [
   {
     slug: "cinema-nights",
     number: "02",
-    section: "events",
+    section: "tulum",
     category: { en: "Cinema", es: "Cine" },
     title: { en: "Cinema Nights", es: "Noches de cine" },
     dek: {
@@ -770,6 +774,7 @@ export const articles: Article[] = [
       es: "Cada proyección anunciada como un estreno. El ciclo de cine de Radio Tulum, cartel por cartel, en el rojo inconfundible de la estación.",
     },
     date: "June — July 2026",
+    year: 2026,
     hero: g("1fAqqu01_Y1-RUYvn0LH2mWYvvjS21nw7"),
     heroPosition: "center 25%",
     blocks: [
@@ -798,7 +803,7 @@ export const articles: Article[] = [
   {
     slug: "july-2024",
     number: "03",
-    section: "events",
+    section: "tulum",
     category: { en: "Season Recap", es: "Recuento de temporada" },
     title: { en: "One Week in July, 2024", es: "Una semana de julio, 2024" },
     dek: {
@@ -806,6 +811,7 @@ export const articles: Article[] = [
       es: "Eventos, historias y proyecciones — los anuncios de la semana del 16 al 21 de julio de 2024, directo de la mesa de diseño de la estación.",
     },
     date: "July 2024",
+    year: 2024,
     hero: g("1Cn9XwILvrpJTlq5RXbRc_dE0Urcre_sG"),
     blocks: [
       {
@@ -835,7 +841,7 @@ export const articles: Article[] = [
   {
     slug: "poetry-slam",
     number: "04",
-    section: "events",
+    section: "tulum",
     category: { en: "Radio Tulum Salón", es: "Radio Tulum Salón" },
     title: { en: "Dinner & Poetry Slam", es: "Dinner & Poetry Slam" },
     dek: {
@@ -843,6 +849,7 @@ export const articles: Article[] = [
       es: "El primer slam nacional de poesía en México, anunciado desde una casa de té en Tulum — primero la cena, después los poetas, todo al aire.",
     },
     date: "December 2024",
+    year: 2024,
     hero: g("12RmAiJBIMi7FxzJG_qWoLxqoyLwmTioI"),
     heroPosition: "center 20%",
     blocks: [
@@ -876,7 +883,7 @@ export const articles: Article[] = [
   {
     slug: "bee-tulum-fashion",
     number: "05",
-    section: "events",
+    section: "tulum",
     category: { en: "Radio Tulum Salón", es: "Radio Tulum Salón" },
     title: { en: "BEE Tulum, On the Runway", es: "BEE Tulum, en pasarela" },
     dek: {
@@ -884,6 +891,7 @@ export const articles: Article[] = [
       es: "Una colección de moda presentada entre un arpa y la sombra de un maniquí — cena a las cinco, pasarela a las ocho, cócteles toda la noche.",
     },
     date: "December 2024",
+    year: 2024,
     hero: g("1fs-dNPsalvQelkqVJmMjs6wAuJPbwgj3"),
     blocks: [
       {
@@ -910,7 +918,7 @@ export const articles: Article[] = [
   {
     slug: "crypto-fest",
     number: "06",
-    section: "events",
+    section: "tulum",
     category: { en: "Festival", es: "Festival" },
     title: { en: "Crypto Fest", es: "Crypto Fest" },
     dek: {
@@ -992,6 +1000,7 @@ export const articles: Article[] = [
       es: "El guitarrista de Porno for Pyros en una fiesta de pre-apertura, house de Brooklyn en Bohème y la mejor fiesta callejera del año — el primer diciembre de la estación, contado con sus propias notas de eventos.",
     },
     date: "December 2016",
+    year: 2016,
     hero: `${BOHEME}/boheme-03.webp`,
     blocks: [
       {
@@ -1041,7 +1050,7 @@ export const articles: Article[] = [
   {
     slug: "history-of-rock-n-roll",
     number: "09",
-    section: "archive",
+    section: "music",
     category: { en: "Radio Series", es: "Serie de radio" },
     title: { en: "The History of Rock N Roll", es: "La historia del Rock N Roll" },
     dek: {
@@ -1081,7 +1090,7 @@ export const articles: Article[] = [
   {
     slug: "live-at-the-station",
     number: "10",
-    section: "archive",
+    section: "music",
     category: { en: "The Residents", es: "Los residentes" },
     title: { en: "Live at the Station", es: "En vivo desde la estación" },
     dek: {
@@ -1125,7 +1134,7 @@ export const articles: Article[] = [
   {
     slug: "art-of-the-airwaves",
     number: "11",
-    section: "design",
+    section: "analog",
     category: { en: "Design", es: "Diseño" },
     title: { en: "The Art of the Airwaves", es: "El arte de las ondas" },
     dek: {
@@ -1185,7 +1194,7 @@ export const articles: Article[] = [
   {
     slug: "the-kitchen",
     number: "12",
-    section: "food",
+    section: "tulum",
     category: { en: "Food", es: "Cocina" },
     title: { en: "The Kitchen", es: "La cocina" },
     dek: {

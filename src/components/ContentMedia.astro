@@ -1,0 +1,21 @@
+---
+import type { ContentMedia } from "../data/content-model";
+
+const { items } = Astro.props as { items: readonly ContentMedia[] };
+---
+{items.map((media) => (
+  <figure class="rt-detail-media">
+    {media.kind === "image" && <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />}
+    {media.kind === "audio" && (
+      <><figcaption>{media.label}</figcaption><audio controls preload="none" src={media.src} aria-label={media.label}></audio></>
+    )}
+    {media.kind === "video" && (
+      <><figcaption>{media.label}</figcaption>
+        <video controls preload="none" src={media.src} poster={media.poster} aria-label={media.label}>
+          {media.captions && <track kind="captions" src={media.captions} srclang="en" label="English" />}
+        </video>
+      </>
+    )}
+    {media.kind === "link" && <a class="rt-inline-link" href={media.src}>{media.label}</a>}
+  </figure>
+))}

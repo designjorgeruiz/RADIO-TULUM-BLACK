@@ -1,0 +1,12 @@
+---
+import type { ContentEntry } from "../data/content-model";
+import { withBase } from "../utils/paths";
+
+const { entries, label = "Related content" } = Astro.props as { entries: ContentEntry[]; label?: string };
+const links = [...new Map(entries.flatMap((entry) => entry.href ? [[entry.href, entry] as const] : [])).values()];
+---
+{links.length > 0 && (
+  <ul class="rt-content-links" aria-label={label}>
+    {links.map((entry) => <li><a href={withBase(entry.href!)}>{entry.title} <span aria-hidden="true">↗</span></a></li>)}
+  </ul>
+)}

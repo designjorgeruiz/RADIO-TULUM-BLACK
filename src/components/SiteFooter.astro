@@ -1,6 +1,6 @@
 ---
 import { site } from "../data/site";
-import { withBase } from "../utils/paths";
+import { assetPath, withBase } from "../utils/paths";
 
 const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
 ---
@@ -10,7 +10,7 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
     <div class="footer-primary">
       <div class="footer-intro">
         <a href={withBase("/")} class="brand footer-brand" aria-label="Radio Tulum home">
-          <span class="brand-wordmark brand-wordmark--footer" aria-hidden="true"></span>
+          <span class="brand-wordmark brand-wordmark--footer" style={`--wordmark-image: url("${assetPath("/assets/radio-tulum-wordmark-footer.png")}")`} aria-hidden="true"></span>
           <span class="sr-only">Radio Tulum Hear the Love</span>
         </a>
         <p class="footer-copy">
@@ -22,8 +22,9 @@ const { variant = "default" } = Astro.props as { variant?: "default" | "home" };
         <section class="footer-column">
           <h4>Listen</h4>
           <ul>
-            <li><a href={withBase("/radio-shows")}>Shows</a></li>
+            <li><a href={withBase("/radio")}>Radio</a></li>
             <li><a href={withBase("/magazine")}>Magazine</a></li>
+            <li><a href={withBase("/#timeline")}>Timeline</a></li>
             <li><a href={site.apps.android} target="_blank" rel="noopener">Android app</a></li>
             <li><a href={site.apps.ios} target="_blank" rel="noopener">iPhone app</a></li>
           </ul>

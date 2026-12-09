@@ -1,8 +1,8 @@
 ---
-const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
+import { site } from "../data/site";
 ---
 
-<aside class="global-player" data-global-player transition:persist="global-player">
+<aside class="global-player" aria-label="Now playing on Radio Tulum" data-global-player transition:persist="global-player">
   <div class="global-player__inner">
     <div class="global-player__artifact">
       <div class="global-player__artifact-content">
@@ -57,7 +57,7 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
     </div>
   </div>
 
-  <audio id="radio-player-audio" preload="none" src={streamUrl}></audio>
+  <audio id="radio-player-audio" preload="none" src={site.streamUrl}></audio>
 </aside>
 
 <script is:inline>
@@ -72,7 +72,10 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
       node.addEventListener("click", async (event) => {
         event.preventDefault();
         await playLive();
-        document.querySelector("#listen")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.querySelector("#listen")?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          block: "start"
+        });
         updateUi();
       });
     });
@@ -127,10 +130,11 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
     let displayResizeObserver;
     let currentTrackLabel = "";
     let currentTaglineIndex = 0;
+    let playbackError = "";
     const taglines = [
-      "You're listening Radio Tulum",
+      "You're listening to Radio Tulum",
       "Hear the Love",
-      "Radio Tulum - Stablished 2014"
+      "Radio Tulum · Founded 2015"
     ];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -241,6 +245,7 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
     };
 
     const playLive = async () => {
+      playbackError = "";
       status.textContent = "Connecting stream.";
       toggleLabel.textContent = "Tuning";
 
@@ -251,8 +256,9 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
         }
         await audio.play();
       } catch (error) {
-        status.textContent = "Tap to enable audio.";
-        toggleLabel.textContent = "Play";
+        playbackError = error?.name === "NotAllowedError"
+          ? "Tap Play again to enable audio."
+          : "Could not start the live stream. Try Play again.";
       }
     };
 
@@ -272,6 +278,11 @@ const streamUrl = "https://streaming.radio.co/s510dd57df/listen";
 
       if (isPlaying) {
         status.textContent = "Playing live.";
+        return;
+      }
+
+      if (playbackError) {
+        status.textContent = playbackError;
         return;
       }
 

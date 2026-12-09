@@ -1,35 +1,44 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ContentLinks from "../components/ContentLinks.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { collection, published } from "../data/ecosystem";
+import { assetPath, withBase } from "../utils/paths";
+
+const records = published.filter((entry) => entry.kind === "record");
+const shelves = [
+  { key: "collection_only", title: "From the collection" },
+  { key: "listen", title: "Available to listen" },
+  { key: "purchase", title: "Available to buy" },
+  { key: "unconfirmed", title: "Availability unconfirmed" }
+] as const;
 ---
 
 <BaseLayout
-  title="Vinyls"
-  description="The Radio Tulum vinyl collection — curated records from the frequency, available for listening and purchase."
+  title="Record Store"
+  description="Explore the records that connect the Radio Tulum collection, programmes and listening sessions."
 >
 
-  <section class="page-hero page-hero--image" style="background-image: url('/assets/radio-show-banner.webp'); background-position: center;"></section>
+  <section class="page-hero page-hero--image" style={`background-image: url('${assetPath("/assets/radio-show-banner.webp")}');`} aria-label="Radio Tulum archive artwork"></section>
 
   <section class="page-intro">
     <div class="page-intro-inner">
-      <span class="section-eyebrow">Record Shop</span>
-      <h1>Vinyls</h1>
-      <p>
-        A curated selection of records from the Radio Tulum frequency — artists, labels,
-        and sounds that define our editorial voice.
-      </p>
+      <Breadcrumbs items={[{ label: "Shop", href: "/shop#record-store" }, { label: "Record Store" }]} />
+      <h1>Record Store</h1>
+      <p>Records connect the station’s broadcasts, listening sessions and music writing.</p>
     </div>
   </section>
 
-  <section class="section section--narrow coming-soon-block">
-    <span class="section-eyebrow">Coming soon</span>
-    <h2 class="section-title">The catalog is on its way.</h2>
-    <p>
-      We are building the vinyl catalog for Radio Tulum. Check back soon to browse and
-      reserve records directly from the station.
-    </p>
-    <button class="button-link" data-open-modal="contact" style="margin-top: 32px;">
-      Get in touch
-    </button>
+  <section class="section rt-chapter">
+    <h2 class="section-title">{collection.title}</h2>
+    <p>{collection.description}</p>
+    <a class="rt-inline-link" href={withBase("/listening-room#collection")}>Explore the collection</a>
+    {!records.length && <p>Individual records are not listed for listening or purchase online yet.</p>}
+    {shelves.map((shelf) => {
+      const entries = records.filter((record) => record.availability === shelf.key);
+      return entries.length > 0 && <section><h3>{shelf.title}</h3><ContentLinks entries={entries} /></section>;
+    })}
+    <button class="button-link" type="button" data-open-modal="contact">Ask about records</button>
   </section>
 
 </BaseLayout>

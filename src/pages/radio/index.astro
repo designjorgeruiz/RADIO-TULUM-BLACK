@@ -1,0 +1,823 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FeaturedArtistsConsole from "../../components/FeaturedArtistsConsole.astro";
+import ContentLinks from "../../components/ContentLinks.astro";
+import SectionNav from "../../components/SectionNav.astro";
+import { contentKinds, published, relatedEntries } from "../../data/ecosystem";
+import { currentRadio, originalRadio, livePerformances, selectorShows, radioSections } from "../../data/radio";
+import { radioShows } from "../../data/site";
+import type { ContentEntry } from "../../data/content-model";
+import { assetPath, withBase } from "../../utils/paths";
+
+const hero = assetPath("/assets/radio-shows-hero-2026-07.png");
+const filterFields = [
+  ["year", "Year"], ["kind", "Content type"], ["person", "Artist / host"],
+  ["series", "Programme"], ["event", "Event"], ["place", "Place"], ["genre", "Music category"]
+] as const;
+
+const archiveRows = published.filter((item) => ["archive", "story", "performance", "episode", "event"].includes(item.kind) ||
+  (item.kind === "series" && item.status === "historical")).map((item) => {
+  const related = relatedEntries(item.id);
+  const labels = (kind: ContentEntry["kind"]) => [
+    ...(item.kind === kind ? [item.title] : []),
+    ...related.filter((entry) => entry.kind === kind).map((entry) => entry.title)
+  ];
+  const notes = item.kind === "archive" ? radioShows.find((show) => show.image === item.cover) : undefined;
+  const filters = {
+    year: item.year ? [String(item.year)] : [],
+    kind: [contentKinds[item.kind]], person: [...labels("person"), ...(notes?.artists ? [notes.artists] : [])],
+    series: labels("series"), event: labels("event"), place: labels("place"),
+    genre: [...new Set([
+      ...(item.kind === "series" || item.kind === "performance" || notes ? item.categories ?? [] : []),
+      ...related.flatMap((entry) => entry.kind === "series" ? entry.categories ?? [] : [])
+    ])]
+  };
+  return { item, related, filters, notes };
+});
+const showsJson = JSON.stringify(archiveRows.flatMap(({ item, notes, related }) => {
+  if (!notes) return [];
+  const programme = related.find((entry) => entry.kind === "series" && entry.href);
+  return [{ title: item.title, genre: notes.category, image: notes.image, artists: notes.artists,
+    date: notes.date, href: programme?.href ? withBase(programme.href) : undefined }];
+})).replace(/</g, "\\u003c");
+let showIndex = 0;
+const selectors = [...selectorShows, ...livePerformances.filter((item) => item.format === "DJ set")];
+---
+<BaseLayout title="Radio" description="Current programmes, original series, live performances and the independent Radio Tulum archive." image={hero}>
+<main>
+  <section class="page-hero page-hero--radio-shows page-hero--image" style={`background-image: url('${hero}');`} aria-label="Radio Tulum programme artwork"></section>
+  <section class="page-intro">
+    <div class="page-intro-inner">
+      <h1>Radio</h1>
+      <p>Current programmes, original series, live performances and the archive of an independent station in Tulum.</p>
+      <a class="button-link" href="#listen" data-live-cta>Listen live</a>
+    </div>
+  </section>
+  <SectionNav label="Radio" items={radioSections} />
+  <section class="section rt-chapter" id="current">
+    <h2 class="section-title" id="programme">Current</h2>
+    <div class="rt-editorial-grid">
+      {currentRadio.map((item) => <article>
+        <h3><a href={withBase(item.href!)}>{item.title}</a></h3>
+        <p>{item.description}</p>
+        {item.slug === "journey-of-a-life-through-music" && <a class="rt-inline-link" href={withBase("/people/the-deep")}>Hosted by The Deep</a>}
+      </article>)}
+    </div>
+  </section>
+  <section class="section rt-chapter" id="original-series">
+    <h2 class="section-title">Original Series</h2>
+    <p>Explore programmes from the station’s broadcast archive.</p>
+    <ContentLinks entries={originalRadio} />
+  </section>
+  <section class="section rt-chapter" id="live">
+    <h2 class="section-title">Live at Radio Tulum</h2>
+    <ContentLinks entries={livePerformances.filter((item) => item.format === "live performance")} />
+  </section>
+  <FeaturedArtistsConsole />
+  <section class="section rt-chapter" id="selectors">
+    <h2 class="section-title">DJs / Selectors</h2>
+    <div class="rt-editorial-grid">
+      {selectors.map((item) => <article>
+        <p class="rt-label">{item.format}</p>
+        <h3><a href={withBase(item.href!)}>{item.title}</a></h3>
+        {item.slug === "electroplasm" && <p>Archive guest · Filipa Lazary</p>}
+      </article>)}
+      <article>
+        <p class="rt-label">Archive resident</p>
+        <h3><a href={withBase("/magazine/live-at-the-station")}>Facu Laion</a></h3>
+      </article>
+    </div>
+  </section>
+  <section class="shows-section" id="archive">
+    <header class="section rt-chapter">
+      <h2 class="section-title">Archive</h2>
+      <p>Browse programme artwork, performances and stories from the station’s history.</p>
+      <form class="rt-archive-filters" data-archive-filters hidden>
+        <label>Search<input type="search" name="query" placeholder="Title, artist or programme" /></label>
+        {filterFields.map(([key, label]) => (
+          <label>{label}
+            <select name={key}>
+              <option value="">All</option>
+              {[...new Set(archiveRows.flatMap(({ filters }) => filters[key]))].sort().map((value) => <option>{value}</option>)}
+            </select>
+          </label>
+        ))}
+        <button class="button-link secondary" type="reset">Clear filters</button>
+        <p data-archive-count aria-live="polite"></p>
+      </form>
+    </header>
+    <div class="shows-grid" id="shows-grid">
+      {archiveRows.map(({ item, notes, related, filters }) => (
+        <article id={notes ? `artwork-${item.slug}` : undefined}
+          data-archive-item={JSON.stringify(filters)}
+          data-archive-search={[item.title, item.description, ...related.map((entry) => entry.title), ...Object.values(filters).flat()].join(" ")}>
+          {notes ? (
+            <button type="button" class="show-tile" data-index={showIndex++} aria-haspopup="dialog" aria-label={`Open artwork note for ${item.title}`}>
+              <span class="show-tile-img"><img src={notes.image} alt="" loading="lazy" decoding="async" /></span>
+              <span class="show-tile-overlay">
+                <span class="show-tile-plus" aria-hidden="true">+</span>
+                <span class="show-tile-overlay-inner">
+                  <span class="show-tile-category">{notes.category}</span>
+                  <span class="show-tile-title">{item.title}</span>
+                </span>
+              </span>
+            </button>
+          ) : (
+            <a class="rt-archive-card" href={withBase(item.href ?? "/radio#archive")}>
+              {item.cover && <img src={item.cover} alt="" loading="lazy" decoding="async" />}
+              <div><p class="rt-label">{contentKinds[item.kind]}{item.year ? ` · ${item.year}` : ""}</p><h3>{item.title}</h3></div>
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+</main>
+  <div class="show-modal" id="show-modal" role="dialog" aria-modal="true" aria-label="Show notes" hidden>
+    <div class="show-modal-backdrop" data-show-close></div>
+
+    <div class="show-modal-panel">
+      <button class="show-modal-close" data-show-close aria-label="Close show notes">✕</button>
+
+      <div class="show-modal-art">
+        <img data-show-img alt="" />
+        <span class="show-modal-onair" aria-hidden="true">Radio Tulum</span>
+      </div>
+
+      <div class="show-modal-body">
+        <span class="show-modal-eyebrow" data-show-genre></span>
+        <h3 class="show-modal-title" data-show-title></h3>
+        <p class="show-modal-onairline">Archive artwork</p>
+        <p><a class="rt-inline-link" data-show-detail hidden>View programme</a></p>
+
+        <dl class="show-modal-meta">
+          <div class="show-meta-row">
+            <dt>Genre</dt>
+            <dd data-show-meta-genre></dd>
+          </div>
+          <div class="show-meta-row" data-show-artists-row hidden>
+            <dt>Artists</dt>
+            <dd data-show-meta-artists></dd>
+          </div>
+          <div class="show-meta-row" data-show-meta-date-row hidden>
+            <dt>Archive year</dt>
+            <dd data-show-meta-date></dd>
+          </div>
+        </dl>
+
+        <div class="show-modal-nav">
+          <button class="show-nav-btn" data-show-prev type="button" aria-label="Previous show">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+          </button>
+          <span class="show-nav-counter" data-show-counter aria-live="polite"></span>
+          <button class="show-nav-btn" data-show-next type="button" aria-label="Next show">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" id="shows-data" set:html={showsJson} />
+
+
+  <style>
+    /* ════════════════════════════════════
+       GRID
+    ════════════════════════════════════ */
+    .shows-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1100px) { .shows-grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (max-width: 860px)  { .shows-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 600px)  { .shows-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 380px)  { .shows-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ── Tile ── */
+    .show-tile {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--sand-deep);
+    }
+
+    .show-tile:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: -2px;
+      z-index: 1;
+    }
+
+    .show-tile-img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .show-tile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(1) contrast(1.08);
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+      transition:
+        transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+        filter 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 0.45s ease;
+    }
+
+    .show-tile:hover .show-tile-img img,
+    .show-tile:focus-visible .show-tile-img img {
+      transform: scale(1.03);
+      filter: grayscale(1) contrast(1.08);
+      mix-blend-mode: normal;
+      opacity: 1;
+    }
+
+    /* ── Overlay ── */
+    .show-tile-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(
+        to top,
+        rgba(8, 6, 4, 0.92) 0%,
+        rgba(8, 6, 4, 0.5)  40%,
+        rgba(8, 6, 4, 0)    72%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .show-tile:hover .show-tile-overlay,
+    .show-tile:focus-visible .show-tile-overlay {
+      opacity: 1;
+    }
+
+    .show-tile-plus {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(248, 241, 231, 0.55);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--sand-light);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      transform: rotate(-90deg);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s ease;
+    }
+
+    .show-tile:hover .show-tile-plus {
+      transform: rotate(0deg);
+      background: rgba(118, 81, 62, 0.85);
+      border-color: transparent;
+    }
+
+    .show-tile-overlay-inner {
+      padding: 20px;
+      transform: translateY(8px);
+      transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .show-tile:hover .show-tile-overlay-inner,
+    .show-tile:focus-visible .show-tile-overlay-inner {
+      transform: translateY(0);
+    }
+
+    .show-tile-category {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .show-tile-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--sand-light);
+      font-size: clamp(14px, 1.2vw, 18px);
+    }
+
+    /* Touch: always show overlay */
+    @media (hover: none) {
+      .show-tile-overlay { opacity: 1; }
+      .show-tile-overlay-inner { transform: translateY(0); }
+      .show-tile-plus { transform: rotate(0deg); }
+    }
+
+    /* ── Section spacing ── */
+    .shows-section {
+      padding-bottom: clamp(64px, 8vw, 96px);
+    }
+
+    /* ════════════════════════════════════
+       SHOW NOTES MODAL
+    ════════════════════════════════════ */
+    .show-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 3vw, 40px);
+    }
+
+    .show-modal[hidden] { display: none; }
+
+    /* Soft, light dimming — a veil of blur rather than a dark overlay */
+    .show-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(241, 231, 217, 0.4);
+      backdrop-filter: blur(16px) saturate(1.05);
+      -webkit-backdrop-filter: blur(16px) saturate(1.05);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .show-modal.is-open .show-modal-backdrop { opacity: 1; }
+
+    /* Fixed-size module: square art column + constant panel height,
+       so every show presents identically and prev/next feels like flipping covers */
+    .show-modal-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      width: min(920px, 100%);
+      height: min(500px, 88svh, 52vw);
+      background: var(--sand);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 44px 110px -46px rgba(33, 27, 22, 0.5);
+      opacity: 0;
+      transform: scale(0.98) translateY(8px);
+      transition:
+        opacity 0.28s ease,
+        transform 0.36s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .show-modal.is-open .show-modal-panel {
+      opacity: 1;
+      transform: none;
+    }
+
+    .show-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(241, 231, 217, 0.92);
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .show-modal-close:hover {
+      background: var(--ink);
+      color: var(--sand);
+      transform: rotate(90deg);
+    }
+
+    /* ── Artwork side — always a square, covers cropped like record sleeves ── */
+    .show-modal-art {
+      position: relative;
+      background: var(--ink);
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .show-modal-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .show-modal-onair {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      font-size: 9px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(248, 241, 231, 0.85);
+      padding: 6px 12px 5px;
+      border: 1px solid rgba(248, 241, 231, 0.3);
+      border-radius: 999px;
+      background: rgba(8, 6, 4, 0.35);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* ── Notes side ── */
+    .show-modal-body {
+      padding: clamp(26px, 3.4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      min-width: 0;
+    }
+
+    .show-modal-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+
+    .show-modal-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.02;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .show-modal-desc {
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .show-modal-meta {
+      margin: 0 0 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .show-meta-row[hidden] { display: none; }
+
+    .show-meta-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .show-meta-row dt {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .show-meta-row dd {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* ── On-air schedule line ── */
+    .show-modal-onairline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      margin-bottom: 16px;
+      padding: 8px 16px 7px;
+      border: 1px solid rgba(118, 81, 62, 0.4);
+      background: rgba(118, 81, 62, 0.07);
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .show-modal-onairline .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      animation: pulse 1.6s infinite;
+      flex: 0 0 auto;
+    }
+
+    .show-modal-onairline .onair-label {
+      color: var(--terracotta);
+      padding-right: 10px;
+      border-right: 1px solid rgba(118, 81, 62, 0.35);
+    }
+
+    /* ── Prev / next ── */
+    .show-modal-nav {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .show-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .show-nav-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    .show-nav-counter {
+      font-family: "Space Grotesk", sans-serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Content swap animation ── */
+    .show-modal-body.is-swapping .show-modal-eyebrow,
+    .show-modal-body.is-swapping .show-modal-title,
+    .show-modal-body.is-swapping .show-modal-onairline,
+    .show-modal-body.is-swapping .show-modal-desc,
+    .show-modal-body.is-swapping .show-modal-meta {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .show-modal-eyebrow,
+    .show-modal-title,
+    .show-modal-onairline,
+    .show-modal-desc,
+    .show-modal-meta {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    /* ── Mobile: bottom sheet, square cover on top, constant height ── */
+    @media (max-width: 720px) {
+      .show-modal { padding: 0; align-items: end; }
+
+      .show-modal-panel {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+        width: 100%;
+        height: min(780px, 92svh);
+        border-radius: 20px 20px 0 0;
+        align-self: end;
+      }
+
+      .show-modal-art {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-height: 52svh;
+      }
+
+      .show-modal-art img { height: 100%; }
+
+      .show-modal-body { padding: 24px 22px 28px; }
+
+      .show-meta-row { grid-template-columns: 92px 1fr; }
+
+      .show-modal-onairline { white-space: normal; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .show-modal-backdrop,
+      .show-modal-panel { transition: none; }
+
+      .show-tile-img img,
+      .show-tile-plus,
+      .show-modal-close,
+      .show-nav-btn { transition: none; }
+
+      .show-modal-onairline .dot { animation: none; }
+
+      .show-modal-body.is-swapping .show-modal-eyebrow,
+      .show-modal-body.is-swapping .show-modal-title,
+      .show-modal-body.is-swapping .show-modal-onairline,
+      .show-modal-body.is-swapping .show-modal-desc,
+      .show-modal-body.is-swapping .show-modal-meta {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .show-tile { width: 100%; display: block; border: 0; padding: 0; text-align: left; font: inherit; color: var(--ink); }
+    .show-tile-img { display: block; }
+    .show-tile-img img { opacity: 0.82; mix-blend-mode: normal; }
+    .show-tile-title { font-family: var(--display); font-style: normal; overflow-wrap: anywhere; }
+    .show-modal-panel { background: var(--sand); border-radius: 1px; }
+    .show-modal-art { background: var(--sand); }
+    .show-modal-close { background: var(--sand); }
+    .show-modal-backdrop { background: rgba(0,0,0,.78); }
+    .show-modal-onair { background: var(--sand); }
+    .show-modal-panel :is(a, button):focus-visible { outline: 2px solid var(--terracotta); }
+  </style>
+  <script is:inline>
+    (() => {
+      function initShowModal() {
+        const modal = document.getElementById("show-modal");
+        const dataEl = document.getElementById("shows-data");
+        const grid = document.getElementById("shows-grid");
+        if (!modal || !dataEl || !grid || grid.dataset.modalBound === "true") return;
+        grid.dataset.modalBound = "true";
+
+        const shows = JSON.parse(dataEl.textContent || "[]");
+        const body = modal.querySelector(".show-modal-body");
+        const img = modal.querySelector("[data-show-img]");
+        const eyebrow = modal.querySelector("[data-show-genre]");
+        const title = modal.querySelector("[data-show-title]");
+        const detail = modal.querySelector("[data-show-detail]");
+        const artistsRow = modal.querySelector("[data-show-artists-row]");
+        const metaGenre = modal.querySelector("[data-show-meta-genre]");
+        const metaArtists = modal.querySelector("[data-show-meta-artists]");
+        const metaDateRow = modal.querySelector("[data-show-meta-date-row]");
+        const metaDate = modal.querySelector("[data-show-meta-date]");
+        const counter = modal.querySelector("[data-show-counter]");
+        const closeBtn = modal.querySelector(".show-modal-close");
+
+        let current = 0;
+        let lastFocused = null;
+
+        function render(index) {
+          const show = shows[index];
+          if (!show) return;
+          current = index;
+          img.src = show.image;
+          img.alt = `${show.title} — show artwork`;
+          eyebrow.textContent = show.genre;
+          title.textContent = show.title;
+          detail.hidden = !show.href;
+          if (show.href) detail.href = show.href;
+          else detail.removeAttribute("href");
+          metaGenre.textContent = show.genre;
+          metaArtists.textContent = show.artists ?? "";
+          artistsRow.hidden = !show.artists;
+          if (show.date) {
+            metaDate.textContent = show.date;
+            metaDateRow.hidden = false;
+          } else {
+            metaDateRow.hidden = true;
+          }
+          counter.textContent =
+            String(index + 1).padStart(2, "0") + " / " + String(shows.length).padStart(2, "0");
+        }
+
+        function swapTo(index) {
+          const next = (index + shows.length) % shows.length;
+          body.classList.add("is-swapping");
+          setTimeout(() => {
+            render(next);
+            body.classList.remove("is-swapping");
+          }, 220);
+        }
+
+        function open(index) {
+          lastFocused = document.activeElement;
+          render(index);
+          modal.removeAttribute("hidden");
+          document.body.style.overflow = "hidden";
+          requestAnimationFrame(() => modal.classList.add("is-open"));
+          closeBtn.focus();
+        }
+
+        function close() {
+          modal.classList.remove("is-open");
+          document.body.style.overflow = "";
+          setTimeout(() => modal.setAttribute("hidden", ""), 280);
+          if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+        }
+
+        grid.querySelectorAll(".show-tile").forEach((tile) => {
+          tile.addEventListener("click", () => open(Number(tile.dataset.index)));
+        });
+
+        modal.querySelectorAll("[data-show-close]").forEach((el) => {
+          el.addEventListener("click", close);
+        });
+
+        modal.querySelector("[data-show-prev]").addEventListener("click", () => swapTo(current - 1));
+        modal.querySelector("[data-show-next]").addEventListener("click", () => swapTo(current + 1));
+
+        // Swipe left/right on the panel to flip between shows
+        const panel = modal.querySelector(".show-modal-panel");
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        panel.addEventListener(
+          "touchstart",
+          (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          },
+          { passive: true }
+        );
+
+        panel.addEventListener(
+          "touchend",
+          (e) => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+              swapTo(current + (dx < 0 ? 1 : -1));
+            }
+          },
+          { passive: true }
+        );
+
+        modal.addEventListener("keydown", (e) => {
+          if (modal.hasAttribute("hidden")) return;
+          if (e.key === "Escape") close();
+          if (e.key === "Tab") {
+            const focusable = [...modal.querySelectorAll("button, a[href]")];
+            const first = focusable[0];
+            const last = focusable.at(-1);
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+          if (e.key === "ArrowLeft") swapTo(current - 1);
+          if (e.key === "ArrowRight") swapTo(current + 1);
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initShowModal);
+      } else {
+        initShowModal();
+      }
+      document.addEventListener("astro:page-load", initShowModal);
+    })();
+  </script>
+
+<script>
+  function initArchiveFilters() {
+    const form = document.querySelector<HTMLFormElement>("[data-archive-filters]");
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "true";
+    const items = [...document.querySelectorAll<HTMLElement>("[data-archive-item]")].map((element) => ({
+      element, filters: JSON.parse(element.dataset.archiveItem ?? "{}") as Record<string, string[]>,
+      search: normalize(element.dataset.archiveSearch ?? "")
+    }));
+    const count = form.querySelector("[data-archive-count]");
+    function normalize(value: string) {
+      return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+    }
+    const apply = () => {
+      const values = new FormData(form);
+      const query = normalize(String(values.get("query") ?? "").trim());
+      let visible = 0;
+      for (const { element, filters, search } of items) {
+        const matches = search.includes(query) &&
+          Object.entries(filters).every(([key, options]) => !values.get(key) || options.includes(String(values.get(key))));
+        element.hidden = !matches;
+        if (matches) visible++;
+      }
+      if (count) count.textContent = visible ? `${visible} archive ${visible === 1 ? "item" : "items"}` : "No archive items match these filters.";
+    };
+    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("input", apply);
+    form.addEventListener("reset", () => requestAnimationFrame(apply));
+    form.hidden = false;
+    apply();
+  }
+  document.addEventListener("astro:page-load", initArchiveFilters);
+</script>
+</BaseLayout>
