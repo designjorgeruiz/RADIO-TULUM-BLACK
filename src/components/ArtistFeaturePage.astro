@@ -12,7 +12,7 @@ const structuredData = JSON.stringify({
   "@type": "ProfilePage",
   name: `${profile.name} · Radio Tulum Magazine`,
   description: article.dek.en,
-  url: new URL(`/magazine/${article.slug}`, canonicalOrigin).toString(),
+  url: new URL(withBase(`/magazine/${article.slug}/`), canonicalOrigin).toString(),
   mainEntity: {
     "@type": "Person",
     name: profile.name,

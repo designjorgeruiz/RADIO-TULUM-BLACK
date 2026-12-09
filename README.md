@@ -15,6 +15,10 @@ Astro prints the preview URL in the terminal. To check the static output, run `n
 
 ## Staging
 
+The [GitHub Pages preview](https://designjorgeruiz.github.io/RADIO-TULUM-BLACK/) is built from `codex/cambios-radio-tulum` by the `Deploy staging to GitHub Pages` workflow. It runs on pushes to that branch and can also be run manually from Actions. Pages serves the compiled `dist/` folder under `/RADIO-TULUM-BLACK/`. The preview is public, but its pages are marked `noindex`.
+
+### Independent staging with Docker
+
 Use the repository's `Dockerfile` with an independent staging service. Set `SITE_URL` to the staging origin at build time so generated canonical URLs and the sitemap use that hostname.
 
 ```sh
@@ -24,4 +28,4 @@ docker run --rm -p 127.0.0.1:8080:8080 radio-tulum-black:staging
 
 Replace `staging.example.com` with the actual staging host. Nginx serves the site on port `8080`; the health endpoint is `/healthz`. On a hosted preview, put authentication or an IP allowlist in front of it. Automatic `noindex` in the current Astro build only applies to hostnames ending in `athaleo.dev`.
 
-The existing GitHub Actions deploy workflow targets the original deployment and isn't needed for staging. Don't copy its deployment secrets to the new repository. The live stream and some archive media are hosted externally and need network access when viewed.
+The legacy `deploy.yml` workflow is not used for staging. Don't copy any deployment secrets. The live stream and some archive media are hosted externally and need network access when viewed.

@@ -1089,7 +1089,7 @@ a:hover {
 .page-hero {
   min-height: clamp(320px, 44vh, 540px);
   background-color: var(--ink);
-  background-image: url('/assets/hero.jpg');
+  background-image: var(--rt-default-hero, none);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

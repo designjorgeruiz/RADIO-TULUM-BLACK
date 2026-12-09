@@ -24,10 +24,13 @@ const {
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.title}`;
 const pageDescription = description ?? site.description;
 const siteUrl = Astro.site ? new URL(Astro.site.toString()) : new URL("https://radio-tulum.athaleo.dev");
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const homePath = assetPath("/");
+const canonicalPath = `${Astro.url.pathname}/` === homePath ? homePath : Astro.url.pathname;
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const socialImage = new URL(image ?? assetPath("/assets/hero.jpg"), siteUrl).toString();
+const isStaging = process.env.STAGING_NO_INDEX === "true" || siteUrl.hostname.endsWith("athaleo.dev");
 const robotsContent =
-  robots ?? (siteUrl.hostname.endsWith("athaleo.dev") ? "noindex, nofollow" : "index, follow");
+  isStaging ? "noindex, nofollow" : (robots ?? "index, follow");
 ---
 
 <!doctype html>
@@ -54,7 +57,7 @@ const robotsContent =
     <meta name="twitter:image" content={socialImage} />
     <ClientRouter />
   </head>
-  <body>
+  <body style={`--rt-default-hero: url("${assetPath("/assets/hero.jpg")}")`}>
     <SiteHeader currentPath={Astro.url.pathname} />
     <slot />
     {footerVariant !== "none" && <SiteFooter variant={footerVariant} />}
