@@ -3,22 +3,122 @@ import ContentLinks from "./ContentLinks.astro";
 import { publishedEntry, timeline } from "../data/ecosystem";
 import type { ContentEntry } from "../data/content-model";
 ---
-<section class="section rt-chapter" id="timeline" aria-labelledby="timeline-title">
-  <header>
-    <span class="section-eyebrow">2015 to 2027</span>
-    <h2 class="section-title" id="timeline-title">Timeline</h2>
-    <p>Radio, music, film and gatherings continued to grow alongside one another.</p>
+
+<section class="section rt-chapter rt-time" id="timeline" aria-labelledby="timeline-title" data-rt-timeline>
+  <header class="rt-time__header">
+    <div>
+      <span class="section-eyebrow">2015 to 2027</span>
+      <h2 class="section-title" id="timeline-title">Timeline</h2>
+      <p>Radio, music, film and gatherings continued to grow alongside one another.</p>
+    </div>
+    <div class="rt-time__navigation" aria-label="Navigate the timeline">
+      <button type="button" data-timeline-prev aria-label="Previous chapter" disabled><span aria-hidden="true">←</span></button>
+      <button type="button" data-timeline-next aria-label="Next chapter"><span aria-hidden="true">→</span></button>
+    </div>
   </header>
-  <ol class="rt-timeline">
-    {timeline.map((chapter) => (
-      <li>
-        <details>
-          <summary><span>{chapter.period}</span><strong>{chapter.title}</strong>{chapter.future && <small> · Vision</small>}</summary>
+
+  <div class="rt-time__rail" data-timeline-rail>
+    <div class="rt-time__track" role="tablist" aria-label="Timeline chapters" data-timeline-track style={`--tl-count:${timeline.length}; --tl-edge:${50 / timeline.length}%; --tl-progress:0%`}>
+      {timeline.map((chapter, index) => (
+        <button
+          class="rt-time__tab"
+          type="button"
+          role="tab"
+          id={`timeline-tab-${index}`}
+          aria-controls={`timeline-panel-${index}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? 0 : -1}
+          title={chapter.title}
+          data-timeline-tab
+        >
+          <span class="rt-time__marker" aria-hidden="true"></span>
+          <span>{chapter.period}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="rt-time__chapters">
+    {timeline.map((chapter, index) => (
+      <article
+        class="rt-time__panel"
+        id={`timeline-panel-${index}`}
+        role="tabpanel"
+        aria-labelledby={`timeline-tab-${index}`}
+        tabindex="0"
+        hidden={index !== 0}
+        data-timeline-panel
+      >
+        <div class="rt-time__period">
+          <span>{chapter.period}</span>
+          {chapter.future && <small>Vision</small>}
+        </div>
+        <div class="rt-time__story">
+          <h3>{chapter.title}</h3>
           <p>{chapter.description}</p>
           {chapter.photographs?.map((photo) => <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />)}
           <ContentLinks entries={chapter.related.map(publishedEntry).filter((entry): entry is ContentEntry => Boolean(entry))} />
-        </details>
-      </li>
+        </div>
+      </article>
     ))}
-  </ol>
+  </div>
 </section>
+
+<script>
+  function initTimeline() {
+    const root = document.querySelector<HTMLElement>("[data-rt-timeline]");
+    if (!root || root.dataset.timelineBound) return;
+    root.dataset.timelineBound = "true";
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-timeline-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-timeline-panel]"));
+    const rail = root.querySelector<HTMLElement>("[data-timeline-rail]")!;
+    const track = root.querySelector<HTMLElement>("[data-timeline-track]")!;
+    const prev = root.querySelector<HTMLButtonElement>("[data-timeline-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-timeline-next]")!;
+    let selected = 0;
+
+    function selectChapter(index: number, moveFocus = false) {
+      if (index < 0 || index >= tabs.length) return;
+      selected = index;
+      tabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === selected;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[tabIndex].hidden = !active;
+      });
+      track.style.setProperty("--tl-progress", `${selected * 100 / tabs.length}%`);
+      prev.disabled = selected === 0;
+      next.disabled = selected === tabs.length - 1;
+      const tab = tabs[selected];
+      const railBounds = rail.getBoundingClientRect();
+      const tabBounds = tab.getBoundingClientRect();
+      if (tabBounds.left < railBounds.left || tabBounds.right > railBounds.right) {
+        rail.scrollTo({
+          left: rail.scrollLeft + (tabBounds.left + tabBounds.right - railBounds.left - railBounds.right) / 2,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      }
+      if (moveFocus) tab.focus({ preventScroll: true });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectChapter(index));
+      tab.addEventListener("keydown", (event) => {
+        const destinations: Record<string, number> = {
+          ArrowLeft: Math.max(0, index - 1),
+          ArrowRight: Math.min(tabs.length - 1, index + 1),
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!(event.key in destinations)) return;
+        event.preventDefault();
+        selectChapter(destinations[event.key], true);
+      });
+    });
+    prev.addEventListener("click", () => selectChapter(selected - 1));
+    next.addEventListener("click", () => selectChapter(selected + 1));
+  }
+
+  document.addEventListener("astro:page-load", initTimeline);
+</script>

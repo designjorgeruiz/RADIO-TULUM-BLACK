@@ -1,0 +1,148 @@
+---
+import { spaceGallery } from "../data/site";
+
+const first = spaceGallery[0];
+const categories = ["All", ...Array.from(new Set(spaceGallery.map((photo) => photo.category)))];
+---
+
+<section class="rt-space-gallery" id="space-gallery" aria-labelledby="space-gallery-title" data-space-gallery>
+  <div class="rt-space-gallery__wrap">
+    <header class="rt-space-gallery__header">
+      <div>
+        <span class="section-eyebrow">A visual journey</span>
+        <h2 id="space-gallery-title">Inside the Space<span>.</span></h2>
+      </div>
+      <p>Rooms, gatherings, sound and moving images. A photographic look at life inside the Radio Tulum house.</p>
+    </header>
+
+    <div class="rt-space-gallery__filters" role="group" aria-label="Filter the gallery">
+      {categories.map((category, index) => (
+        <button type="button" data-gallery-filter={category} aria-pressed={index === 0 ? "true" : "false"}>{category}</button>
+      ))}
+    </div>
+
+    <div class="rt-space-gallery__feature">
+      <button type="button" class="rt-space-gallery__image" data-gallery-open aria-label={`View ${first.title} full screen`}>
+        <img src={first.src} width={first.width} height={first.height} alt={first.alt} data-gallery-image loading="lazy" decoding="async" />
+        <span class="rt-space-gallery__expand" aria-hidden="true">↗</span>
+      </button>
+
+      <div class="rt-space-gallery__caption" aria-live="polite" aria-atomic="true">
+        <p class="rt-space-gallery__category" data-gallery-category>{first.category}</p>
+        <h3 data-gallery-title>{first.title}</h3>
+        <p class="rt-space-gallery__counter" data-gallery-counter>01 / {spaceGallery.length}</p>
+        <div class="rt-space-gallery__nav" aria-label="Navigate photographs">
+          <button type="button" data-gallery-prev aria-label="Previous photograph">←</button>
+          <button type="button" data-gallery-next aria-label="Next photograph">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rt-space-gallery__rail" data-gallery-rail role="group" aria-label="Photographs">
+      {spaceGallery.map((photo, index) => (
+        <button
+          type="button"
+          class="rt-space-gallery__thumbnail"
+          aria-pressed={index === 0 ? "true" : "false"}
+          aria-label={photo.title}
+          data-gallery-photo
+          data-src={photo.src}
+          data-title={photo.title}
+          data-category={photo.category}
+          data-alt={photo.alt}
+          data-width={photo.width}
+          data-height={photo.height}
+        >
+          <img src={photo.src} width={photo.width} height={photo.height} alt="" loading="lazy" decoding="async" />
+          <span>{String(index + 1).padStart(2, "0")}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <dialog class="rt-space-gallery__lightbox" data-gallery-dialog aria-label="The Space photo viewer">
+    <div class="rt-space-gallery__lightbox-inner">
+      <button type="button" class="rt-space-gallery__close" data-gallery-close aria-label="Close gallery">×</button>
+      <button type="button" class="rt-space-gallery__lightbox-prev" data-gallery-prev aria-label="Previous photograph">←</button>
+      <figure>
+        <img src={first.src} alt={first.alt} data-gallery-full />
+        <figcaption data-gallery-full-caption>{first.title}</figcaption>
+      </figure>
+      <button type="button" class="rt-space-gallery__lightbox-next" data-gallery-next aria-label="Next photograph">→</button>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  function initSpaceGallery() {
+    const root = document.querySelector<HTMLElement>("[data-space-gallery]");
+    if (!root || root.dataset.galleryBound) return;
+    root.dataset.galleryBound = "true";
+
+    const photos = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-gallery-photo]"));
+    const filters = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-gallery-filter]"));
+    const rail = root.querySelector<HTMLElement>("[data-gallery-rail]")!;
+    const image = root.querySelector<HTMLImageElement>("[data-gallery-image]")!;
+    const open = root.querySelector<HTMLButtonElement>("[data-gallery-open]")!;
+    const title = root.querySelector<HTMLElement>("[data-gallery-title]")!;
+    const category = root.querySelector<HTMLElement>("[data-gallery-category]")!;
+    const counter = root.querySelector<HTMLElement>("[data-gallery-counter]")!;
+    const dialog = root.querySelector<HTMLDialogElement>("[data-gallery-dialog]")!;
+    const full = root.querySelector<HTMLImageElement>("[data-gallery-full]")!;
+    const fullCaption = root.querySelector<HTMLElement>("[data-gallery-full-caption]")!;
+    let selected = photos[0];
+    let visible = photos;
+
+    function selectPhoto(photo: HTMLButtonElement) {
+      selected = photo;
+      photos.forEach((button) => button.setAttribute("aria-pressed", String(button === photo)));
+      image.src = photo.dataset.src!;
+      image.alt = photo.dataset.alt!;
+      image.width = Number(photo.dataset.width);
+      image.height = Number(photo.dataset.height);
+      title.textContent = photo.dataset.title!;
+      category.textContent = photo.dataset.category!;
+      counter.textContent = `${String(visible.indexOf(photo) + 1).padStart(2, "0")} / ${String(visible.length).padStart(2, "0")}`;
+      open.setAttribute("aria-label", `View ${photo.dataset.title} full screen`);
+      full.src = photo.dataset.src!;
+      full.alt = photo.dataset.alt!;
+      fullCaption.textContent = `${photo.dataset.title} · ${photo.dataset.category}`;
+      image.classList.remove("is-changing");
+      void image.offsetWidth;
+      image.classList.add("is-changing");
+
+      const railRect = rail.getBoundingClientRect();
+      const photoRect = photo.getBoundingClientRect();
+      if (photoRect.left < railRect.left || photoRect.right > railRect.right) {
+        rail.scrollTo({ left: rail.scrollLeft + photoRect.left - railRect.left, behavior: "auto" });
+      }
+    }
+
+    function stepPhoto(direction: number) {
+      const index = (visible.indexOf(selected) + direction + visible.length) % visible.length;
+      selectPhoto(visible[index]);
+    }
+
+    filters.forEach((filter) => filter.addEventListener("click", () => {
+      filters.forEach((button) => button.setAttribute("aria-pressed", String(button === filter)));
+      visible = photos.filter((photo) => filter.dataset.galleryFilter === "All" || photo.dataset.category === filter.dataset.galleryFilter);
+      photos.forEach((photo) => { photo.hidden = !visible.includes(photo); });
+      selectPhoto(visible.includes(selected) ? selected : visible[0]);
+    }));
+
+    photos.forEach((photo) => photo.addEventListener("click", () => selectPhoto(photo)));
+    root.querySelectorAll("[data-gallery-prev]").forEach((button) => button.addEventListener("click", () => stepPhoto(-1)));
+    root.querySelectorAll("[data-gallery-next]").forEach((button) => button.addEventListener("click", () => stepPhoto(1)));
+    open.addEventListener("click", () => dialog.showModal());
+    root.querySelector("[data-gallery-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    root.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      stepPhoto(event.key === "ArrowRight" ? 1 : -1);
+    });
+    document.addEventListener("astro:before-swap", () => { if (dialog.open) dialog.close(); }, { once: true });
+  }
+
+  document.addEventListener("astro:page-load", initSpaceGallery);
+</script>

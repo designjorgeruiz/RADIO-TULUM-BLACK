@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionNav from "../components/SectionNav.astro";
+import SpaceGallery from "../components/SpaceGallery.astro";
 import { site, spaceEquipment, spaceEventTypes, spaceExperiences, spaceProServices } from "../data/site";
 import { assetPath, withBase } from "../utils/paths";
 
@@ -52,7 +53,7 @@ const facts = [
   </section>
 
   <SectionNav label="The Space" items={[
-    { id: "about-the-space", label: "About" }, { id: "spaces", label: "Rooms & Spaces" },
+    { id: "about-the-space", label: "About" }, { id: "space-gallery", label: "Gallery" }, { id: "spaces", label: "Rooms & Spaces" },
     { id: "culture", label: "Culture" }, { id: "private-events", label: "Private Events" }
   ]} />
   <!-- ─── VERB MARQUEE ─────────────────────────────────── -->
@@ -97,6 +98,8 @@ const facts = [
       ))}
     </dl>
   </section>
+
+  <SpaceGallery />
 
   <!-- ─── EXPERIENCES INDEX ────────────────────────────── -->
   <section class="space-index-band" id="spaces">

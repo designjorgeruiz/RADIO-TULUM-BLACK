@@ -1,0 +1,284 @@
+---
+import { tvChannels } from "../data/site";
+import { assetPath } from "../utils/paths";
+
+const firstChannel = tvChannels[0];
+const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navbar-logo.png")}")`;
+---
+
+<section class="rt-tv" id="tv" aria-labelledby="rt-tv-title" data-rt-tv>
+  <div class="rt-tv__wrap">
+    <header class="rt-tv__header">
+      <div>
+        <p class="rt-tv__eyebrow"><span></span> Independent television</p>
+        <h2 id="rt-tv-title">Radio Tulum<span>TV.</span></h2>
+      </div>
+      <p>Music, culture and the people shaping our frequency. Tune in and explore the channels.</p>
+    </header>
+
+    <div class="rt-tv__cabinet">
+      <div class="rt-tv__screen" data-tv-screen>
+        <div class="rt-tv__station" data-tv-station>
+          <div class="rt-tv__screen-top">
+            <span><i></i> <span data-tv-screen-status>ON DEMAND</span></span>
+          </div>
+
+          <div class="rt-tv__ident" aria-hidden="true">
+            <span class="rt-tv__ident-logo" style={wordmarkStyle}></span>
+            <span class="rt-tv__ident-tv">TV<span>.</span></span>
+          </div>
+
+          <div class="rt-tv__lower-third">
+            <div class="rt-tv__station-copy">
+              <span class="rt-tv__screen-channel" data-tv-screen-channel>CH 01</span>
+              <div class="rt-tv__show">
+                <h3 data-tv-screen-title>{firstChannel.title}</h3>
+                <p data-tv-screen-caption>{firstChannel.subtitle}</p>
+              </div>
+            </div>
+            <a class="rt-tv__watch" data-tv-watch href={firstChannel.video?.watchUrl} target="_blank" rel="noopener">
+              <span class="rt-tv__play-icon" aria-hidden="true"></span> <span data-tv-watch-label>Watch show</span>
+            </a>
+          </div>
+        </div>
+        <div class="rt-tv__player" data-tv-player hidden></div>
+        <div class="rt-tv__loading" data-tv-loading hidden>Connecting to the signal…</div>
+        <div class="rt-tv__standby" data-tv-standby hidden>
+          <span class="rt-tv__standby-line"></span>
+          <span>STANDBY</span>
+        </div>
+        <div class="rt-tv__bumper" data-tv-bumper aria-hidden="true" hidden>
+          <div class="rt-tv__ident rt-tv__bumper-ident">
+            <span class="rt-tv__ident-logo" style={wordmarkStyle}></span>
+            <span class="rt-tv__ident-tv">TV<span>.</span></span>
+          </div>
+          <p class="rt-tv__bumper-channel" data-tv-bumper-channel>CH 01</p>
+        </div>
+      </div>
+
+      <div class="rt-tv__controls">
+        <div class="rt-tv__station-display">
+          <div class="rt-tv__readout" aria-hidden="true"><span>CH</span><strong data-tv-number>01</strong></div>
+          <p class="rt-tv__now" aria-live="polite" aria-atomic="true" data-tv-now><span class="sr-only">CH 01</span> <strong>{firstChannel.title}</strong> <span>{firstChannel.subtitle}</span></p>
+        </div>
+
+        <div class="rt-tv__tuner" role="group" aria-label="Channel tuning">
+          <div class="rt-tv__dial-row">
+            <button type="button" class="rt-tv__step" data-tv-prev aria-label="Previous channel">−</button>
+            <button type="button" class="rt-tv__dial" data-tv-next aria-label="Turn dial to next channel">
+              <span class="rt-tv__dial-face" data-tv-dial aria-hidden="true"></span>
+            </button>
+            <button type="button" class="rt-tv__step" data-tv-forward aria-label="Next channel">+</button>
+          </div>
+        </div>
+
+        <div class="rt-tv__control-top">
+          <span class="rt-tv__power-status"><i></i><span data-tv-power-status>ON</span></span>
+          <button class="rt-tv__power" type="button" aria-label="TV power" aria-pressed="true" data-tv-power>
+            <span class="rt-tv__power-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rt-tv__guide" id="tv-channels">
+      <header class="rt-tv__guide-header">
+        <div>
+          <h3>Channel guide</h3>
+          <p>{tvChannels.length} channels · On demand</p>
+        </div>
+        <a class="rt-tv__external" data-tv-external href={firstChannel.video?.watchUrl} target="_blank" rel="noopener">Open selected video <span aria-hidden="true">↗</span></a>
+      </header>
+        <div class="rt-tv__channel-list" role="group" aria-label={`Select a TV channel (${tvChannels.length} channels)`}>
+          {tvChannels.map((channel, index) => (
+            <button
+              class="rt-tv__channel"
+              type="button"
+              aria-pressed={index === 0 ? "true" : "false"}
+              data-tv-channel
+              data-title={channel.title}
+              data-subtitle={channel.subtitle}
+              data-preview={channel.video?.previewUrl}
+              data-watch={channel.video?.watchUrl}
+            >
+              <span class="rt-tv__channel-index">CH {String(index + 1).padStart(2, "0")}</span>
+              <span class="rt-tv__channel-name"><strong>{channel.video ? channel.title : channel.subtitle}</strong>{channel.video && <small>{channel.subtitle}</small>}</span>
+            </button>
+          ))}
+        </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function initRadioTulumTV() {
+    const root = document.querySelector<HTMLElement>("[data-rt-tv]");
+    if (!root || root.dataset.tvBound) return;
+    root.dataset.tvBound = "true";
+
+    const channels = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-tv-channel]"));
+    const screen = root.querySelector<HTMLElement>("[data-tv-screen]")!;
+    const station = root.querySelector<HTMLElement>("[data-tv-station]")!;
+    const player = root.querySelector<HTMLElement>("[data-tv-player]")!;
+    const loading = root.querySelector<HTMLElement>("[data-tv-loading]")!;
+    const standby = root.querySelector<HTMLElement>("[data-tv-standby]")!;
+    const bumper = root.querySelector<HTMLElement>("[data-tv-bumper]")!;
+    const bumperChannel = root.querySelector<HTMLElement>("[data-tv-bumper-channel]")!;
+    const watch = root.querySelector<HTMLAnchorElement>("[data-tv-watch]")!;
+    const watchLabel = root.querySelector<HTMLElement>("[data-tv-watch-label]")!;
+    const external = root.querySelector<HTMLAnchorElement>("[data-tv-external]")!;
+    const power = root.querySelector<HTMLButtonElement>("[data-tv-power]")!;
+    const powerStatus = root.querySelector<HTMLElement>("[data-tv-power-status]")!;
+    const number = root.querySelector<HTMLElement>("[data-tv-number]")!;
+    const dial = root.querySelector<HTMLElement>("[data-tv-dial]")!;
+    const screenChannel = root.querySelector<HTMLElement>("[data-tv-screen-channel]")!;
+    const screenStatus = root.querySelector<HTMLElement>("[data-tv-screen-status]")!;
+    const screenCaption = root.querySelector<HTMLElement>("[data-tv-screen-caption]")!;
+    const screenTitle = root.querySelector<HTMLElement>("[data-tv-screen-title]")!;
+    const now = root.querySelector<HTMLElement>("[data-tv-now]")!;
+    const nowParts = now.children;
+    let selected = 0;
+    let powered = true;
+    let dialAngle = 0;
+    let tuningTimer: number | undefined;
+
+    function stopVideo() {
+      player.replaceChildren();
+      player.hidden = true;
+      loading.hidden = true;
+      station.hidden = !powered;
+    }
+
+    function renderChannel() {
+      const channel = channels[selected];
+      const channelNumber = String(selected + 1).padStart(2, "0");
+      const available = Boolean(channel.dataset.preview);
+      const hasVideo = Boolean(channel.dataset.watch);
+      stopVideo();
+      root.classList.toggle("is-off", !powered);
+      screen.classList.toggle("is-unavailable", !hasVideo);
+      power.setAttribute("aria-pressed", String(powered));
+      powerStatus.textContent = powered ? "ON" : "OFF";
+      standby.hidden = powered;
+      number.textContent = channelNumber;
+      dial.style.setProperty("--dial-angle", `${dialAngle}deg`);
+      screenChannel.textContent = `CH ${channelNumber}`;
+      bumperChannel.textContent = `CH ${channelNumber}`;
+      screenStatus.textContent = available ? "ON DEMAND" : hasVideo ? "ON YOUTUBE" : "SIGNAL PENDING";
+      screenCaption.textContent = channel.dataset.subtitle!;
+      screenTitle.textContent = channel.dataset.title!;
+      watch.hidden = !hasVideo;
+      watchLabel.textContent = available ? "Watch show" : "Watch on YouTube";
+      watch.href = channel.dataset.watch ?? "#tv";
+      external.hidden = !hasVideo || !powered;
+      external.href = watch.href;
+      nowParts[0].textContent = `CH ${channelNumber}`;
+      nowParts[1].textContent = powered ? channel.dataset.title! : "TV in standby";
+      nowParts[2].textContent = powered ? channel.dataset.subtitle! : "Press power to tune in";
+      channels.forEach((button, index) => button.setAttribute("aria-pressed", String(index === selected)));
+
+      if (powered) {
+        animateIdent();
+        if (available) loadVideo(channel);
+      } else {
+        finishIdent();
+      }
+    }
+
+    function loadVideo(channel: HTMLButtonElement, focus = false) {
+      if (!channel.dataset.preview || player.querySelector("iframe")) return;
+
+      const iframe = document.createElement("iframe");
+      iframe.title = `${channel.dataset.title} — ${channel.dataset.subtitle}`;
+      iframe.src = channel.dataset.preview;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      iframe.addEventListener("load", () => {
+        if (player.contains(iframe)) loading.hidden = true;
+      }, { once: true });
+
+      station.hidden = true;
+      player.hidden = false;
+      loading.hidden = false;
+      player.replaceChildren(iframe);
+      if (focus) iframe.focus();
+    }
+
+    function finishIdent() {
+      window.clearTimeout(tuningTimer);
+      screen.classList.remove("is-tuning");
+      bumper.hidden = true;
+    }
+
+    function animateIdent() {
+      finishIdent();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      // Restart the bumper even when the listener tunes several channels quickly.
+      void bumper.offsetWidth;
+      bumper.hidden = false;
+      screen.classList.add("is-tuning");
+      tuningTimer = window.setTimeout(finishIdent, 1380);
+    }
+
+    const introObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        introObserver.disconnect();
+        if (powered) renderChannel();
+      }
+    }, { threshold: 0.2 });
+    introObserver.observe(screen);
+    document.addEventListener("astro:before-swap", () => {
+      introObserver.disconnect();
+      finishIdent();
+    }, { once: true });
+
+    function tune(index: number, direction = index - selected) {
+      const next = (index + channels.length) % channels.length;
+      if (powered && next === selected && (!channels[next].dataset.preview || player.querySelector("iframe"))) return;
+      introObserver.disconnect();
+      selected = next;
+      dialAngle += direction * (360 / channels.length);
+      powered = true;
+      renderChannel();
+    }
+
+    channels.forEach((button, index) => button.addEventListener("click", () => {
+      tune(index);
+      const headerHeight = document.querySelector<HTMLElement>("[data-site-header]")?.offsetHeight ?? 0;
+      if (screen.getBoundingClientRect().top < headerHeight) {
+        screen.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    }));
+    root.querySelector("[data-tv-prev]")?.addEventListener("click", () => tune(selected - 1, -1));
+    root.querySelector("[data-tv-next]")?.addEventListener("click", () => tune(selected + 1, 1));
+    root.querySelector("[data-tv-forward]")?.addEventListener("click", () => tune(selected + 1, 1));
+    power.addEventListener("click", () => {
+      introObserver.disconnect();
+      powered = !powered;
+      renderChannel();
+    });
+
+    root.addEventListener("keydown", (event) => {
+      if (!(event.target instanceof Element) || !event.target.closest(".rt-tv__controls, .rt-tv__channel-list")) return;
+      const key = event.key;
+      if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+      event.preventDefault();
+      const direction = key === "ArrowRight" ? 1 : -1;
+      tune(selected + direction, direction);
+    });
+
+    watch.addEventListener("click", (event) => {
+      const channel = channels[selected];
+      if (!powered || !channel.dataset.preview || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      introObserver.disconnect();
+      finishIdent();
+      loadVideo(channel, true);
+    });
+  }
+
+  document.addEventListener("astro:page-load", initRadioTulumTV);
+</script>

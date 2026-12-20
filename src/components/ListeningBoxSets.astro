@@ -1,0 +1,141 @@
+---
+import { listeningBoxSets } from "../data/site";
+
+const first = listeningBoxSets[0];
+const styles = ["ivory", "charcoal", "red", "silver"];
+---
+
+<section class="rt-boxsets" id="box-sets" aria-labelledby="box-sets-title" data-box-sets>
+  <div class="rt-boxsets__wrap">
+    <header class="rt-boxsets__header">
+      <div>
+        <span class="section-eyebrow">The Listening Room Collection</span>
+        <h2 id="box-sets-title">Box Sets<span>.</span></h2>
+      </div>
+      <p>Seventeen curated collections for deep listening. Choose a box set and request a session in The Listening Room at Radio Tulum.</p>
+    </header>
+
+    <div class="rt-boxsets__feature">
+      <div class="rt-boxsets__object" aria-hidden="true">
+        <div class="rt-boxsets__vinyl"></div>
+        <div class="rt-boxsets__sleeve rt-boxsets__sleeve--feature" data-box-sleeve data-tone={styles[0]}>
+          <span class="rt-boxsets__sleeve-brand">RADIO TULUM<br />THE LISTENING ROOM</span>
+          <span class="rt-boxsets__sleeve-art"></span>
+          <strong data-box-sleeve-title>{first.title}</strong>
+          <span class="rt-boxsets__sleeve-number" data-box-sleeve-number>01</span>
+        </div>
+      </div>
+
+      <div class="rt-boxsets__detail" aria-live="polite" aria-atomic="true">
+        <p class="rt-boxsets__index" data-box-index>BOX SET 01 / {listeningBoxSets.length}</p>
+        <p class="rt-boxsets__theme" data-box-theme>{first.theme}</p>
+        <h3 data-box-title>{first.title}</h3>
+        <p class="rt-boxsets__description" data-box-description>{first.description}</p>
+        <button type="button" class="button-link rt-boxsets__reserve" data-open-modal="contact" data-box-reserve>Request a listening session <span aria-hidden="true">↗</span></button>
+        <p class="rt-boxsets__reservation-note">The Radio Tulum team will confirm your preferred date and availability.</p>
+      </div>
+    </div>
+
+    <div class="rt-boxsets__browse-header">
+      <h3>Explore the crate</h3>
+      <div class="rt-boxsets__controls" aria-label="Browse the box sets">
+        <button type="button" data-box-prev aria-label="Previous box set">←</button>
+        <span data-box-position>01 / {listeningBoxSets.length}</span>
+        <button type="button" data-box-next aria-label="Next box set">→</button>
+      </div>
+    </div>
+
+    <div class="rt-boxsets__crate">
+      <div class="rt-boxsets__rail" data-box-rail role="group" aria-label="Curated box sets">
+        {listeningBoxSets.map((set, index) => (
+          <button
+            class="rt-boxsets__record"
+            type="button"
+            aria-pressed={index === 0 ? "true" : "false"}
+            aria-label={set.title}
+            data-box-item
+            data-title={set.title}
+            data-theme={set.theme}
+            data-description={set.description}
+            data-tone={styles[index % styles.length]}
+          >
+            <span class="rt-boxsets__sleeve" data-tone={styles[index % styles.length]}>
+              <span class="rt-boxsets__sleeve-brand">THE LISTENING ROOM</span>
+              <span class="rt-boxsets__sleeve-art" aria-hidden="true"></span>
+              <strong>{set.title}</strong>
+              <span class="rt-boxsets__sleeve-number">{String(index + 1).padStart(2, "0")}</span>
+            </span>
+            <span class="rt-boxsets__record-label">{set.title}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initListeningBoxSets() {
+    const root = document.querySelector<HTMLElement>("[data-box-sets]");
+    if (!root || root.dataset.boxBound) return;
+    root.dataset.boxBound = "true";
+
+    const items = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-box-item]"));
+    const sleeve = root.querySelector<HTMLElement>("[data-box-sleeve]")!;
+    const sleeveTitle = root.querySelector<HTMLElement>("[data-box-sleeve-title]")!;
+    const sleeveNumber = root.querySelector<HTMLElement>("[data-box-sleeve-number]")!;
+    const title = root.querySelector<HTMLElement>("[data-box-title]")!;
+    const theme = root.querySelector<HTMLElement>("[data-box-theme]")!;
+    const description = root.querySelector<HTMLElement>("[data-box-description]")!;
+    const index = root.querySelector<HTMLElement>("[data-box-index]")!;
+    const position = root.querySelector<HTMLElement>("[data-box-position]")!;
+    const rail = root.querySelector<HTMLElement>("[data-box-rail]")!;
+    let selected = 0;
+    let previousTemplate = "";
+
+    function chooseBox(next: number) {
+      const current = (next + items.length) % items.length;
+      if (current === selected) return;
+      selected = current;
+      const item = items[selected];
+      const number = String(selected + 1).padStart(2, "0");
+      items.forEach((button, i) => button.setAttribute("aria-pressed", String(i === selected)));
+      sleeve.dataset.tone = item.dataset.tone!;
+      sleeveTitle.textContent = item.dataset.title!;
+      sleeveNumber.textContent = number;
+      title.textContent = item.dataset.title!;
+      theme.textContent = item.dataset.theme!;
+      description.textContent = item.dataset.description!;
+      index.textContent = `BOX SET ${number} / ${items.length}`;
+      position.textContent = `${number} / ${items.length}`;
+      sleeve.classList.remove("is-changing");
+      void sleeve.offsetWidth;
+      sleeve.classList.add("is-changing");
+
+      const railRect = rail.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      if (itemRect.left < railRect.left || itemRect.right > railRect.right) {
+        rail.scrollTo({
+          left: rail.scrollLeft + itemRect.left - railRect.left,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      }
+    }
+
+    items.forEach((button, i) => button.addEventListener("click", () => chooseBox(i)));
+    root.querySelector("[data-box-prev]")?.addEventListener("click", () => chooseBox(selected - 1));
+    root.querySelector("[data-box-next]")?.addEventListener("click", () => chooseBox(selected + 1));
+    root.querySelector("[data-box-reserve]")?.addEventListener("click", () => {
+      const subject = document.querySelector<HTMLInputElement>("#cf-subject");
+      const message = document.querySelector<HTMLTextAreaElement>("#cf-message");
+      const setTitle = items[selected].dataset.title!;
+      if (subject) subject.value = `Listening Room reservation — ${setTitle}`;
+      const template = `I would like to request a Listening Room session for the "${setTitle}" box set.\n\nPreferred date and time:\nNumber of guests:\n`;
+      if (message && (!message.value.trim() || message.value === previousTemplate)) {
+        message.value = template;
+        previousTemplate = template;
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initListeningBoxSets);
+</script>

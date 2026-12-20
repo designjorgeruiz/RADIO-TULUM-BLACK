@@ -1,0 +1,181 @@
+---
+import { recordedShows } from "../data/site";
+
+const first = recordedShows[0];
+const series = Array.from(new Set(recordedShows.map((show) => show.series)));
+---
+
+<section class="rt-shows" id="shows" aria-labelledby="rt-shows-title" data-recorded-shows>
+  <div class="rt-shows__wrap">
+    <header class="rt-shows__header">
+      <div>
+        <p class="rt-shows__eyebrow">Produced by Radio Tulum</p>
+        <h2 id="rt-shows-title">Radio Shows<span>.</span></h2>
+      </div>
+      <p>Original radio programmes, live sessions and conversations recorded by Radio Tulum. Listen again, whenever you like.</p>
+    </header>
+
+    <div class="rt-shows__console">
+      <div class="rt-shows__deck">
+        <div class="rt-shows__deck-top">
+          <span><i></i> ON DEMAND</span>
+          <span data-shows-platform>{first.platform}</span>
+        </div>
+        <div class="rt-shows__program" aria-live="polite" aria-atomic="true">
+          <p data-shows-series>{first.series}</p>
+          <h3 data-shows-title>{first.title}</h3>
+          <p data-shows-detail>{first.detail}</p>
+        </div>
+        <div class="rt-shows__player" data-shows-player>
+          <iframe
+            src={first.embedUrl}
+            title={`${first.title} — ${first.detail}`}
+            loading="lazy"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+            data-shows-frame
+          ></iframe>
+          <div class="rt-shows__player-external" data-shows-player-external hidden>
+            <p>This recording is available on YouTube.</p>
+            <a class="button-link" href={first.url} target="_blank" rel="noopener" data-shows-player-link>Watch on YouTube ↗</a>
+          </div>
+        </div>
+        <div class="rt-shows__deck-footer">
+          <span>Radio Tulum · Original recordings</span>
+          <a data-shows-external href={first.url} target="_blank" rel="noopener">Open on {first.platform} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="rt-shows__library">
+        <div class="rt-shows__library-head">
+          <h3>Show library</h3>
+          <span data-shows-count aria-live="polite">{recordedShows.length} recordings</span>
+        </div>
+        <div class="rt-shows__filters">
+          <label>
+            <span class="sr-only">Search recordings</span>
+            <input type="search" placeholder="Find a show or artist" data-shows-search />
+          </label>
+          <label>
+            <span class="sr-only">Filter by series</span>
+            <select data-shows-filter>
+              <option value="">All series</option>
+              {series.map((name) => <option value={name}>{name}</option>)}
+            </select>
+          </label>
+        </div>
+
+        <div class="rt-shows__list" id="recorded-shows-library" data-shows-list role="group" aria-label="Recorded Radio Tulum shows">
+          {recordedShows.map((show, index) => (
+            <button
+              type="button"
+              class="rt-shows__item"
+              aria-pressed={index === 0 ? "true" : "false"}
+              data-shows-item
+              data-title={show.title}
+              data-detail={show.detail}
+              data-series={show.series}
+              data-platform={show.platform}
+              data-url={show.url}
+              data-embed={show.embedUrl}
+            >
+              <span class="rt-shows__item-number">{String(index + 1).padStart(2, "0")}</span>
+              <span class="rt-shows__item-name"><strong>{show.title}</strong><small>{show.detail}</small></span>
+              <span class="rt-shows__item-play" aria-hidden="true">▶</span>
+            </button>
+          ))}
+          <p data-shows-empty hidden>No recordings match your search.</p>
+        </div>
+
+        <div class="rt-shows__library-footer">
+          <button type="button" data-shows-expand aria-expanded="false" aria-controls="recorded-shows-library">Show all {recordedShows.length} recordings <span aria-hidden="true">↓</span></button>
+          <span class="rt-shows__library-links">
+            <a href="https://www.mixcloud.com/RADIOTULUM/" target="_blank" rel="noopener">Mixcloud <span aria-hidden="true">↗</span></a>
+            <a href="https://soundcloud.com/radiotulum" target="_blank" rel="noopener">SoundCloud <span aria-hidden="true">↗</span></a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initRecordedShows() {
+    const root = document.querySelector<HTMLElement>("[data-recorded-shows]");
+    if (!root || root.dataset.showsBound) return;
+    root.dataset.showsBound = "true";
+
+    const items = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-shows-item]"));
+    const player = root.querySelector<HTMLElement>("[data-shows-player]")!;
+    const frame = root.querySelector<HTMLIFrameElement>("[data-shows-frame]")!;
+    const playerExternal = root.querySelector<HTMLElement>("[data-shows-player-external]")!;
+    const playerLink = root.querySelector<HTMLAnchorElement>("[data-shows-player-link]")!;
+    const title = root.querySelector<HTMLElement>("[data-shows-title]")!;
+    const detail = root.querySelector<HTMLElement>("[data-shows-detail]")!;
+    const series = root.querySelector<HTMLElement>("[data-shows-series]")!;
+    const platform = root.querySelector<HTMLElement>("[data-shows-platform]")!;
+    const external = root.querySelector<HTMLAnchorElement>("[data-shows-external]")!;
+    const search = root.querySelector<HTMLInputElement>("[data-shows-search]")!;
+    const filter = root.querySelector<HTMLSelectElement>("[data-shows-filter]")!;
+    const count = root.querySelector<HTMLElement>("[data-shows-count]")!;
+    const empty = root.querySelector<HTMLElement>("[data-shows-empty]")!;
+    const list = root.querySelector<HTMLElement>("[data-shows-list]")!;
+    const expand = root.querySelector<HTMLButtonElement>("[data-shows-expand]")!;
+    let expanded = false;
+    let visibleCount = items.length;
+
+    function syncExpansion() {
+      list.classList.toggle("is-expanded", expanded);
+      expand.setAttribute("aria-expanded", String(expanded));
+      expand.textContent = expanded ? "Show compact list ↑" : `Show all ${visibleCount} recordings ↓`;
+      expand.hidden = visibleCount <= 7;
+    }
+
+    function selectShow(item: HTMLButtonElement) {
+      if (item.getAttribute("aria-pressed") === "true") return;
+      items.forEach((button) => button.setAttribute("aria-pressed", String(button === item)));
+      title.textContent = item.dataset.title!;
+      detail.textContent = item.dataset.detail!;
+      series.textContent = item.dataset.series!;
+      platform.textContent = item.dataset.platform!;
+      external.href = item.dataset.url!;
+      external.replaceChildren(`Open on ${item.dataset.platform} ↗`);
+      player.classList.toggle("is-video", item.dataset.platform === "YouTube");
+      frame.title = `${item.dataset.title} — ${item.dataset.detail}`;
+      frame.hidden = !item.dataset.embed;
+      if (item.dataset.embed) frame.src = item.dataset.embed;
+      else frame.removeAttribute("src");
+      playerExternal.hidden = Boolean(item.dataset.embed);
+      playerLink.href = item.dataset.url!;
+      if (player.getBoundingClientRect().bottom < (document.querySelector<HTMLElement>("[data-site-header]")?.offsetHeight ?? 0)) {
+        player.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    }
+
+    function filterShows() {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      items.forEach((item) => {
+        const matches = (!filter.value || item.dataset.series === filter.value) &&
+          `${item.dataset.title} ${item.dataset.detail} ${item.dataset.series} ${item.dataset.platform}`.toLocaleLowerCase().includes(query);
+        item.hidden = !matches;
+        if (matches) visible++;
+      });
+      count.textContent = `${visible} ${visible === 1 ? "recording" : "recordings"}`;
+      empty.hidden = visible > 0;
+      visibleCount = visible;
+      syncExpansion();
+    }
+
+    items.forEach((item) => item.addEventListener("click", () => selectShow(item)));
+    search.addEventListener("input", filterShows);
+    filter.addEventListener("change", filterShows);
+    expand.addEventListener("click", () => {
+      expanded = !expanded;
+      syncExpansion();
+    });
+  }
+
+  document.addEventListener("astro:page-load", initRecordedShows);
+</script>

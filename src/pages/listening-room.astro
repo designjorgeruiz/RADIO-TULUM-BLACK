@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContentLinks from "../components/ContentLinks.astro";
 import EventListings from "../components/EventListings.astro";
 import SectionNav from "../components/SectionNav.astro";
+import ListeningBoxSets from "../components/ListeningBoxSets.astro";
 import { collection, listeningFormats, relatedEntries } from "../data/ecosystem";
 import { assetPath, withBase } from "../utils/paths";
 
@@ -36,7 +37,7 @@ const storyLinks = roomLinks.filter((entry) => entry.kind === "story");
     </div>
   </section>
   <SectionNav label="Listening Room" items={[
-    { id: "collection", label: "Collection" }, { id: "sessions", label: "Listening Sessions" },
+    { id: "collection", label: "Collection" }, { id: "box-sets", label: "Box Sets" }, { id: "sessions", label: "Listening Sessions" },
     { id: "upcoming-sessions", label: "Schedule" }, { id: "featured-records", label: "Featured Records" }
   ]} />
   <section class="section rt-chapter" aria-label="Introduction">
@@ -47,6 +48,7 @@ const storyLinks = roomLinks.filter((entry) => entry.kind === "story");
     <p>{collection.description}</p>
     <a href={withBase("/people/the-deep")} class="rt-inline-link">Meet The Deep</a>
   </section>
+  <ListeningBoxSets />
   <section class="section rt-chapter" id="sessions">
     <h2 class="section-title">Listening Sessions</h2>
     <p>These listening formats are in development. Confirmed sessions appear in the schedule below.</p>
