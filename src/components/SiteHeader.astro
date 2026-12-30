@@ -16,7 +16,7 @@ const isActive = (href: string) => {
   }
 
   if (href === "/shop" && /^\/(library|vinyls)(\/|$)/.test(normalizedCurrentPath)) return true;
-  if (href === "/radio" && /^\/people(\/|$)/.test(normalizedCurrentPath)) return true;
+  if (href === "/radio-shows" && /^\/(radio|people)(\/|$)/.test(normalizedCurrentPath)) return true;
   return normalizedCurrentPath === href || normalizedCurrentPath.startsWith(`${href}/`);
 };
 const currentSection = site.nav.find((item) => item.href && isActive(item.href));

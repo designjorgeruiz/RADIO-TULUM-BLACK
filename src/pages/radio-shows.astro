@@ -1,18 +1,9 @@
 ---
-import { withBase } from "../utils/paths";
-const target = withBase("/radio/");
+import BaseLayout from "../layouts/BaseLayout.astro";
+import RadioShows from "../components/RadioShows.astro";
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Radio — Radio Tulum</title>
-    <meta name="robots" content="noindex, follow" />
-    <link rel="canonical" href={new URL(target, Astro.site ?? Astro.url)} />
-    <script is:inline define:vars={{ target }}>
-      location.replace(target + location.search + location.hash);
-    </script>
-    <meta http-equiv="refresh" content={`0; url=${target}`} />
-  </head>
-  <body><p><a href={target}>Continue to Radio</a></p></body>
-</html>
+<BaseLayout title="Radio Shows" description="Listen to Radio Tulum’s shows: Hang With Me, Awake, Crate Full of Records, Duane’s World, Sunset Splash and more.">
+  <main>
+    <RadioShows />
+  </main>
+</BaseLayout>

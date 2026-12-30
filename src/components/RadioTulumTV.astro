@@ -1,8 +1,21 @@
 ---
-import { tvChannels } from "../data/site";
+import SectionNav from "./SectionNav.astro";
+import { tvSections, tvStill, type TvVideo } from "../data/site";
 import { assetPath } from "../utils/paths";
 
-const firstChannel = tvChannels[0];
+// A video can sit in several sections but keeps a single channel number.
+const channelIds = [...new Set(tvSections.flatMap((section) => section.videos.map((video) => video.id)))];
+const channelNumber = (video: TvVideo) => String(channelIds.indexOf(video.id) + 1).padStart(2, "0");
+const watchUrl = ({ id, start, drive }: TvVideo) =>
+  drive ? `https://drive.google.com/file/d/${id}/view` : `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ""}`;
+const previewUrl = ({ id, start, drive, youtubeOnly }: TvVideo) =>
+  drive ? `https://drive.google.com/file/d/${id}/preview?rm=minimal` : youtubeOnly ? undefined : `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&enablejsapi=1${start ? `&start=${start}` : ""}`;
+const formatDuration = (seconds: number) => {
+  const [h, m, s] = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+};
+
+const firstChannel = tvSections[0].videos[0];
 const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navbar-logo.png")}")`;
 ---
 
@@ -11,13 +24,13 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
     <header class="rt-tv__header">
       <div>
         <p class="rt-tv__eyebrow"><span></span> Independent television</p>
-        <h2 id="rt-tv-title">Radio Tulum<span>TV.</span></h2>
+        <h1 id="rt-tv-title">Radio Tulum<span>TV.</span></h1>
       </div>
-      <p>Music, culture and the people shaping our frequency. Tune in and explore the channels.</p>
+      <p>Music, culture and the people shaping our frequency. Pick a video and it plays right here.</p>
     </header>
 
     <div class="rt-tv__cabinet">
-      <div class="rt-tv__screen" data-tv-screen>
+      <div class="rt-tv__screen" data-tv-screen transition:name="tv-screen">
         <div class="rt-tv__station" data-tv-station>
           <div class="rt-tv__screen-top">
             <span><i></i> <span data-tv-screen-status>ON DEMAND</span></span>
@@ -32,11 +45,11 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
             <div class="rt-tv__station-copy">
               <span class="rt-tv__screen-channel" data-tv-screen-channel>CH 01</span>
               <div class="rt-tv__show">
-                <h3 data-tv-screen-title>{firstChannel.title}</h3>
+                <h2 data-tv-screen-title>{firstChannel.title}</h2>
                 <p data-tv-screen-caption>{firstChannel.subtitle}</p>
               </div>
             </div>
-            <a class="rt-tv__watch" data-tv-watch href={firstChannel.video?.watchUrl} target="_blank" rel="noopener">
+            <a class="rt-tv__watch" data-tv-watch href={watchUrl(firstChannel)} target="_blank" rel="noopener">
               <span class="rt-tv__play-icon" aria-hidden="true"></span> <span data-tv-watch-label>Watch show</span>
             </a>
           </div>
@@ -55,6 +68,11 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
           <p class="rt-tv__bumper-channel" data-tv-bumper-channel>CH 01</p>
         </div>
       </div>
+
+      <button class="rt-tv__sound" type="button" data-tv-sound hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9l5 6M21 9l-5 6" /></svg>
+        Tap for sound
+      </button>
 
       <div class="rt-tv__controls">
         <div class="rt-tv__station-display">
@@ -81,33 +99,55 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
       </div>
     </div>
 
-    <div class="rt-tv__guide" id="tv-channels">
-      <header class="rt-tv__guide-header">
-        <div>
-          <h3>Channel guide</h3>
-          <p>{tvChannels.length} channels · On demand</p>
-        </div>
-        <a class="rt-tv__external" data-tv-external href={firstChannel.video?.watchUrl} target="_blank" rel="noopener">Open selected video <span aria-hidden="true">↗</span></a>
-      </header>
-        <div class="rt-tv__channel-list" role="group" aria-label={`Select a TV channel (${tvChannels.length} channels)`}>
-          {tvChannels.map((channel, index) => (
-            <button
-              class="rt-tv__channel"
-              type="button"
-              aria-pressed={index === 0 ? "true" : "false"}
-              data-tv-channel
-              data-title={channel.title}
-              data-subtitle={channel.subtitle}
-              data-preview={channel.video?.previewUrl}
-              data-watch={channel.video?.watchUrl}
-            >
-              <span class="rt-tv__channel-index">CH {String(index + 1).padStart(2, "0")}</span>
-              <span class="rt-tv__channel-name"><strong>{channel.video ? channel.title : channel.subtitle}</strong>{channel.video && <small>{channel.subtitle}</small>}</span>
-            </button>
-          ))}
-        </div>
+    <a class="rt-tv__external" data-tv-external href={watchUrl(firstChannel)} target="_blank" rel="noopener">Open this video on <span data-tv-external-site>Google Drive</span> <span aria-hidden="true">↗</span></a>
+  </div>
 
-    </div>
+  <script is:inline data-astro-rerun>
+    // Arriving for one video: keep the first channel's name out of sight until that video is tuned.
+    if (new URLSearchParams(location.search).has("v")) document.querySelector("[data-rt-tv]").classList.add("is-linked");
+  </script>
+
+  <SectionNav label="TV" items={tvSections.map(({ id, title }) => ({ id, label: title }))} />
+
+  <div class="rt-tv__guide">
+    {tvSections.map((section) => (
+      <section class:list={["rt-tv__group", { "rt-tv__group--lead": section.videos.length === 1 }]} id={section.id} aria-labelledby={`${section.id}-title`}>
+        <header class="rt-tv__group-header">
+          <h2 id={`${section.id}-title`}>{section.title}</h2>
+          <p>{section.description ?? `${section.videos.length} videos`}</p>
+        </header>
+        <ul class="rt-tv__grid">
+          {section.videos.map((video) => (
+            <li>
+              <button
+                class="rt-tv__card"
+                type="button"
+                aria-pressed={video === firstChannel ? "true" : "false"}
+                data-tv-channel={video.id}
+                data-title={video.title}
+                data-subtitle={video.subtitle}
+                data-preview={previewUrl(video)}
+                data-watch={watchUrl(video)}
+                data-start={video.start}
+                data-drive={video.drive}
+              >
+                <span class="rt-tv__thumb">
+                  <img src={tvStill(video)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+                  <span class="rt-tv__thumb-play" aria-hidden="true"></span>
+                  {video.duration && <span class="rt-tv__thumb-time">{formatDuration(video.duration)}</span>}
+                </span>
+                <span class="rt-tv__card-copy">
+                  <strong>{video.title}</strong>
+                  <small>{video.subtitle}</small>
+                  {video.youtubeOnly && <small class="rt-tv__card-note">Plays on YouTube ↗</small>}
+                </span>
+                <span class="sr-only">Channel {channelNumber(video)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </section>
 
@@ -117,7 +157,9 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
     if (!root || root.dataset.tvBound) return;
     root.dataset.tvBound = "true";
 
-    const channels = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-tv-channel]"));
+    const cards = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-tv-channel]"));
+    // The dial visits each video once, even when it is filed under several sections.
+    const channels = cards.filter((card, index) => cards.findIndex((other) => other.dataset.tvChannel === card.dataset.tvChannel) === index);
     const screen = root.querySelector<HTMLElement>("[data-tv-screen]")!;
     const station = root.querySelector<HTMLElement>("[data-tv-station]")!;
     const player = root.querySelector<HTMLElement>("[data-tv-player]")!;
@@ -128,6 +170,7 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
     const watch = root.querySelector<HTMLAnchorElement>("[data-tv-watch]")!;
     const watchLabel = root.querySelector<HTMLElement>("[data-tv-watch-label]")!;
     const external = root.querySelector<HTMLAnchorElement>("[data-tv-external]")!;
+    const externalSite = root.querySelector<HTMLElement>("[data-tv-external-site]")!;
     const power = root.querySelector<HTMLButtonElement>("[data-tv-power]")!;
     const powerStatus = root.querySelector<HTMLElement>("[data-tv-power-status]")!;
     const number = root.querySelector<HTMLElement>("[data-tv-number]")!;
@@ -138,24 +181,135 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
     const screenTitle = root.querySelector<HTMLElement>("[data-tv-screen-title]")!;
     const now = root.querySelector<HTMLElement>("[data-tv-now]")!;
     const nowParts = now.children;
+    const sound = root.querySelector<HTMLButtonElement>("[data-tv-sound]")!;
+    // Safari only lets a new player start by itself without sound.
+    const isSafari = "GestureEvent" in window;
+    // On iPhone and iPad, Google Drive's player doesn't work inside a page.
+    const isIOS = CSS.supports("-webkit-touch-callout", "none");
+    const previewOf = (channel: HTMLElement) => (isIOS && channel.dataset.drive !== undefined ? undefined : channel.dataset.preview);
+    const pauseRadio = () => document.querySelector<HTMLAudioElement>("#radio-player-audio")?.pause();
+    let playing: string | undefined;
     let selected = 0;
     let powered = true;
     let dialAngle = 0;
     let tuningTimer: number | undefined;
 
+    // One YouTube player stays on the page and changes video. Once a visitor has turned its sound on,
+    // Safari lets the next videos start with sound too; a new player each time would lose that.
+    const youtube = {
+      frame: undefined as HTMLIFrameElement | undefined,
+      ready: false,
+      muted: false,
+      state: -1,
+      time: 0,
+      check: undefined as number | undefined
+    };
+
+    function command(func: string, ...args: unknown[]) {
+      youtube.frame?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args, id: 1, channel: "widget" }), "https://www.youtube-nocookie.com");
+    }
+
+    function openYouTube(channel: HTMLElement, autoplay: boolean) {
+      window.clearTimeout(youtube.check);
+      const startSeconds = Number(channel.dataset.start ?? 0);
+      youtube.time = startSeconds;
+      youtube.state = -1;
+
+      if (youtube.frame && youtube.ready) {
+        loading.hidden = true;
+        if (autoplay) {
+          command("unMute");
+          command("loadVideoById", { videoId: channel.dataset.tvChannel, startSeconds });
+          ensurePlaying(startSeconds);
+        } else {
+          command("cueVideoById", { videoId: channel.dataset.tvChannel, startSeconds });
+        }
+      } else {
+        youtube.frame?.remove();
+        const frame = createFrame(channel);
+        frame.src = `${channel.dataset.preview}&origin=${encodeURIComponent(window.location.origin)}${autoplay ? `&autoplay=1${isSafari ? "&mute=1" : ""}` : ""}`;
+        frame.addEventListener("load", () => {
+          frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "https://www.youtube-nocookie.com");
+          if (!frame.hidden) loading.hidden = true;
+        }, { once: true });
+        youtube.frame = frame;
+        player.append(frame);
+        if (autoplay) ensurePlaying(startSeconds);
+      }
+      youtube.frame!.title = `${channel.dataset.title} — ${channel.dataset.subtitle}`;
+      youtube.frame!.hidden = false;
+    }
+
+    // When the browser refuses to start with sound, start without it and offer the sound button.
+    // A video that is only slow to load gets the time it needs.
+    function ensurePlaying(from: number, idle = 0) {
+      window.clearTimeout(youtube.check);
+      youtube.check = window.setTimeout(() => {
+        if (!playing || youtube.time > from + 0.2) return;
+        const refused = youtube.ready && youtube.state !== 3 && youtube.state !== 1;
+        if (refused && idle >= 5) {
+          command("mute");
+          command("playVideo");
+          return;
+        }
+        ensurePlaying(from, refused ? idle + 1 : 0);
+      }, 500);
+    }
+
+    // Keep a player waiting, so the first video a visitor picks starts at once and with sound.
+    function prepareYouTube() {
+      const channel = channels.find((item) => item.dataset.preview && item.dataset.drive === undefined);
+      if (youtube.frame || playing === channel?.dataset.tvChannel || !channel) return;
+      openYouTube(channel, false);
+      youtube.frame!.hidden = true;
+    }
+
+    function onYouTube(event: MessageEvent) {
+      if (!youtube.frame || event.source !== youtube.frame.contentWindow || typeof event.data !== "string") return;
+      let message;
+      try { message = JSON.parse(event.data); } catch { return; }
+      if (message.event === "onReady") youtube.ready = true;
+      const info = message.info;
+      if (!info || typeof info !== "object") return;
+      if (typeof info.muted === "boolean") youtube.muted = info.muted;
+      if (typeof info.playerState === "number") youtube.state = info.playerState;
+      if (typeof info.currentTime === "number") youtube.time = info.currentTime;
+      if (playing && youtube.state === 1 && !youtube.muted) pauseRadio();
+      sound.hidden = !(playing && youtube.muted && (youtube.state === 1 || youtube.state === 3));
+    }
+
+    function createFrame(channel: HTMLElement) {
+      const frame = document.createElement("iframe");
+      frame.title = `${channel.dataset.title} — ${channel.dataset.subtitle}`;
+      frame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      return frame;
+    }
+
     function stopVideo() {
-      player.replaceChildren();
+      window.clearTimeout(youtube.check);
+      playing = undefined;
+      player.querySelector("[data-drive-frame]")?.remove();
+      if (youtube.ready) command("pauseVideo");
+      else {
+        youtube.frame?.remove();
+        youtube.frame = undefined;
+      }
+      if (youtube.frame) youtube.frame.hidden = true;
+      sound.hidden = true;
       player.hidden = true;
       loading.hidden = true;
       station.hidden = !powered;
     }
 
-    function renderChannel() {
+    function renderChannel(autoplay = false) {
       const channel = channels[selected];
       const channelNumber = String(selected + 1).padStart(2, "0");
-      const available = Boolean(channel.dataset.preview);
+      const available = Boolean(previewOf(channel));
       const hasVideo = Boolean(channel.dataset.watch);
       stopVideo();
+      root.classList.remove("is-linked");
       root.classList.toggle("is-off", !powered);
       screen.classList.toggle("is-unavailable", !hasVideo);
       power.setAttribute("aria-pressed", String(powered));
@@ -165,45 +319,49 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
       dial.style.setProperty("--dial-angle", `${dialAngle}deg`);
       screenChannel.textContent = `CH ${channelNumber}`;
       bumperChannel.textContent = `CH ${channelNumber}`;
-      screenStatus.textContent = available ? "ON DEMAND" : hasVideo ? "ON YOUTUBE" : "SIGNAL PENDING";
+      const site = channel.dataset.drive !== undefined ? "Google Drive" : "YouTube";
+      screenStatus.textContent = available ? "ON DEMAND" : hasVideo ? `ON ${site.toUpperCase()}` : "SIGNAL PENDING";
       screenCaption.textContent = channel.dataset.subtitle!;
       screenTitle.textContent = channel.dataset.title!;
       watch.hidden = !hasVideo;
-      watchLabel.textContent = available ? "Watch show" : "Watch on YouTube";
+      watchLabel.textContent = available ? "Watch show" : `Watch on ${site}`;
       watch.href = channel.dataset.watch ?? "#tv";
       external.hidden = !hasVideo || !powered;
       external.href = watch.href;
+      externalSite.textContent = site;
       nowParts[0].textContent = `CH ${channelNumber}`;
       nowParts[1].textContent = powered ? channel.dataset.title! : "TV in standby";
       nowParts[2].textContent = powered ? channel.dataset.subtitle! : "Press power to tune in";
-      channels.forEach((button, index) => button.setAttribute("aria-pressed", String(index === selected)));
+      cards.forEach((card) => card.setAttribute("aria-pressed", String(card.dataset.tvChannel === channel.dataset.tvChannel)));
 
       if (powered) {
         animateIdent();
-        if (available) loadVideo(channel);
+        if (available) loadVideo(channel, { autoplay });
       } else {
         finishIdent();
       }
     }
 
-    function loadVideo(channel: HTMLButtonElement, focus = false) {
-      if (!channel.dataset.preview || player.querySelector("iframe")) return;
-
-      const iframe = document.createElement("iframe");
-      iframe.title = `${channel.dataset.title} — ${channel.dataset.subtitle}`;
-      iframe.src = channel.dataset.preview;
-      iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.allowFullscreen = true;
-      iframe.addEventListener("load", () => {
-        if (player.contains(iframe)) loading.hidden = true;
-      }, { once: true });
+    function loadVideo(channel: HTMLButtonElement, { focus = false, autoplay = false } = {}) {
+      if (!previewOf(channel) || playing) return;
+      playing = channel.dataset.tvChannel;
+      // Don't let the live stream play over a video the visitor just started.
+      if (autoplay) pauseRadio();
 
       station.hidden = true;
       player.hidden = false;
       loading.hidden = false;
-      player.replaceChildren(iframe);
-      if (focus) iframe.focus();
+      if (channel.dataset.drive !== undefined) {
+        const frame = createFrame(channel);
+        frame.dataset.driveFrame = "";
+        frame.src = channel.dataset.preview!;
+        frame.addEventListener("load", () => { if (frame.isConnected) loading.hidden = true; }, { once: true });
+        player.append(frame);
+        if (focus) frame.focus();
+      } else {
+        openYouTube(channel, autoplay);
+        if (focus) youtube.frame!.focus();
+      }
     }
 
     function finishIdent() {
@@ -227,56 +385,81 @@ const wordmarkStyle = `--tv-wordmark: url("${assetPath("/assets/radio-tulum-navb
       if (entries.some((entry) => entry.isIntersecting)) {
         introObserver.disconnect();
         if (powered) renderChannel();
+        prepareYouTube();
       }
     }, { threshold: 0.2 });
     introObserver.observe(screen);
+    // A press inside the video's own player only shows up here as the page losing focus to it.
+    const pauseLive = () => {
+      if (player.contains(document.activeElement)) pauseRadio();
+    };
+    window.addEventListener("blur", pauseLive);
+    window.addEventListener("message", onYouTube);
     document.addEventListener("astro:before-swap", () => {
+      window.removeEventListener("blur", pauseLive);
+      window.removeEventListener("message", onYouTube);
+      window.clearTimeout(youtube.check);
       introObserver.disconnect();
       finishIdent();
     }, { once: true });
 
-    function tune(index: number, direction = index - selected) {
+    function tune(index: number, direction = index - selected, autoplay = false) {
       const next = (index + channels.length) % channels.length;
-      if (powered && next === selected && (!channels[next].dataset.preview || player.querySelector("iframe"))) return;
+      if (powered && next === selected && (!previewOf(channels[next]) || playing)) return;
       introObserver.disconnect();
       selected = next;
       dialAngle += direction * (360 / channels.length);
       powered = true;
-      renderChannel();
+      renderChannel(autoplay);
     }
 
-    channels.forEach((button, index) => button.addEventListener("click", () => {
-      tune(index);
+    cards.forEach((card) => card.addEventListener("click", () => {
+      const index = channels.findIndex((channel) => channel.dataset.tvChannel === card.dataset.tvChannel);
+      if (index === selected) stopVideo();
+      tune(index, index - selected, true);
       const headerHeight = document.querySelector<HTMLElement>("[data-site-header]")?.offsetHeight ?? 0;
       if (screen.getBoundingClientRect().top < headerHeight) {
         screen.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
     }));
-    root.querySelector("[data-tv-prev]")?.addEventListener("click", () => tune(selected - 1, -1));
-    root.querySelector("[data-tv-next]")?.addEventListener("click", () => tune(selected + 1, 1));
-    root.querySelector("[data-tv-forward]")?.addEventListener("click", () => tune(selected + 1, 1));
+    // Links such as /tv?v=<id> open on that video. Without one, TV opens on its first channel.
+    const wanted = new URLSearchParams(window.location.search).get("v");
+    const linked = channels.findIndex((channel) => channel.dataset.tvChannel === wanted);
+    if (linked >= 0) tune(linked, linked, true);
+
+    root.querySelector("[data-tv-prev]")?.addEventListener("click", () => tune(selected - 1, -1, true));
+    root.querySelector("[data-tv-next]")?.addEventListener("click", () => tune(selected + 1, 1, true));
+    root.querySelector("[data-tv-forward]")?.addEventListener("click", () => tune(selected + 1, 1, true));
     power.addEventListener("click", () => {
       introObserver.disconnect();
       powered = !powered;
-      renderChannel();
+      renderChannel(powered);
+    });
+
+    sound.addEventListener("click", () => {
+      command("unMute");
+      command("setVolume", 100);
+      command("playVideo");
+      pauseRadio();
+      sound.hidden = true;
     });
 
     root.addEventListener("keydown", (event) => {
-      if (!(event.target instanceof Element) || !event.target.closest(".rt-tv__controls, .rt-tv__channel-list")) return;
+      if (!(event.target instanceof Element) || !event.target.closest(".rt-tv__controls")) return;
       const key = event.key;
       if (key !== "ArrowLeft" && key !== "ArrowRight") return;
       event.preventDefault();
       const direction = key === "ArrowRight" ? 1 : -1;
-      tune(selected + direction, direction);
+      tune(selected + direction, direction, true);
     });
 
     watch.addEventListener("click", (event) => {
       const channel = channels[selected];
-      if (!powered || !channel.dataset.preview || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!powered || !previewOf(channel) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       introObserver.disconnect();
       finishIdent();
-      loadVideo(channel, true);
+      loadVideo(channel, { focus: true, autoplay: true });
     });
   }
 

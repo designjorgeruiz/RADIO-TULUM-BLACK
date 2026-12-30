@@ -1,5 +1,27 @@
 # Radio Tulum changelog
 
+## Radio Shows page, home previews and Open Signal — 2026-12-30
+
+- `/radio-shows` is now the Radio Shows page (it used to redirect to `/radio`). It has the 11 programmes and 59 recordings from Radio Tulum's list. Raz Ohara, Sakro, Tech Afrique and DJ Risa are inside Favorites. The main menu and footer link to it; `/radio` and its subpages stay online, out of the menu.
+- One player for everything, fixed at the bottom: play, pause, previous, next, seek, and it moves on to the next episode by itself. It drives the SoundCloud and Mixcloud widgets from hidden frames. Shows and the live stream pause each other.
+- Covers: drop an image in `src/assets/show-covers/`, named after the programme or episode. The names are in the README there. Without one, the artwork from SoundCloud or Mixcloud is used.
+- The 15 recordings that are not in the new list, and three TV videos, are kept in `src/data/radio-shows-archive.ts`. No page shows them. `RecordedShows.astro` is kept to render them later.
+- Home: the recorded shows section is replaced by two rows made to be swiped. Radio Shows is a crate of records (the vinyl rises from the sleeve that is in place) and TV a strip of screens (each one opens as it arrives, and shows a few moments of its video). Both are native scrollers with `scroll-snap`, so touch, trackpad, keyboard, arrows and the dial all work, and nothing depends on a hovering pointer. This replaced a first version that followed the mouse, which could not be explored on a phone.
+- Every item on those rows opens what it shows: a record goes to its programme (`/radio-shows#<id>`), a screen to its video (`/tv?v=<id>`). `/tv` without `v` opens on the Open Signal pilot.
+- TV opens with a new section, Open Signal, for Radio Tulum's community television series. Its first show is the pilot, played from Google Drive. Drive cannot start by itself, so it needs a press on its own play button. Add the next shows to `open-signal` in `tvSections`.
+- TV videos start by themselves when picked (a card, the dial, or a link from Home). One YouTube player stays on the page and changes video, driven by messages (`enablejsapi=1`), because Safari only keeps the sound permission on a player that already has it. When a browser refuses to start with sound, the video starts muted and a "Tap for sound" button appears under the screen.
+- iPhone and iPad: Google Drive's embedded player fails there, so the pilot shows "Watch on Google Drive" instead. Radio Tulum decided to keep the pilot on Drive (2026-12-30). If it ever moves to YouTube, replace the Drive entry in `open-signal` with a `tvVideo(...)` and it will start by itself everywhere.
+- Mixcloud redirects its widget to another domain, so its frame needs `allow="autoplay *"`. Without the `*`, the audio loads but never plays.
+
+## Radio Tulum TV page — 2026-12-30
+
+- TV is now its own page (`/tv`), linked from the main menu, the footer and the sitemap. It was removed from the home page.
+- The library holds the 40 videos from Radio Tulum's list, grouped as Music Videos, Favorites, Talks and DJ Sets following the handwritten notes. Three videos are filed in two sections: Tomás Aristimuño and Mariano Gil's reel (Favorites + Talks) and Just Emma (Favorites + DJ Sets).
+- Picking a thumbnail plays the video on the TV at the top and pauses the live stream.
+- Eight videos cannot play inside the site (YouTube player error 150, tested 2026-12-30): Jimi Hendrix Tribute, Feathered Sun, Raz Ohara, and all five DJ sets. They are last in their section, marked "Plays on YouTube". When YouTube allows one, remove `youtubeOnly` from it in `tvSections`.
+- Not in the new list, so no longer on TV: Community TV pilot (back later the same day, in Open Signal), Palatchi Song 4, Reptilia Song 10, Esa Flais & Dimitri Berzerk.
+- Content lives in `tvSections` in `src/data/site.ts`; it replaces `tvChannels`.
+
 ## Radio Shows library — 2026-12-18
 
 - Added 22 recordings to the Radio Shows library (35 → 57), from the "Content -- audio so far" list sent by Radio Tulum on 2026-12-16: 14 from the Radio Tulum SoundCloud account (Mezcalona, Mogo Mogo, Crate Full of Records Ep 3, Hang With Me S01E16–E18, Metrika, Raz Ohara + Okazi, Matanza, AWAKE S3E01, Face to Face, Robin Schellenberg) and 8 from Mandeep's Mixcloud account (Late Show with Mandeep ×3, Showcase: The Doors, Journey of a Life Through Music S04E01, Eclectic Protest ×3).

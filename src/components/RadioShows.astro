@@ -1,0 +1,488 @@
+---
+import { showProgrammes } from "../data/radio-shows";
+import { episodeCover, programmeCovers } from "../utils/show-covers";
+
+const formatDuration = (seconds: number) => {
+  const [h, m, s] = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+};
+/** Longer lists start folded. */
+const visibleEpisodes = 8;
+const season = (id: string) => id.match(/-s(\d)$/)?.[1];
+
+const programmes = await Promise.all(showProgrammes.map(async (show) => ({
+  ...show,
+  season: season(show.id),
+  covers: await programmeCovers(show),
+  layout: show.episodes.length < 5 ? "half" : "wide",
+  episodes: await Promise.all(show.episodes.map(async (episode) => ({ ...episode, cover: await episodeCover(show, episode) })))
+})));
+---
+
+<section class="rt-prog" aria-labelledby="rt-prog-title" data-radio-shows>
+  <div class="rt-prog__wrap">
+    <header class="rt-prog__header">
+      <h1 id="rt-prog-title" transition:name="radio-shows">Radio Shows<span>.</span></h1>
+      <p>Programmes, live sets and conversations recorded by Radio Tulum. Pick one and it plays right here.</p>
+    </header>
+
+    <nav class="rt-prog__rail" aria-label="Shows">
+      <ul>
+        {programmes.map((show) => (
+          <li>
+            <a href={`#${show.id}`}>
+              <span class:list={["rt-prog__art", { "is-mosaic": show.covers.length > 1 }]}>
+                {show.covers.map((src) => <img src={src} alt="" width="300" height="300" decoding="async" />)}
+              </span>
+              <span>{show.title}{show.season && <small>Season {show.season}</small>}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="rt-prog__grid">
+      {programmes.map((show) => (
+        <article class={`rt-prog__show is-${show.layout}`} id={show.id} aria-labelledby={`${show.id}-title`} data-show>
+          <button class="rt-prog__cover" type="button" data-show-cover aria-label={`Play ${show.title}${show.season ? `, season ${show.season}` : ""}`}>
+            <span class:list={["rt-prog__art", { "is-mosaic": show.covers.length > 1 }]}>
+              {show.covers.map((src) => <img src={src} alt="" width="600" height="600" loading="lazy" decoding="async" />)}
+              <img class="rt-prog__art-now" alt="" width="600" height="600" data-show-now hidden />
+            </span>
+            <span class="rt-prog__play" aria-hidden="true"><i></i></span>
+          </button>
+          <div class="rt-prog__body">
+            <header>
+              <h2 id={`${show.id}-title`}>{show.title}</h2>
+              {show.description && <p>{show.description}</p>}
+            </header>
+            <ol class="rt-prog__list">
+              {show.episodes.map((episode, index) => (
+                <li hidden={index >= visibleEpisodes}>
+                  <button
+                    class="rt-prog__episode"
+                    type="button"
+                    data-episode
+                    data-title={episode.title}
+                    data-detail={episode.detail}
+                    data-show-title={show.title}
+                    data-platform={episode.platform}
+                    data-source={episode.source}
+                    data-url={episode.url}
+                    data-duration={episode.duration}
+                    data-cover={episode.cover}
+                  >
+                    <span class="rt-prog__number" aria-hidden="true"><b>{index + 1}</b><i></i><em><s></s><s></s><s></s></em></span>
+                    <span class="rt-prog__name"><strong>{episode.title}</strong><small>{episode.detail}</small></span>
+                    <span class="rt-prog__time">{formatDuration(episode.duration)}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            {show.episodes.length > visibleEpisodes && (
+              <button class="rt-prog__more" type="button" data-show-more>Show all {show.episodes.length}</button>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div class="rt-dock" role="region" aria-label="Show player" data-dock hidden>
+    <div class="rt-dock__provider" data-dock-provider>
+      <p>Your browser needs one more tap: press play here to start.</p>
+    </div>
+    <div class="rt-dock__bar">
+      <img class="rt-dock__cover" alt="" width="112" height="112" data-dock-cover />
+      <div class="rt-dock__copy" aria-live="polite">
+        <strong data-dock-title></strong>
+        <span data-dock-detail></span>
+      </div>
+      <div class="rt-dock__controls">
+        <button type="button" data-dock-prev aria-label="Previous episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2v14H7zM19 5v14l-9-7z" /></svg></button>
+        <button type="button" class="rt-dock__toggle" data-dock-toggle aria-label="Pause">
+          <svg class="is-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          <svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+        </button>
+        <button type="button" data-dock-next aria-label="Next episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h2v14h-2zM5 5v14l9-7z" /></svg></button>
+      </div>
+      <div class="rt-dock__seek">
+        <span data-dock-position>0:00</span>
+        <input type="range" min="0" max="100" value="0" step="1" aria-label="Position in the episode" data-dock-seek />
+        <span data-dock-duration>0:00</span>
+      </div>
+      <a class="rt-dock__source" target="_blank" rel="noopener" data-dock-source></a>
+      <button type="button" class="rt-dock__close" data-dock-close aria-label="Close player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  /**
+   * One player for every show. The audio stays on SoundCloud and Mixcloud: each platform
+   * gets a single hidden iframe, driven through its widget API from our own controls.
+   */
+  type PlayerEvent = "ready" | "play" | "pause" | "end" | "error" | "progress";
+  type Emit = (event: PlayerEvent, position?: number, duration?: number) => void;
+  type Engine = { load(source: string): unknown; play(): void; pause(): void; seek(seconds: number): void };
+
+  const scripts = new Map<string, Promise<void>>();
+  function loadScript(src: string) {
+    if (!scripts.has(src)) {
+      scripts.set(src, new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = () => resolve();
+        script.onerror = () => { scripts.delete(src); script.remove(); reject(new Error(src)); };
+        document.head.append(script);
+      }));
+    }
+    return scripts.get(src)!;
+  }
+  const soundcloudApi = () => loadScript("https://w.soundcloud.com/player/api.js");
+  const mixcloudApi = () => loadScript("https://widget.mixcloud.com/media/js/widgetApi.js");
+
+  function createFrame(host: HTMLElement, title: string, height: number, src: string) {
+    const frame = document.createElement("iframe");
+    frame.title = title;
+    // "*" because Mixcloud redirects its widget to another domain, which would lose the permission.
+    frame.allow = "autoplay *; encrypted-media *";
+    frame.height = String(height);
+    frame.src = src;
+    host.append(frame);
+    return frame;
+  }
+
+  async function createSoundcloud(host: HTMLElement, source: string, emit: Emit): Promise<Engine> {
+    await soundcloudApi();
+    const { SC } = window as any;
+    const options = { auto_play: true, visual: false, show_comments: false, hide_related: true, show_teaser: false, color: "c9574e" };
+    const query = new URLSearchParams({ url: source, ...Object.fromEntries(Object.entries(options).map(([key, value]) => [key, String(value)])) });
+    const widget = SC.Widget(createFrame(host, "SoundCloud player", 120, `https://w.soundcloud.com/player/?${query}`));
+    const { READY, PLAY, PAUSE, FINISH, ERROR, PLAY_PROGRESS } = SC.Widget.Events;
+    // While a load() is pending, events still belong to the previous episode.
+    let latest = 0;
+    let pending = 0;
+    const send: Emit = (...event) => { if (!pending) emit(...event); };
+    const started = () => {
+      send("play");
+      widget.getDuration((ms: number) => widget.getPosition((at: number) => send("progress", at / 1000, ms / 1000)));
+    };
+    widget.bind(READY, () => { send("ready"); widget.play(); });
+    widget.bind(PLAY, started);
+    widget.bind(PAUSE, () => send("pause"));
+    widget.bind(ERROR, () => { pending = 0; send("error"); });
+    widget.bind(PLAY_PROGRESS, (event: { currentPosition: number }) => send("progress", event.currentPosition / 1000));
+    // A set moves on to its next track by itself; only its last track ends the episode.
+    widget.bind(FINISH, () => widget.getSounds((sounds: unknown[]) => widget.getCurrentSoundIndex((index: number) => {
+      if (index >= sounds.length - 1) send("end");
+    })));
+    return {
+      load: (next) => {
+        const turn = ++latest;
+        pending = turn;
+        widget.load(next, { ...options, callback: () => {
+          if (turn !== latest) return;
+          pending = 0;
+          send("ready");
+          widget.play();
+          // It may already be playing, and then no new play event comes.
+          widget.isPaused((paused: boolean) => { if (!paused && turn === latest) started(); });
+        } });
+      },
+      play: () => widget.play(),
+      pause: () => widget.pause(),
+      seek: (seconds) => widget.seekTo(seconds * 1000)
+    };
+  }
+
+  async function createMixcloud(host: HTMLElement, source: string, emit: Emit): Promise<Engine> {
+    await mixcloudApi();
+    let frame: HTMLIFrameElement | undefined;
+    let widget: any;
+    let wanted = "";
+    /** While the widget changes episode it repeats play and pause events of the previous one. */
+    let switching = false;
+    let paused = false;
+
+    /** After an episode ends, the widget loads the next one but leaves it paused. */
+    const nudge = async (next: string) => {
+      for (let tries = 0; tries < 5; tries += 1) {
+        await new Promise((resolve) => window.setTimeout(resolve, 1200));
+        if (!switching || paused || wanted !== next) return;
+        if (await widget.getIsPaused()) widget.play();
+      }
+    };
+
+    const open = async (next: string) => {
+      wanted = next;
+      frame?.remove();
+      const query = new URLSearchParams({ hide_cover: "1", mini: "1", light: "0", autoplay: "1", feed: next });
+      const opened = frame = createFrame(host, "Mixcloud player", 60, `https://www.mixcloud.com/widget/iframe/?${query}`);
+      const player = (window as any).Mixcloud.PlayerWidget(opened);
+      await player.ready;
+      if (frame !== opened) return;
+      widget = player;
+      const send: Emit = (...event) => { if (!switching) emit(...event); };
+      player.events.play.on(() => send("play"));
+      player.events.pause.on(() => send("pause"));
+      player.events.ended.on(() => send("end"));
+      player.events.error.on(() => { switching = false; emit("error"); });
+      player.events.progress.on(async (position: number, duration: number) => {
+        if (switching) {
+          if (position < 1 || await player.getCurrentKey() !== wanted || !switching) return;
+          switching = false;
+          emit("play");
+          // The widget can carry the previous episode's position over.
+          if (position > 8) {
+            player.seek(0);
+            return;
+          }
+        }
+        emit("progress", position, duration);
+      });
+      emit("ready");
+      player.play();
+    };
+    open(source);
+
+    return {
+      load: async (next) => {
+        if (!widget) return open(next);
+        wanted = next;
+        switching = true;
+        paused = false;
+        await widget.load(next, true);
+        if (wanted !== next) return;
+        emit("ready");
+        nudge(next);
+      },
+      play: () => { paused = false; widget?.play(); },
+      pause: () => { paused = true; widget?.pause(); },
+      seek: (seconds) => widget?.seek(seconds)
+    };
+  }
+
+  const formatTime = (seconds: number) => {
+    const total = Math.max(0, Math.floor(seconds));
+    const [h, m, s] = [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60];
+    return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+  };
+
+  function initRadioShows() {
+    const root = document.querySelector<HTMLElement>("[data-radio-shows]");
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = "true";
+
+    const pick = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-dock-${name}]`)!;
+    const dock = root.querySelector<HTMLElement>("[data-dock]")!;
+    const provider = pick("provider");
+    const cover = pick<HTMLImageElement>("cover");
+    const title = pick("title");
+    const detail = pick("detail");
+    const toggle = pick<HTMLButtonElement>("toggle");
+    const prev = pick<HTMLButtonElement>("prev");
+    const next = pick<HTMLButtonElement>("next");
+    const seek = pick<HTMLInputElement>("seek");
+    const positionLabel = pick("position");
+    const durationLabel = pick("duration");
+    const source = pick<HTMLAnchorElement>("source");
+    const live = document.querySelector<HTMLAudioElement>("#radio-player-audio");
+    const leaving = new AbortController();
+
+    const engines: Partial<Record<string, Promise<Engine>>> = {};
+    let current: HTMLButtonElement | undefined;
+    let state: "idle" | "loading" | "playing" | "paused" | "error" = "idle";
+    let seeking = false;
+    /** Paused while still loading: the show must stay quiet when it arrives. */
+    let held = false;
+    let tapTimer: number | undefined;
+
+    const queue = () => [...current!.closest("[data-show]")!.querySelectorAll<HTMLButtonElement>("[data-episode]")];
+    const neighbour = (step: number) => current && queue()[queue().indexOf(current) + step];
+    const engine = () => current && engines[current.dataset.platform!];
+
+    function setState(value: typeof state) {
+      state = value;
+      const active = state === "playing" || state === "loading";
+      dock.dataset.state = state;
+      toggle.setAttribute("aria-label", active ? "Pause" : "Play");
+      root!.querySelectorAll<HTMLElement>("[data-show]").forEach((show) => {
+        const own = Boolean(current && show.contains(current));
+        show.classList.toggle("is-current", own);
+        show.classList.toggle("is-playing", own && active);
+      });
+      if (current) {
+        const status = state === "loading" ? "Loading…" : state === "error" ? `Can’t play this one right now. Try it on ${current.dataset.platform}.` : "";
+        detail.textContent = status || [current.dataset.showTitle, current.dataset.detail].filter((text) => text && text !== current!.dataset.title).join(" · ");
+      }
+    }
+
+    function setProgress(position: number, duration?: number) {
+      if (duration) {
+        seek.max = String(Math.floor(duration));
+        durationLabel.textContent = formatTime(duration);
+      }
+      if (seeking) return;
+      seek.value = String(Math.floor(position));
+      paintSeek();
+    }
+
+    function paintSeek() {
+      positionLabel.textContent = formatTime(Number(seek.value));
+      seek.style.setProperty("--played", `${(Number(seek.value) / Math.max(1, Number(seek.max))) * 100}%`);
+      seek.setAttribute("aria-valuetext", `${positionLabel.textContent} of ${durationLabel.textContent}`);
+    }
+
+    function receive(platform: string): Emit {
+      return (event, position = 0, duration) => {
+        if (current?.dataset.platform !== platform) {
+          // Closed, or moved to the other platform, before this one started.
+          if (event === "play") engines[platform]?.then((active) => active.pause());
+          return;
+        }
+        if (event === "ready") {
+          // iOS can refuse to start sound from our button. Then the platform's own player is shown to tap.
+          window.clearTimeout(tapTimer);
+          if (state === "loading") tapTimer = window.setTimeout(() => provider.classList.add("is-visible"), 6000);
+        } else if (event === "progress") {
+          if (state !== "loading") setProgress(position, duration);
+        } else if (event === "play") {
+          if (held) {
+            engine()?.then((active) => active.pause());
+            return;
+          }
+          window.clearTimeout(tapTimer);
+          provider.classList.remove("is-visible");
+          live?.pause();
+          setState("playing");
+        } else if (event === "pause") {
+          if (state === "playing") setState("paused");
+        } else if (event === "end") {
+          const following = neighbour(1);
+          if (following) select(following);
+          else setState("paused");
+        } else {
+          window.clearTimeout(tapTimer);
+          setState("error");
+        }
+      };
+    }
+
+    function unfold(show: Element) {
+      const hidden = [...show.querySelectorAll<HTMLElement>("li[hidden]")];
+      hidden.forEach((item) => { item.hidden = false; });
+      show.querySelector("[data-show-more]")?.remove();
+      return hidden;
+    }
+
+    function select(episode: HTMLButtonElement) {
+      held = false;
+      if (current && current.dataset.platform !== episode.dataset.platform) engine()?.then((active) => active.pause());
+      current?.removeAttribute("aria-current");
+      root!.querySelectorAll<HTMLImageElement>("[data-show-now]").forEach((image) => { image.hidden = true; });
+      current = episode;
+      current.setAttribute("aria-current", "true");
+      if (episode.closest("li")!.hidden) unfold(episode.closest("[data-show]")!);
+
+      const { platform = "", cover: art = "" } = episode.dataset;
+      const now = episode.closest("[data-show]")!.querySelector<HTMLImageElement>("[data-show-now]")!;
+      now.src = art;
+      now.hidden = false;
+      cover.src = art;
+      title.textContent = episode.dataset.title!;
+      source.href = episode.dataset.url!;
+      source.textContent = `${platform} ↗`;
+      prev.disabled = !neighbour(-1);
+      next.disabled = !neighbour(1);
+      setProgress(0, Number(episode.dataset.duration));
+      dock.hidden = false;
+      document.body.classList.add("has-show-dock");
+      live?.pause();
+      setState("loading");
+
+      provider.classList.remove("is-visible");
+      provider.dataset.platform = platform;
+      window.clearTimeout(tapTimer);
+      tapTimer = window.setTimeout(() => setState("error"), 40000);
+
+      const existing = engines[platform];
+      if (existing) {
+        existing.then((active) => { if (current === episode) active.load(episode.dataset.source!); });
+        return;
+      }
+      const create = platform === "SoundCloud" ? createSoundcloud : createMixcloud;
+      const created = create(provider, episode.dataset.source!, receive(platform));
+      engines[platform] = created;
+      created.catch(() => {
+        delete engines[platform];
+        if (current === episode) setState("error");
+      });
+    }
+
+    function togglePlayback() {
+      if (!current) return;
+      if (state === "error") return select(current);
+      const pausing = state === "playing" || state === "loading";
+      engine()?.then((active) => pausing ? active.pause() : active.play());
+      held = state === "loading" && !provider.classList.contains("is-visible");
+      if (state === "loading") {
+        window.clearTimeout(tapTimer);
+        setState("paused");
+      }
+    }
+
+    root.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      const episode = target.closest<HTMLButtonElement>("[data-episode]");
+      const more = target.closest<HTMLButtonElement>("[data-show-more]");
+      const showCover = target.closest<HTMLButtonElement>("[data-show-cover]");
+      if (episode) {
+        if (episode === current) togglePlayback();
+        else select(episode);
+      } else if (more) {
+        const hidden = unfold(more.closest("[data-show]")!);
+        hidden[0]?.querySelector("button")?.focus({ preventScroll: true });
+      } else if (showCover) {
+        const show = showCover.closest("[data-show]")!;
+        if (current && show.contains(current)) togglePlayback();
+        else select(show.querySelector<HTMLButtonElement>("[data-episode]")!);
+      }
+    });
+    toggle.addEventListener("click", togglePlayback);
+    prev.addEventListener("click", () => { const episode = neighbour(-1); if (episode) select(episode); });
+    next.addEventListener("click", () => { const episode = neighbour(1); if (episode) select(episode); });
+    seek.addEventListener("input", () => { seeking = true; paintSeek(); });
+    seek.addEventListener("change", () => {
+      seeking = false;
+      engine()?.then((active) => active.seek(Number(seek.value)));
+    });
+    pick("close").addEventListener("click", () => {
+      window.clearTimeout(tapTimer);
+      provider.classList.remove("is-visible");
+      engine()?.then((active) => active.pause());
+      const episode = current;
+      current?.removeAttribute("aria-current");
+      root.querySelectorAll<HTMLImageElement>("[data-show-now]").forEach((image) => { image.hidden = true; });
+      current = undefined;
+      setState("idle");
+      dock.hidden = true;
+      document.body.classList.remove("has-show-dock");
+      episode?.focus({ preventScroll: true });
+    });
+
+    // The live stream and a show never play over each other.
+    live?.addEventListener("play", () => {
+      if (state === "playing" || state === "loading") togglePlayback();
+    }, { signal: leaving.signal });
+    document.addEventListener("astro:before-swap", () => {
+      window.clearTimeout(tapTimer);
+      leaving.abort();
+    }, { once: true });
+
+    // Fetched ahead so the first tap starts sound without waiting for them.
+    window.setTimeout(() => { soundcloudApi().catch(() => {}); mixcloudApi().catch(() => {}); }, 800);
+  }
+
+  document.addEventListener("astro:page-load", initRadioShows);
+</script>

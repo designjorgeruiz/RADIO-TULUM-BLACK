@@ -1,0 +1,189 @@
+---
+import { showProgrammes } from "../data/radio-shows";
+import { tvSections, tvStill } from "../data/site";
+import { programmeCovers } from "../utils/show-covers";
+import { withBase } from "../utils/paths";
+
+const shows = await Promise.all(showProgrammes.map(async (show) => {
+  const season = show.id.match(/-s(\d)$/)?.[1];
+  return {
+    id: show.id,
+    title: show.title,
+    detail: `${season ? `Season ${season} · ` : ""}${show.episodes.length} episodes`,
+    covers: await programmeCovers(show)
+  };
+}));
+
+// Videos previewed on the home screen, with the frames that show them best.
+const previews: [id: string, ...frames: string[]][] = [
+  ["1Hpxl4Di65SSWAo5pHxtN4Evm94_brTlc", ""],
+  ["4twDIqT2JYI", "maxresdefault", "hq3"],
+  ["qTOFzTcozQY", "maxresdefault", "hq1", "hq3"],
+  ["PPVgibGugDk", "hq1", "maxresdefault", "hq3"],
+  ["xcyu3WqxEWk", "maxresdefault", "hq1", "hq3"],
+  ["w5awoDgH9SI", "maxresdefault", "hq3"],
+  ["Bo4Rjn7ymyE", "maxresdefault", "hq1", "hq3"],
+  ["y2Pz648NXxw", "hq3", "hq2", "hq1"]
+];
+const videos = previews.flatMap(([id, ...frames]) => {
+  const section = tvSections.find((item) => item.videos.some((video) => video.id === id));
+  const video = section?.videos.find((item) => item.id === id);
+  return section && video ? [{ id, title: video.title, detail: section.title, frames: frames.map((frame) => tvStill(video, frame)) }] : [];
+});
+---
+<section class="rt-rows" aria-label="Listen and watch">
+  <div class="rt-row rt-row--radio" data-row>
+    <header class="rt-row__head">
+      <h2><a href={withBase("/radio-shows")}><span transition:name="radio-shows">Radio Shows</span> <i aria-hidden="true">→</i></a></h2>
+      <p>Programmes, live sets and conversations to listen to.</p>
+    </header>
+    <ul class="rt-row__rail" data-rail>
+      {shows.map((show, index) => (
+        <li data-item style={`--d: ${Math.min(index, 1)}`}>
+          <a href={withBase(`/radio-shows#${show.id}`)} draggable="false">
+            <span class="rt-row__record">
+              <span class="rt-row__disc" aria-hidden="true"><i></i></span>
+              <span class:list={["rt-row__sleeve", { "is-mosaic": show.covers.length > 1 }]} data-morph>
+                {show.covers.map((src) => <img src={src} alt="" width="600" height="600" loading={index < 3 ? "eager" : "lazy"} decoding="async" draggable="false" />)}
+              </span>
+            </span>
+            <span class="rt-row__label"><strong>{show.title}</strong> <span>{show.detail}</span></span>
+          </a>
+        </li>
+      ))}
+      <li class="rt-row__end"><a href={withBase("/radio-shows")}>All shows <i aria-hidden="true">→</i></a></li>
+    </ul>
+    <div class="rt-row__tuner">
+      <button type="button" data-step="-1" aria-label="Previous show">←</button>
+      <input type="range" min="0" max={shows.length - 1} step="any" value="0" data-dial aria-label="Browse radio shows" aria-valuetext={shows[0].title} style={`--count: ${shows.length}`} />
+      <button type="button" data-step="1" aria-label="Next show">→</button>
+    </div>
+  </div>
+
+  <div class="rt-row rt-row--tv" data-row>
+    <header class="rt-row__head">
+      <h2><a href={withBase("/tv")}>TV <i aria-hidden="true">→</i></a></h2>
+      <p>Music videos, talks and concerts to watch.</p>
+    </header>
+    <ul class="rt-row__rail" data-rail>
+      {videos.map((video, index) => (
+        <li data-item style={`--d: ${Math.min(index, 1)}`}>
+          <a href={withBase(`/tv?v=${video.id}`)} draggable="false">
+            <span class="rt-row__screen" data-morph>
+              {video.frames.map((src, frame) => <img class:list={{ "is-on": frame === 0 }} src={src} alt="" width="1280" height="720" loading={index < 2 && frame === 0 ? "eager" : "lazy"} decoding="async" draggable="false" />)}
+            </span>
+            <span class="rt-row__label"><strong>{video.title}</strong> <span>{video.detail}</span></span>
+          </a>
+        </li>
+      ))}
+      <li class="rt-row__end"><a href={withBase("/tv")}>All videos <i aria-hidden="true">→</i></a></li>
+    </ul>
+    <div class="rt-row__tuner">
+      <button type="button" data-step="-1" aria-label="Previous video">←</button>
+      <input type="range" min="0" max={videos.length - 1} step="any" value="0" data-dial aria-label="Browse videos" aria-valuetext={videos[0].title} style={`--count: ${videos.length}`} />
+      <button type="button" data-step="1" aria-label="Next video">→</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Each row is a plain horizontal scroller, so a finger, a trackpad or the keyboard can move it.
+  // Its position drives everything else: the record that rises, the screen that opens, the needle.
+  function initHomeRows() {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    document.querySelectorAll<HTMLElement>("[data-row]").forEach((row) => {
+      if (row.dataset.bound) return;
+      row.dataset.bound = "true";
+
+      const rail = row.querySelector<HTMLElement>("[data-rail]")!;
+      const dial = row.querySelector<HTMLInputElement>("[data-dial]")!;
+      const items = [...rail.querySelectorAll<HTMLElement>("[data-item]")];
+      const steps = [...row.querySelectorAll<HTMLButtonElement>("[data-step]")];
+      const stride = () => items[1].offsetLeft - items[0].offsetLeft;
+      let current = 0;
+      let frame = 0;
+      let dialing = false;
+      let release: number | undefined;
+
+      function render() {
+        frame = 0;
+        const position = Math.max(0, Math.min(items.length - 1, rail.scrollLeft / stride()));
+        items.forEach((item, index) => item.style.setProperty("--d", Math.min(Math.abs(index - position), 1).toFixed(3)));
+        if (!dialing) dial.value = String(position);
+        current = Math.round(position);
+        items.forEach((item, index) => item.classList.toggle("is-on", index === current));
+        dial.setAttribute("aria-valuetext", items[current].querySelector("strong")!.textContent!);
+        steps[0].disabled = current === 0;
+        steps[1].disabled = current === items.length - 1;
+      }
+      const queue = () => { frame ||= requestAnimationFrame(render); };
+
+      function goTo(index: number) {
+        const target = Math.max(0, Math.min(items.length - 1, index));
+        rail.scrollTo({ left: target * stride(), behavior: still.matches ? "auto" : "smooth" });
+      }
+
+      rail.addEventListener("scroll", queue, { passive: true });
+      steps.forEach((step) => step.addEventListener("click", () => goTo(current + Number(step.dataset.step))));
+
+      // Snapping would fight the dial, so it waits until the needle is let go.
+      dial.addEventListener("input", () => {
+        dialing = true;
+        window.clearTimeout(release);
+        rail.style.scrollSnapType = "none";
+        rail.scrollLeft = Number(dial.value) * stride();
+      });
+      dial.addEventListener("change", () => {
+        dialing = false;
+        goTo(Math.round(Number(dial.value)));
+        release = window.setTimeout(() => { rail.style.scrollSnapType = ""; }, 700);
+      });
+      dial.addEventListener("keydown", (event) => {
+        const direction = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        goTo(current + direction);
+      });
+
+      // What you tap travels to its place on the next page.
+      rail.addEventListener("click", (event) => {
+        const link = (event.target as Element).closest<HTMLAnchorElement>("[data-item] a");
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        const morph = link.querySelector<HTMLElement>("[data-morph]")!;
+        const isShow = Boolean(link.hash);
+        morph.style.setProperty("view-transition-name", isShow ? "show-cover" : "tv-screen");
+        document.addEventListener("astro:after-swap", () => {
+          if (!isShow) {
+            // Before the first frame, so TV never flashes its opening video.
+            document.querySelector("[data-rt-tv]")?.classList.toggle("is-linked", link.search.includes("v="));
+            return;
+          }
+          const cover = document.getElementById(link.hash.slice(1))?.querySelector<HTMLElement>(".rt-prog__art");
+          cover?.style.setProperty("view-transition-name", "show-cover");
+          window.setTimeout(() => cover?.style.removeProperty("view-transition-name"), 1500);
+        }, { once: true });
+      });
+
+      // The open screen shows a few moments of its video.
+      const timer = window.setInterval(() => {
+        if (!row.classList.contains("is-in") || still.matches || document.hidden) return;
+        const frames = [...items[current].querySelectorAll(".rt-row__screen img")];
+        const on = frames.findIndex((image) => image.classList.contains("is-on"));
+        if (frames.length > 1) frames.forEach((image, index) => image.classList.toggle("is-on", index === (on + 1) % frames.length));
+      }, 1900);
+
+      const observer = new IntersectionObserver(([entry]) => { row.classList.toggle("is-in", entry.isIntersecting); }, { threshold: 0.3 });
+      observer.observe(row);
+      window.addEventListener("resize", queue);
+      document.addEventListener("astro:before-swap", () => {
+        window.clearInterval(timer);
+        window.removeEventListener("resize", queue);
+        observer.disconnect();
+      }, { once: true });
+      render();
+    });
+  }
+
+  document.addEventListener("astro:page-load", initHomeRows);
+</script>

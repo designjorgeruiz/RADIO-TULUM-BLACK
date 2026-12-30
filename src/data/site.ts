@@ -33,7 +33,8 @@ export const site = {
   },
   nav: [
     { href: "/", label: "Home" },
-    { href: "/radio", label: "Radio" },
+    { href: "/radio-shows", label: "Radio Shows" },
+    { href: "/tv", label: "TV" },
     { href: "/the-space", label: "The Space" },
     { href: "/listening-room", label: "The Listening Room" },
     { href: "/shop", label: "Shop" },
@@ -48,149 +49,111 @@ export const site = {
   }
 };
 
-export type TvChannel = {
+export type TvVideo = {
+  id: string;
   title: string;
   subtitle: string;
-  video?: { previewUrl?: string; watchUrl: string };
+  /** Seconds. Leave it out when unknown. */
+  duration?: number;
+  start?: number;
+  /** `id` is a Google Drive file, shared with "anyone with the link". */
+  drive?: boolean;
+  /** YouTube refuses to play it inside other sites (player error 150), so it opens on YouTube. */
+  youtubeOnly?: boolean;
 };
 
-function youtubeTvChannel(title: string, subtitle: string, id: string, start?: number): TvChannel {
-  return {
-    title,
-    subtitle,
-    video: {
-      previewUrl: `https://www.youtube-nocookie.com/embed/${id}?rel=0${start ? `&start=${start}` : ""}`,
-      watchUrl: `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ""}`
-    }
-  };
-}
+export type TvSection = { id: string; title: string; description?: string; videos: TvVideo[] };
 
-export const tvChannels: TvChannel[] = [
+/** Still image of a video. YouTube also serves three frames from inside it: hq1, hq2 and hq3. */
+export const tvStill = ({ id, drive }: TvVideo, frame = "hqdefault") =>
+  drive ? `https://drive.google.com/thumbnail?id=${id}&sz=w1280` : `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
+
+// Keyed by YouTube id. `duration` is in seconds; `start` skips the pre-show.
+const tvVideo = (id: string, title: string, subtitle: string, duration: number, extra: Pick<TvVideo, "start" | "youtubeOnly"> = {}): TvVideo =>
+  ({ id, title, subtitle, duration, ...extra });
+
+// Filed under more than one section.
+const aristimunoPortrait = tvVideo("OcIAL2EEhWs", "Tomás Aristimuño Project", "Intimate Artist Portrait", 1990, { start: 485 });
+const marianoGilReel = tvVideo("85-1-tqtryc", "Mariano Gil", "Video reel", 416);
+const justEmma = tvVideo("yYxU5SJkC18", "Just Emma", "Hang With Me", 10979, { start: 1046, youtubeOnly: true });
+
+// Within each section, videos that only play on YouTube go last.
+export const tvSections: TvSection[] = [
   {
-    title: "Community TV",
-    subtitle: "VIBE set · Pilot",
-    video: {
-      previewUrl: "https://drive.google.com/file/d/1Hpxl4Di65SSWAo5pHxtN4Evm94_brTlc/preview",
-      watchUrl: "https://drive.google.com/file/d/1Hpxl4Di65SSWAo5pHxtN4Evm94_brTlc/view"
-    }
+    id: "open-signal",
+    title: "Open Signal",
+    description: "Community television made by Radio Tulum. This is the pilot, the first show of the series.",
+    videos: [
+      { id: "1Hpxl4Di65SSWAo5pHxtN4Evm94_brTlc", title: "Community TV", subtitle: "VIBE set · Pilot", duration: 2440, drive: true }
+    ]
   },
-  youtubeTvChannel("Cuervo Cuervo", "Lunacy · Live at Radio Tulum", "JTuoKoxdKHI", 819),
-  youtubeTvChannel("Tomás Aristimuño Project", "Intimate Artist Portrait", "OcIAL2EEhWs", 485),
-  youtubeTvChannel("Punto Cardinal", "Radio Tulum archive", "zYUHKaHWJm8"),
-  youtubeTvChannel("Marte", "Radio Tulum archive", "NQW29X6OhQQ"),
-  youtubeTvChannel("Vanessa Emperatriz", "Live Hive Classical Evenings", "PPVgibGugDk"),
-  youtubeTvChannel("Mariano Gil", "Kuyumbaba", "4twDIqT2JYI"),
-  youtubeTvChannel("Palatchi", "Song 4", "HguIUfkE4Y4"),
-  youtubeTvChannel("Reptilia", "Song 10", "hf5fJoJyJiQ"),
-  // YouTube blocks these in embedded players (error 150 / embedding off), so they stay last.
-  youtubeTvChannel("Just Emma", "Hang with me · Feb 24", "yYxU5SJkC18", 1046),
-  youtubeTvChannel("Feathered Sun", "Splash Showcase", "ylyrIK1VTRY"),
   {
-    title: "Esa Flais & Dimitri Berzerk", subtitle: "Radio Tulum presents",
-    video: { watchUrl: "https://www.youtube.com/watch?v=TygBrfekKbA" }
+    id: "music-videos",
+    title: "Music Videos",
+    videos: [
+      tvVideo("Z7PbfluY7Vo", "Follow the Light", "Radio Tulum", 36),
+      tvVideo("4twDIqT2JYI", "Mariano Gil", "Kuyumbaba", 814),
+      tvVideo("ARwwKX6P0ec", "Mariano Gil", "Trasantlantica", 347),
+      tvVideo("BPM3kGsjEv0", "Palatchi", "Song 3", 863),
+      tvVideo("qTOFzTcozQY", "Anni M Fables", "Endless", 212),
+      tvVideo("y9j29NjYXXM", "Poetry", "Radio Tulum archive", 431),
+      tvVideo("OBPp49H8qLg", "Camile Max Tyrone", "Radio Tulum archive", 340),
+      tvVideo("EsmE4Hfvcqg", "Silver", "Solo", 107),
+      tvVideo("GOZg36S9RZA", "Chucho, Deep & Silver", "Blues", 500),
+      tvVideo("yDIzkRuL5G0", "No Me Miras", "Radio Tulum archive", 331),
+      tvVideo("17fxjPyqyOU", "Tomás Aristimuño Project", "Setting up", 47),
+      tvVideo("DZo_5I2zFXU", "Chucho", "Solo", 276),
+      tvVideo("NQW29X6OhQQ", "Marte", "Radio Tulum archive", 373),
+      tvVideo("zYUHKaHWJm8", "Punto Cardinal", "Radio Tulum archive", 293),
+      tvVideo("OdbKU2Cxl2Q", "Tamara", "Language of the Soul", 24),
+      tvVideo("6keof0zcWJ8", "Anni M Fables", "Alice · Radio Tulum LAB", 313),
+      tvVideo("RX-JVlMisxk", "Proper Collective", "Radio Tulum interview", 169),
+      tvVideo("xcyu3WqxEWk", "Anni M Fables", "What We Lost · Radio Tulum LAB", 317),
+      tvVideo("0zAwTc9y5q8", "Pascale Caristo ft. Dorian Remis", "First You Then Me", 198),
+      tvVideo("3OUKK4vf04s", "Silver", "LAB Shorts at Bohème", 46),
+      tvVideo("BMrwA8QxSTg", "Mandeep, Silver & Chucho", "Chance Operation", 500),
+      tvVideo("nlbTs3YiY3Y", "Nacho Arimany & Friends", "Live at Bohème", 749),
+      tvVideo("T6z1wslPH1E", "Jimi Hendrix Tribute", "B&W Miércoles", 19, { youtubeOnly: true })
+    ]
   },
-  youtubeTvChannel("Duane’s World", "Radio Tulum presents", "yRkJLizZ5lI")
-];
-
-export type RecordedShow = {
-  title: string;
-  detail: string;
-  series: string;
-  platform: "Mixcloud" | "YouTube" | "SoundCloud";
-  url: string;
-  embedUrl?: string;
-};
-
-function mixcloudShow(title: string, detail: string, series: string, slug: string, account = "RADIOTULUM"): RecordedShow {
-  const path = `/${account}/${slug}/`;
-  return {
-    title, detail, series, platform: "Mixcloud",
-    url: `https://www.mixcloud.com${path}`,
-    embedUrl: `https://www.mixcloud.com/widget/iframe/?picture=1&light=0&feed=${encodeURIComponent(decodeURIComponent(path))}`
-  };
-}
-
-// `path` is the SoundCloud permalink under the radiotulum account. The embed widget
-// rejects private share links, so private tracks pass `privateTrack` (numeric track id
-// + share token, both from SoundCloud's oEmbed) and `path` keeps the share link.
-function soundcloudShow(
-  title: string, detail: string, series: string, path: string,
-  privateTrack?: { id: number; secretToken: string }
-): RecordedShow {
-  const url = `https://soundcloud.com/radiotulum/${path}`;
-  const source = privateTrack
-    ? `${encodeURIComponent(`https://api.soundcloud.com/tracks/${privateTrack.id}`)}&secret_token=${privateTrack.secretToken}`
-    : encodeURIComponent(url);
-  return {
-    title, detail, series, platform: "SoundCloud",
-    url,
-    embedUrl: `https://w.soundcloud.com/player/?url=${source}&color=%23e39088&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true`
-  };
-}
-
-export const recordedShows: RecordedShow[] = [
-  mixcloudShow("Outa Limits", "Stan Kolev and guests", "Radio Tulum Presents", "radio-tulum-live-20210313-0129"),
-  mixcloudShow("Luzi Tudor", "DJ session", "Live Sessions", "dj-session-luzi-tudor-20210501-0159"),
-  mixcloudShow("Origenes — Love Prevail", "Rico Loop and Miganova", "Radio Tulum Presents", "radio-tulum-presents-origenes-love-prevail-with-rico-loop-and-miganova-20210212-0205"),
-  mixcloudShow("Afrohouse + Techno", "Eli Fola", "Radio Tulum Presents", "radio-tulum-presents-afrohouse-techno-with-eli-fola-20201216-0015"),
-  mixcloudShow("Mandeep and the Aftermath", "Featuring Carn Crua", "Radio Tulum Presents", "radio-tulum-presents-mandeep-and-the-aftermath-featuring-carn-crua-20210105-0158"),
-  mixcloudShow("Djoao", "Live set at Radio Tulum", "Live Sessions", "rt-presents-djoao-live-set-at-radio-tulum"),
-  mixcloudShow("Sunset Splash", "Live at Bohème · S02E02 · DJ KAFKR", "Live Sessions", "radio-tulums-sunset-splash-live-at-boheme-s02e02-with-dj-kafkr"),
-  mixcloudShow("Niño Árbol + Luzius", "Ssensorial · Live from Damajuana · Part 2", "Live Sessions", "ni%C3%B1o-arbol-luzius-ssensorial-live-from-damajuana-part-2"),
-  mixcloudShow("Niño Árbol + Luzius", "Ssensorial · Live from Damajuana · Part 1", "Live Sessions", "nino-arbol-luzius-ssensorial-live-from-damajuana-mezcaleria-tulum-_-part-1"),
-  mixcloudShow("House Music", "DeathxRowe · Episode 17", "House Music", "radio-tulum-house-music-deathxrowe-episod-17"),
-  mixcloudShow("House Music", "DeathxRowe · Episode 18", "House Music", "radio-tulum-house-music-dj-deathxrowe-episod-18"),
-  mixcloudShow("House Music", "DeathxRowe · Episode 16", "House Music", "radio-tulum-house-music-w-dj-deathxrowe-episod-16"),
-  mixcloudShow("House Music", "DeathxRowe · Episode 13", "House Music", "radio-tulum-house-music-w-dj-deathxrowe-episod13"),
-  mixcloudShow("House Music", "DeathxRowe · Episode 11", "House Music", "radio-tulum-house-music-w-dj-deathxrowe-episode-11"),
-  mixcloudShow("House Music", "DeathxRowe · Episode 10", "House Music", "radio-tulum-house-music-w-dj-deathxrowe-episode-10"),
-  mixcloudShow("House Music", "Deathrowe · Episode 9", "House Music", "radio-tulum-house-music-dj-deathrowe-episod-9"),
-  mixcloudShow("A Tribe Called Sweat", "Deathrowe · Episode 2", "A Tribe Called Sweat", "radio-tulum-deathrowe-a-tribe-called-sweat-episode-2"),
-  mixcloudShow("A Tribe Called Sweat", "Deathrowe · Episode 1", "A Tribe Called Sweat", "radio-tulum-deathrowe-tribe-called-sweat-episode-1"),
-  mixcloudShow("Crate Full of Records", "EWM & Mandeep · Episode 7", "Crate Full of Records", "crate-full-of-records-w-ewm-mandeep-episode-7"),
-  mixcloudShow("Crate Full of Records", "EWM & Mandeep · Episode 6", "Crate Full of Records", "crate-full-of-records-w-ewm-mandeep-episod-6"),
-  mixcloudShow("Crate Full of Records", "EWM & Mandeep · Episode 4", "Crate Full of Records", "crate-full-of-records-w-ewm-mandeep-episod-4"),
-  mixcloudShow("Crate Full of Records", "EWM & Mandeep · Episode 5", "Crate Full of Records", "crate-full-of-records-w-ewm-mandeep-episode-5"),
-  mixcloudShow("EWM", "Italian Volume 1", "EWM", "ewm-italian-volume-1"),
-  mixcloudShow("EWM", "Live from TAC Musical Gathering", "Live Sessions", "live-from-tac-musical-gathering"),
-  mixcloudShow("Raz Ohara", "Live from TAC Musical Gathering", "Live Sessions", "radio-tulum-live-from-tac-musical-gathering-raz-ohara"),
-  mixcloudShow("Duane’s World", "Around the World in House DJs · Episode 1", "Duane’s World", "around-the-world-in-house-djs-duanes-world-episode-2"),
-  mixcloudShow("Duane’s World", "Around the World in House DJs · Episode 2", "Duane’s World", "arround-the-world-in-house-djs-duanes-world-episode-2"),
-  mixcloudShow("Duane’s World", "Season 1 · Episode 3", "Duane’s World", "arround-the-world-in-house-djs-duanes-world-episode-3"),
-  mixcloudShow("Duane’s World", "Season 2 · Episode 2 · Sosho", "Duane’s World", "radio-tulums-duanes-world-s02-e02-with-sosho"),
-  mixcloudShow("Origin", "Hosted by Dario Díaz", "Original Shows", "radio-tulums-origin-hosted-by-dario-diaz"),
-  mixcloudShow("GrandMaharishi", "Episode 4", "GrandMaharishi", "grandmaharishi-episod-4"),
-  mixcloudShow("GrandMaharishi", "Episode 1", "GrandMaharishi", "grandmaharishi-episod-1"),
-  mixcloudShow("GrandMaharishi", "Episode 2", "GrandMaharishi", "grandmaharishi-episod-2"),
-  mixcloudShow("AWAKE", "Annette with Mandeep · Episode 1", "Original Shows", "awake-episode-1-annette-with-mandeep"),
   {
-    title: "Esa Flais & Dimitri Berzerk", detail: "Radio Tulum presents", series: "Radio Tulum Presents",
-    platform: "YouTube", url: "https://www.youtube.com/watch?v=TygBrfekKbA"
+    id: "favorites",
+    title: "Favorites",
+    videos: [
+      tvVideo("VsN_W6JLvdI", "Electroplasm", "SR Jaguar · Live Hive", 2114),
+      aristimunoPortrait,
+      tvVideo("PPVgibGugDk", "Vanessa Emperatriz", "Live Hive Classical Evenings", 3406),
+      marianoGilReel,
+      tvVideo("0qJshyVrIA0", "Gabo Gonzalez and Capital Funk", "Full concert", 2519),
+      tvVideo("Bo4Rjn7ymyE", "Nacho Arimany", "Elemental Sound", 5768),
+      tvVideo("y2Pz648NXxw", "Good Venkat", "Full concert", 3218),
+      tvVideo("JTuoKoxdKHI", "Cuervo Cuervo", "Lunacy · Live at Radio Tulum", 3684, { start: 819 }),
+      tvVideo("ylyrIK1VTRY", "Feathered Sun", "Splash Showcase", 12868, { youtubeOnly: true }),
+      tvVideo("4_i-NbK-OkE", "Raz Ohara", "Radio Tulum LAB at Bohème", 5581, { youtubeOnly: true }),
+      justEmma
+    ]
   },
-  // SoundCloud — radiotulum account
-  soundcloudShow("Mezcalona", "Full interview + session", "Radio Tulum Presents", "mezcalona-full-interview-session"),
-  soundcloudShow("Mogo Mogo", "Live from Batey", "Live Sessions", "sets/mogo-mogo-live-from-batey"),
-  soundcloudShow("Crate Full of Records", "EWM & Mandeep · Episode 3 · Final Mix", "Crate Full of Records", "ewm-mandeep-ep-3-final-mix"),
-  soundcloudShow("Hang With Me", "S01E16 · Ninetoes", "Hang With Me", "hang-with-me-s01e16-ninetoes"),
-  soundcloudShow("Hang With Me", "S01E16 · Angelo Valenz", "Hang With Me", "hang-with-me-s01e16-angelo-valenz"),
-  soundcloudShow("Hang With Me", "S01E16 · Isaac Soto", "Hang With Me", "hang-with-me-s01e16-isaac-soto"),
-  soundcloudShow("Hang With Me", "S01E17 · Corcuera B2B Brieela", "Hang With Me", "hang-with-me-s01e17-corcuera"),
-  soundcloudShow("Hang With Me", "S01E18 · DJ Ignacio", "Hang With Me", "hwm-24mar21-dj-ignacio-master"),
-  soundcloudShow("Metrika", "Live act at Bohème Tulum", "Live Sessions", "metrika-live-act-live-at-boheme-tulum-radio-tulum"),
-  soundcloudShow("Raz Ohara + Okazi", "Live act at Bohème", "Live Sessions", "raz-ohara-and-okazi-live-act-in-boheme"),
-  soundcloudShow("Matanza", "Hybrid set", "Live Sessions", "matanza-hibrid"),
-  soundcloudShow("AWAKE", "Season 3 · Episode 1", "Original Shows", "awake-show-s3-e01/s-loNBezDd8Cm", { id: 1120857565, secretToken: "s-loNBezDd8Cm" }),
-  soundcloudShow("Face to Face", "22 Feb 2021", "Original Shows", "face-to-face-22-feb-2021/s-YTWYgodw4Ur", { id: 1120856071, secretToken: "s-YTWYgodw4Ur" }),
-  soundcloudShow("Robin Schellenberg", "Live at the Radio Tulum Studios", "Live Sessions", "dj-robin-schellenberg-live-at-the-radio-tulum-studios"),
-  // Mixcloud — Mandeep's archive (the deep)
-  mixcloudShow("Late Show with Mandeep", "Aired 04.11 · Rock and Roll show — for Anna", "Late Show with Mandeep", "late-show-with-mandeep-aired-0411-rock-and-roll-show-for-anna", "mandeep-bhatia"),
-  mixcloudShow("Late Show with Mandeep", "Aired 04.12 · The Attitude (70's New York)", "Late Show with Mandeep", "late-show-with-mandeep-aired-0412-the-attitude-70s-new-york", "mandeep-bhatia"),
-  mixcloudShow("Late Show with Mandeep", "Aired 04.13 · The Letters of Love and Ennui", "Late Show with Mandeep", "late-show-with-mandeep-aired-0413-the-letters-of-love-and-ennui-folk-and-inspiration", "mandeep-bhatia"),
-  mixcloudShow("Showcase: The Doors", "Created and hosted by Mandeep", "Original Shows", "showcase-the-doors-created-and-hosted-by-mandeep", "mandeep-bhatia"),
-  mixcloudShow("Journey of a Life Through Music", "S04E01 · Charlie Stuart Gay · Live at Radio Tulum Hotel", "Original Shows", "journey-of-a-life-through-music-s04e01-charlie-stuart-gay-recorded-live-at-radio-tulum-hotel", "mandeep-bhatia"),
-  mixcloudShow("Eclectic Protest", "Mandeep · Part 1 of 3", "Eclectic Protest", "mandeeps-eclectic-protest-selection-part-1", "mandeep-bhatia"),
-  mixcloudShow("Eclectic Protest", "Mandeep · Part 2 of 3", "Eclectic Protest", "mandeeps-eclectic-protest-selection-part-2", "mandeep-bhatia"),
-  mixcloudShow("Eclectic Protest", "Mandeep · Part 3 of 3", "Eclectic Protest", "editing-mandeeps-eclectic-protest-selection-part-3", "mandeep-bhatia")
+  {
+    id: "talks",
+    title: "Talks",
+    videos: [
+      tvVideo("w5awoDgH9SI", "Juan Carlos Guerra", "Beyond Identity", 5007),
+      marianoGilReel,
+      tvVideo("BW6IEATY1uo", "Sam Gordon with Mandeep", "All As One · Radio Tulum’s founder", 4037),
+      aristimunoPortrait
+    ]
+  },
+  {
+    id: "dj-sets",
+    title: "DJ Sets",
+    videos: [
+      tvVideo("_hA05sCxtzc", "DJ Lea Kissa", "Live from our studio", 7524, { youtubeOnly: true }),
+      tvVideo("R6h07Ny3f6E", "Tone of Arc", "Hang With Me", 16506, { youtubeOnly: true }),
+      justEmma,
+      tvVideo("jjyORxMpIpE", "DJ OAO", "Sunset Splash · Live Hive", 2326, { youtubeOnly: true }),
+      tvVideo("yRkJLizZ5lI", "Duane’s World", "Pepe Malavida and Fer 20", 4748, { youtubeOnly: true })
+    ]
+  }
 ];
 
 export const homeHero = {
