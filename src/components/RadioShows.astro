@@ -1,5 +1,5 @@
 ---
-import { showProgrammes } from "../data/radio-shows";
+import { showProgrammes, soundcloudCatalog } from "../data/radio-shows";
 import { episodeCover, programmeCovers } from "../utils/show-covers";
 
 const formatDuration = (seconds: number) => {
@@ -19,7 +19,7 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
 })));
 ---
 
-<section class="rt-prog" aria-labelledby="rt-prog-title" data-radio-shows>
+<section class="rt-prog" aria-labelledby="rt-prog-title" data-radio-shows data-catalog={soundcloudCatalog}>
   <div class="rt-prog__wrap">
     <header class="rt-prog__header">
       <h1 id="rt-prog-title" transition:name="radio-shows">Radio Shows<span>.</span></h1>
@@ -89,9 +89,7 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
   </div>
 
   <div class="rt-dock" role="region" aria-label="Show player" data-dock hidden>
-    <div class="rt-dock__provider" data-dock-provider>
-      <p>Your browser needs one more tap: press play here to start.</p>
-    </div>
+    <div class="rt-dock__provider" data-dock-provider></div>
     <div class="rt-dock__bar">
       <img class="rt-dock__cover" alt="" width="112" height="112" data-dock-cover />
       <div class="rt-dock__copy" aria-live="polite">
@@ -124,7 +122,7 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
    */
   type PlayerEvent = "ready" | "play" | "pause" | "end" | "error" | "progress";
   type Emit = (event: PlayerEvent, position?: number, duration?: number) => void;
-  type Engine = { load(source: string): unknown; play(): void; pause(): void; seek(seconds: number): void };
+  type Engine = { load(source: string): unknown; play(): void; pause(): void; seek(seconds: number): void; prepare?(sources: string[]): void; isPaused?(): Promise<boolean> };
 
   const scripts = new Map<string, Promise<void>>();
   function loadScript(src: string) {
@@ -196,6 +194,147 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     };
   }
 
+  /**
+   * SoundCloud for Safari. Safari grants sound to the player that was tapped, and only if it can start at once,
+   * so nothing may load after the tap. One player therefore holds Radio Tulum's whole account and only skips
+   * between its tracks. Private tracks, sets and other accounts are not on that list: each gets a player of its
+   * own, prepared when its show comes near the screen.
+   */
+  async function createSoundcloudCatalog(host: HTMLElement, catalog: string, sources: string[], emit: Emit): Promise<Engine> {
+    await soundcloudApi();
+    const { SC } = window as any;
+    const { READY, PLAY, PAUSE, FINISH, ERROR, PLAY_PROGRESS } = SC.Widget.Events;
+    type Deck = { widget: any; ready: boolean; track?: number };
+    const trackId = (source: string) => Number(source.match(/\/tracks\/(\d+)$/)?.[1]) || undefined;
+    const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+    const order = new Map<number, number>();
+    const singles = new Map<string, Deck>();
+    let listed = false;
+    let position = 0;
+    let active: Deck | undefined;
+    let unlocked = false;
+    let turn = 0;
+    const requested = new Set<string>();
+
+    function createDeck(url: string): Deck {
+      // single_active: preparing one player must not pause the one that is playing.
+      const query = new URLSearchParams({ url, auto_play: "false", single_active: "false", visual: "false", show_comments: "false", hide_related: "true", show_teaser: "false" });
+      const deck: Deck = { widget: SC.Widget(createFrame(host, "SoundCloud player", 120, `https://w.soundcloud.com/player/?${query}`)), ready: false };
+      const { widget } = deck;
+      // The list also reports the track it is leaving, or the one it moves on to by itself.
+      const own = (event?: { soundId?: number }) => deck === active && (!deck.track || !event?.soundId || event.soundId === deck.track);
+      widget.bind(PLAY, (event: any) => {
+        if (!own(event)) return;
+        emit("play");
+        widget.getDuration((ms: number) => { if (own(event)) emit("progress", (event?.currentPosition ?? 0) / 1000, ms / 1000); });
+      });
+      widget.bind(PAUSE, (event: any) => { if (own(event)) emit("pause"); });
+      widget.bind(PLAY_PROGRESS, (event: any) => { if (own(event)) emit("progress", event.currentPosition / 1000); });
+      widget.bind(ERROR, () => { if (deck === active) emit("error"); });
+      widget.bind(FINISH, (event: any) => {
+        if (!own(event)) return;
+        const finished = turn;
+        const end = () => {
+          emit("end");
+          // Nothing follows: stop the list from playing on.
+          window.setTimeout(() => { if (turn === finished) widget.pause(); }, 400);
+        };
+        if (deck.track) end();
+        else widget.getSounds((sounds: unknown[]) => widget.getCurrentSoundIndex((index: number) => { if (index >= sounds.length - 1) end(); }));
+      });
+      return deck;
+    }
+
+    /** A first play() without a tap is refused, but leaves the sound loaded for the tap to come. */
+    function prime(deck: Deck) {
+      deck.widget.setVolume(0);
+      deck.widget.play();
+    }
+
+    function openSingle(source: string) {
+      const deck = createDeck(source);
+      singles.set(source, deck);
+      deck.widget.bind(READY, () => {
+        deck.ready = true;
+        if (deck === active) deck.widget.play();
+        else {
+          prime(deck);
+          window.setTimeout(() => { if (deck !== active) deck.widget.pause(); }, 2500);
+        }
+      });
+      return deck;
+    }
+
+    function openRequested() {
+      for (const source of requested) {
+        const id = trackId(source);
+        if (!singles.has(source) && !(id && order.has(id))) openSingle(source);
+      }
+      requested.clear();
+    }
+
+    const list = createDeck(catalog);
+    list.widget.bind(READY, async () => {
+      const needed = sources.map(trackId).filter((id) => id !== undefined);
+      prime(list);
+      // The list arrives in pages; reaching its last track brings the next one.
+      for (let page = 0; page < 6; page += 1) {
+        const sounds: { id: number }[] = await new Promise((resolve) => list.widget.getSounds(resolve));
+        const grown = sounds.length > order.size;
+        sounds.forEach((sound, index) => order.set(sound.id, index));
+        list.ready = true;
+        if (needed.every((id) => order.has(id!)) || (!grown && page > 1) || active === list) break;
+        position = sounds.length - 1;
+        list.widget.skip(position);
+        await wait(1300);
+      }
+      if (active !== list) list.widget.pause();
+      listed = true;
+      openRequested();
+    });
+
+    return {
+      load: (source) => {
+        turn += 1;
+        const id = trackId(source);
+        const index = id && list.ready ? order.get(id) : undefined;
+        const previous = active;
+        const deck = index === undefined ? singles.get(source) ?? openSingle(source) : list;
+        active = deck;
+        if (previous && previous !== deck) previous.widget.pause();
+        if (!unlocked) {
+          unlocked = true;
+          // This first tap also gives the waiting players their permission.
+          [list, ...singles.values()].forEach((other) => {
+            if (other === deck || !other.ready) return;
+            other.widget.play();
+            other.widget.pause();
+          });
+        }
+        deck.widget.setVolume(100);
+        if (deck === list) {
+          deck.track = id;
+          deck.widget.play();
+          if (index === position) deck.widget.seekTo(0);
+          else deck.widget.skip(index);
+          position = index!;
+        } else if (deck.ready) {
+          deck.widget.seekTo(0);
+          deck.widget.play();
+        }
+        emit("ready");
+      },
+      play: () => active?.widget.play(),
+      pause: () => active?.widget.pause(),
+      seek: (seconds) => active?.widget.seekTo(seconds * 1000),
+      isPaused: () => new Promise((resolve) => active ? active.widget.isPaused(resolve) : resolve(true)),
+      prepare: (wanted) => {
+        wanted.forEach((source) => requested.add(source));
+        if (listed) openRequested();
+      }
+    };
+  }
+
   async function createMixcloud(host: HTMLElement, source: string, emit: Emit, waiting = false): Promise<Engine> {
     await mixcloudApi();
     let frame: HTMLIFrameElement | undefined;
@@ -264,7 +403,8 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
       },
       play: () => { paused = false; unlocked = true; widget?.play(); },
       pause: () => { paused = true; widget?.pause(); },
-      seek: (seconds) => widget?.seek(seconds)
+      seek: (seconds) => widget?.seek(seconds),
+      isPaused: async () => !unlocked && widget ? widget.getIsPaused() : false
     };
   }
 
@@ -295,6 +435,7 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     const live = document.querySelector<HTMLAudioElement>("#radio-player-audio");
     const leaving = new AbortController();
 
+    const isSafari = "GestureEvent" in window;
     const engines: Partial<Record<string, Promise<Engine>>> = {};
     const loaded: Partial<Record<string, Engine>> = {};
     let current: HTMLButtonElement | undefined;
@@ -315,13 +456,27 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
       if (loaded[platform]) action(loaded[platform]);
       else engines[platform]?.then(action);
     }
+    const sourcesOf = (scope: Element) => [...scope.querySelectorAll<HTMLElement>('[data-platform="SoundCloud"]')].map((episode) => episode.dataset.source!);
     function start(platform: string, source: string, waiting = false) {
-      const created = platform === "SoundCloud" ? createSoundcloud(provider, source, receive(platform)) : createMixcloud(provider, source, receive(platform), waiting);
+      const created = platform === "Mixcloud" ? createMixcloud(provider, source, receive(platform), waiting)
+        : isSafari ? createSoundcloudCatalog(provider, root!.dataset.catalog!, sourcesOf(root!), receive(platform))
+        : createSoundcloud(provider, source, receive(platform));
+      if (isSafari && platform === "SoundCloud" && !waiting) created.then((engine) => { if (current?.dataset.source === source) engine.load(source); }, () => {});
       engines[platform] = created;
       created.then((engine) => { loaded[platform] = engine; }, () => {
         delete engines[platform];
         if (!waiting && current?.dataset.platform === platform) setState("error");
       });
+    }
+    // Nothing yet a while after loading: either the browser refused to start, or the sound is still on its way.
+    async function checkStart(tries = 0) {
+      const episode = current;
+      const active = loaded[episode?.dataset.platform ?? ""];
+      if (active?.isPaused && !await active.isPaused()) {
+        if (current !== episode || state !== "loading") return;
+        if (tries < 10) tapTimer = window.setTimeout(checkStart, 3000, tries + 1);
+        else setState("error");
+      } else if (current === episode && state === "loading") askForTap();
     }
     function askForTap() {
       window.clearTimeout(tapTimer);
@@ -372,7 +527,7 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
         }
         if (event === "ready") {
           window.clearTimeout(tapTimer);
-          if (state === "loading") tapTimer = window.setTimeout(askForTap, 6000);
+          if (state === "loading") tapTimer = window.setTimeout(checkStart, 6000);
         } else if (event === "progress") {
           if (position > 0 && state === "playing") {
             heard = true;
@@ -385,7 +540,6 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
             return;
           }
           window.clearTimeout(tapTimer);
-          provider.classList.remove("is-visible");
           live?.pause();
           setState("playing");
         } else if (event === "pause") {
@@ -397,6 +551,7 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
           }
         } else if (event === "end") {
           const following = neighbour(1);
+          window.clearTimeout(tapTimer);
           if (following) select(following);
           else setState("paused");
         } else {
@@ -440,8 +595,6 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
       live?.pause();
       setState("loading");
 
-      provider.classList.remove("is-visible");
-      provider.dataset.platform = platform;
       window.clearTimeout(tapTimer);
       tapTimer = window.setTimeout(() => setState("error"), 40000);
 
@@ -455,13 +608,13 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
       const pausing = state === "playing" || state === "loading";
       drive(current.dataset.platform, (active) => pausing ? active.pause() : active.play());
       if (needsTap) {
-        // Still nothing after this tap: show the platform's own player to press.
+        setState("loading");
         window.clearTimeout(tapTimer);
-        tapTimer = window.setTimeout(() => { if (!heard) provider.classList.add("is-visible"); }, 5000);
+        tapTimer = window.setTimeout(checkStart, 6000);
         return;
       }
-      held = state === "loading" && !provider.classList.contains("is-visible");
-      if (state === "loading") {
+      held = pausing && !heard;
+      if (held) {
         window.clearTimeout(tapTimer);
         setState("paused");
       }
@@ -494,7 +647,6 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     });
     pick("close").addEventListener("click", () => {
       window.clearTimeout(tapTimer);
-      provider.classList.remove("is-visible");
       drive(current?.dataset.platform, (active) => active.pause());
       const episode = current;
       current?.removeAttribute("aria-current");
@@ -516,14 +668,27 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     }, { once: true });
 
     // Fetched ahead so the first tap starts sound without waiting for them.
-    // Safari also needs Mixcloud's player itself to be waiting, or it refuses to start from that tap.
+    // Safari also needs the players themselves to be waiting, or it refuses to start from that tap, so they go first.
     window.setTimeout(() => {
       soundcloudApi().catch(() => {});
       mixcloudApi().catch(() => {});
-      const first = root.querySelector<HTMLElement>('[data-platform="Mixcloud"]');
-      if ("GestureEvent" in window && first && !engines.Mixcloud && !leaving.signal.aborted) start("Mixcloud", first.dataset.source!, true);
-    }, 800);
+      if (!isSafari || leaving.signal.aborted) return;
+      for (const platform of ["Mixcloud", "SoundCloud"]) {
+        const first = root.querySelector<HTMLElement>(`[data-platform="${platform}"]`);
+        if (first && !engines[platform]) start(platform, first.dataset.source!, true);
+      }
+      const near = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        near.unobserve(target);
+        const sources = sourcesOf(target);
+        if (sources.length) drive("SoundCloud", (active) => active.prepare?.(sources));
+      }), { rootMargin: "300px" });
+      root.querySelectorAll("[data-show]").forEach((show) => near.observe(show));
+      leaving.signal.addEventListener("abort", () => near.disconnect());
+    }, isSafari ? 50 : 800);
   }
 
   document.addEventListener("astro:page-load", initRadioShows);
+  // On a first visit that event waits for every image; the player should not.
+  initRadioShows();
 </script>

@@ -25,6 +25,9 @@ export type ShowProgramme = {
   episodes: ShowEpisode[];
 };
 
+/** Radio Tulum's SoundCloud account. In Safari one player holds all its public tracks. */
+export const soundcloudCatalog = "https://api.soundcloud.com/users/239656069";
+
 function soundcloud(path: string, api: string, title: string, detail: string, duration: number, artwork: string, secretToken?: string): ShowEpisode {
   return {
     // Private tracks carry their share token as the last path segment.
