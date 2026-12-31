@@ -12,6 +12,7 @@
 - TV videos start by themselves when picked (a card, the dial, or a link from Home). One YouTube player stays on the page and changes video, driven by messages (`enablejsapi=1`), because Safari only keeps the sound permission on a player that already has it. When a browser refuses to start with sound, the video starts muted and a "Tap for sound" button appears under the screen.
 - iPhone and iPad: Google Drive's embedded player fails there, so the pilot shows "Watch on Google Drive" instead. Radio Tulum decided to keep the pilot on Drive (2026-12-30). If it ever moves to YouTube, replace the Drive entry in `open-signal` with a `tvVideo(...)` and it will start by itself everywhere.
 - Mixcloud redirects its widget to another domain, so its frame needs `allow="autoplay *"`. Without the `*`, the audio loads but never plays.
+- Show player on phones: the hidden players must stay inside the screen (phones freeze a frame that is fully out of view, and Mixcloud then never answers). In Safari, sound only starts from the tap itself, so Mixcloud's player is loaded ahead and starts with one tap. SoundCloud reloads its player for every episode, so Safari refuses the first start: the dock then says "Tap play to start" and the second tap plays it. Moving on to the next episode by itself works with Mixcloud; with SoundCloud, Safari asks for that tap again.
 
 ## Radio Tulum TV page — 2026-12-30
 

@@ -5180,6 +5180,12 @@ svg image,
 /* Rendered but out of sight: browsers may stop players that are display: none. */
 .rt-dock__provider { position: absolute; width: 300px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .rt-dock__provider iframe { display: block; width: 100%; border: 0; color-scheme: light; }
+/* The players have to touch the screen: phones freeze a frame that is fully out of view. */
+.rt-dock[hidden] { display: block !important; visibility: hidden; }
+.rt-dock__provider:not(.is-visible) p { display: none; }
+.rt-dock__provider:not(.is-visible) iframe { position: absolute; inset: 0 auto auto 0; }
+.rt-dock.needs-tap .rt-dock__toggle { animation: rt-dock-tap 1.6s ease-in-out infinite; }
+@keyframes rt-dock-tap { 50% { box-shadow: 0 0 0 7px #c9574e4d; } }
 .rt-dock__provider.is-visible { position: static; width: min(560px, 100% - 32px); height: auto; margin: 14px auto 0; opacity: 1; pointer-events: auto; }
 .rt-dock__provider p { margin-bottom: 10px; color: #fff; font-size: 14px; text-align: center; }
 .rt-dock__provider[data-platform="SoundCloud"] iframe[title^="Mixcloud"], .rt-dock__provider[data-platform="Mixcloud"] iframe[title^="SoundCloud"] { height: 0; }

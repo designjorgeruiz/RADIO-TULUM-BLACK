@@ -196,7 +196,7 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     };
   }
 
-  async function createMixcloud(host: HTMLElement, source: string, emit: Emit): Promise<Engine> {
+  async function createMixcloud(host: HTMLElement, source: string, emit: Emit, waiting = false): Promise<Engine> {
     await mixcloudApi();
     let frame: HTMLIFrameElement | undefined;
     let widget: any;
@@ -204,6 +204,8 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     /** While the widget changes episode it repeats play and pause events of the previous one. */
     let switching = false;
     let paused = false;
+    /** Safari only allows sound once play() has been called straight from a tap. */
+    let unlocked = false;
 
     /** After an episode ends, the widget loads the next one but leaves it paused. */
     const nudge = async (next: string) => {
@@ -214,10 +216,10 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
       }
     };
 
-    const open = async (next: string) => {
+    const open = async (next: string, autoplay = true) => {
       wanted = next;
       frame?.remove();
-      const query = new URLSearchParams({ hide_cover: "1", mini: "1", light: "0", autoplay: "1", feed: next });
+      const query = new URLSearchParams({ hide_cover: "1", mini: "1", light: "0", autoplay: autoplay ? "1" : "0", feed: next });
       const opened = frame = createFrame(host, "Mixcloud player", 60, `https://www.mixcloud.com/widget/iframe/?${query}`);
       const player = (window as any).Mixcloud.PlayerWidget(opened);
       await player.ready;
@@ -241,10 +243,11 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
         }
         emit("progress", position, duration);
       });
+      if (!autoplay) return;
       emit("ready");
       player.play();
     };
-    open(source);
+    open(source, !waiting);
 
     return {
       load: async (next) => {
@@ -252,12 +255,14 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
         wanted = next;
         switching = true;
         paused = false;
+        if (!unlocked) widget.play();
+        unlocked = true;
         await widget.load(next, true);
         if (wanted !== next) return;
         emit("ready");
         nudge(next);
       },
-      play: () => { paused = false; widget?.play(); },
+      play: () => { paused = false; unlocked = true; widget?.play(); },
       pause: () => { paused = true; widget?.pause(); },
       seek: (seconds) => widget?.seek(seconds)
     };
@@ -291,21 +296,45 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     const leaving = new AbortController();
 
     const engines: Partial<Record<string, Promise<Engine>>> = {};
+    const loaded: Partial<Record<string, Engine>> = {};
     let current: HTMLButtonElement | undefined;
     let state: "idle" | "loading" | "playing" | "paused" | "error" = "idle";
     let seeking = false;
     /** Paused while still loading: the show must stay quiet when it arrives. */
     let held = false;
+    /** The current episode has been heard; until then, a pause means the browser refused to start it. */
+    let heard = false;
+    let needsTap = false;
     let tapTimer: number | undefined;
 
     const queue = () => [...current!.closest("[data-show]")!.querySelectorAll<HTMLButtonElement>("[data-episode]")];
     const neighbour = (step: number) => current && queue()[queue().indexOf(current) + step];
-    const engine = () => current && engines[current.dataset.platform!];
+    // Runs at once when the player is there: Safari only accepts play() inside the tap itself.
+    function drive(platform: string | undefined, action: (engine: Engine) => unknown) {
+      if (!platform) return;
+      if (loaded[platform]) action(loaded[platform]);
+      else engines[platform]?.then(action);
+    }
+    function start(platform: string, source: string, waiting = false) {
+      const created = platform === "SoundCloud" ? createSoundcloud(provider, source, receive(platform)) : createMixcloud(provider, source, receive(platform), waiting);
+      engines[platform] = created;
+      created.then((engine) => { loaded[platform] = engine; }, () => {
+        delete engines[platform];
+        if (!waiting && current?.dataset.platform === platform) setState("error");
+      });
+    }
+    function askForTap() {
+      window.clearTimeout(tapTimer);
+      needsTap = true;
+      setState("paused");
+    }
 
     function setState(value: typeof state) {
       state = value;
       const active = state === "playing" || state === "loading";
+      if (state !== "paused") needsTap = false;
       dock.dataset.state = state;
+      dock.classList.toggle("needs-tap", needsTap);
       toggle.setAttribute("aria-label", active ? "Pause" : "Play");
       root!.querySelectorAll<HTMLElement>("[data-show]").forEach((show) => {
         const own = Boolean(current && show.contains(current));
@@ -313,7 +342,7 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
         show.classList.toggle("is-playing", own && active);
       });
       if (current) {
-        const status = state === "loading" ? "Loading…" : state === "error" ? `Can’t play this one right now. Try it on ${current.dataset.platform}.` : "";
+        const status = state === "loading" ? "Loading…" : state === "error" ? `Can’t play this one right now. Try it on ${current.dataset.platform}.` : needsTap ? "Tap play to start" : "";
         detail.textContent = status || [current.dataset.showTitle, current.dataset.detail].filter((text) => text && text !== current!.dataset.title).join(" · ");
       }
     }
@@ -338,18 +367,21 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
       return (event, position = 0, duration) => {
         if (current?.dataset.platform !== platform) {
           // Closed, or moved to the other platform, before this one started.
-          if (event === "play") engines[platform]?.then((active) => active.pause());
+          if (event === "play") drive(platform, (active) => active.pause());
           return;
         }
         if (event === "ready") {
-          // iOS can refuse to start sound from our button. Then the platform's own player is shown to tap.
           window.clearTimeout(tapTimer);
-          if (state === "loading") tapTimer = window.setTimeout(() => provider.classList.add("is-visible"), 6000);
+          if (state === "loading") tapTimer = window.setTimeout(askForTap, 6000);
         } else if (event === "progress") {
+          if (position > 0 && state === "playing") {
+            heard = true;
+            window.clearTimeout(tapTimer);
+          }
           if (state !== "loading") setProgress(position, duration);
         } else if (event === "play") {
           if (held) {
-            engine()?.then((active) => active.pause());
+            drive(platform, (active) => active.pause());
             return;
           }
           window.clearTimeout(tapTimer);
@@ -357,7 +389,12 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
           live?.pause();
           setState("playing");
         } else if (event === "pause") {
-          if (state === "playing") setState("paused");
+          if (heard && state === "playing") setState("paused");
+          else if (!heard && (state === "playing" || state === "loading")) {
+            // Players also pause for a moment while they start. Only a lasting one is a refusal.
+            window.clearTimeout(tapTimer);
+            tapTimer = window.setTimeout(askForTap, 1000);
+          }
         } else if (event === "end") {
           const following = neighbour(1);
           if (following) select(following);
@@ -378,7 +415,9 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
 
     function select(episode: HTMLButtonElement) {
       held = false;
-      if (current && current.dataset.platform !== episode.dataset.platform) engine()?.then((active) => active.pause());
+      heard = false;
+      needsTap = false;
+      if (current && current.dataset.platform !== episode.dataset.platform) drive(current.dataset.platform, (active) => active.pause());
       current?.removeAttribute("aria-current");
       root!.querySelectorAll<HTMLImageElement>("[data-show-now]").forEach((image) => { image.hidden = true; });
       current = episode;
@@ -406,25 +445,21 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
       window.clearTimeout(tapTimer);
       tapTimer = window.setTimeout(() => setState("error"), 40000);
 
-      const existing = engines[platform];
-      if (existing) {
-        existing.then((active) => { if (current === episode) active.load(episode.dataset.source!); });
-        return;
-      }
-      const create = platform === "SoundCloud" ? createSoundcloud : createMixcloud;
-      const created = create(provider, episode.dataset.source!, receive(platform));
-      engines[platform] = created;
-      created.catch(() => {
-        delete engines[platform];
-        if (current === episode) setState("error");
-      });
+      if (engines[platform]) drive(platform, (active) => { if (current === episode) active.load(episode.dataset.source!); });
+      else start(platform, episode.dataset.source!);
     }
 
     function togglePlayback() {
       if (!current) return;
       if (state === "error") return select(current);
       const pausing = state === "playing" || state === "loading";
-      engine()?.then((active) => pausing ? active.pause() : active.play());
+      drive(current.dataset.platform, (active) => pausing ? active.pause() : active.play());
+      if (needsTap) {
+        // Still nothing after this tap: show the platform's own player to press.
+        window.clearTimeout(tapTimer);
+        tapTimer = window.setTimeout(() => { if (!heard) provider.classList.add("is-visible"); }, 5000);
+        return;
+      }
       held = state === "loading" && !provider.classList.contains("is-visible");
       if (state === "loading") {
         window.clearTimeout(tapTimer);
@@ -455,12 +490,12 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     seek.addEventListener("input", () => { seeking = true; paintSeek(); });
     seek.addEventListener("change", () => {
       seeking = false;
-      engine()?.then((active) => active.seek(Number(seek.value)));
+      drive(current?.dataset.platform, (active) => active.seek(Number(seek.value)));
     });
     pick("close").addEventListener("click", () => {
       window.clearTimeout(tapTimer);
       provider.classList.remove("is-visible");
-      engine()?.then((active) => active.pause());
+      drive(current?.dataset.platform, (active) => active.pause());
       const episode = current;
       current?.removeAttribute("aria-current");
       root.querySelectorAll<HTMLImageElement>("[data-show-now]").forEach((image) => { image.hidden = true; });
@@ -481,7 +516,13 @@ const programmes = await Promise.all(showProgrammes.map(async (show) => ({
     }, { once: true });
 
     // Fetched ahead so the first tap starts sound without waiting for them.
-    window.setTimeout(() => { soundcloudApi().catch(() => {}); mixcloudApi().catch(() => {}); }, 800);
+    // Safari also needs Mixcloud's player itself to be waiting, or it refuses to start from that tap.
+    window.setTimeout(() => {
+      soundcloudApi().catch(() => {});
+      mixcloudApi().catch(() => {});
+      const first = root.querySelector<HTMLElement>('[data-platform="Mixcloud"]');
+      if ("GestureEvent" in window && first && !engines.Mixcloud && !leaving.signal.aborted) start("Mixcloud", first.dataset.source!, true);
+    }, 800);
   }
 
   document.addEventListener("astro:page-load", initRadioShows);
